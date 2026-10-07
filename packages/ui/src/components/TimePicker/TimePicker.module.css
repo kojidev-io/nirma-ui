@@ -1,0 +1,215 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+  font-family: inherit;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary, #f8fafc);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.inputGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.clockIcon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted, #64748b);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: color 0.15s ease;
+}
+
+.displayInput {
+  width: 100%;
+  font-family: inherit;
+  color: var(--text-primary, #f8fafc);
+  background-color: var(--control-bg, #142024);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border-radius: 8px;
+  outline: none;
+  padding-left: 2.6rem;
+  padding-right: 2.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  user-select: none;
+  transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.2s ease;
+}
+
+.displayInput:hover:not(:disabled) {
+  border-color: var(--ui-primary-border, rgba(5, 150, 105, 0.35));
+}
+
+.displayInput:focus-visible,
+.isOpen .displayInput {
+  border-color: var(--ui-primary, #059669);
+  box-shadow: 0 0 0 3px var(--ui-primary-ring, rgba(16, 185, 129, 0.25));
+}
+
+.placeholder {
+  color: var(--text-muted, #64748b);
+}
+
+.displayInput:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Clear & Toggle Right Controls */
+.rightActions {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  z-index: 2;
+}
+
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #64748b);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clearBtn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary, #f8fafc);
+}
+
+.chevronSlot {
+  color: var(--text-muted, #64748b);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
+  color: var(--ui-primary-text, #34d399);
+}
+
+/* Sizes */
+.sm {
+  height: 32px;
+  font-size: 0.8125rem;
+  padding-left: 2.3rem;
+  padding-right: 2rem;
+}
+
+.md {
+  height: 40px;
+  font-size: 0.875rem;
+  padding-left: 2.6rem;
+  padding-right: 2.2rem;
+}
+
+.lg {
+  height: 48px;
+  font-size: 1rem;
+  padding-left: 2.85rem;
+  padding-right: 2.4rem;
+}
+
+/* Floating Popover */
+.popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  animation: popoverFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popoverFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Quick Presets below input */
+.presetsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.presetBtn {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  color: var(--text-secondary, #94a3b8);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.presetBtn:hover {
+  background-color: var(--ui-primary-subtle, rgba(5, 150, 105, 0.15));
+  color: var(--ui-primary-text, #34d399);
+  border-color: var(--ui-primary-border, rgba(5, 150, 105, 0.3));
+}
+
+.errorText {
+  font-size: 0.78rem;
+  color: #ef4444;
+}
+
+.helperText {
+  font-size: 0.78rem;
+  color: var(--text-muted, #64748b);
+}
+
+.hasError .displayInput {
+  border-color: #ef4444 !important;
+}
+
+.hasError .displayInput:focus-visible,
+.hasError.isOpen .displayInput {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+}

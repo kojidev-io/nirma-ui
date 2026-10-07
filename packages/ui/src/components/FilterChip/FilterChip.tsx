@@ -1,0 +1,90 @@
+import React from "react";
+import styles from "./FilterChip.module.css";
+
+export interface FilterChipProps {
+  /** Label teks chip */
+  label: React.ReactNode;
+  /** Status filter aktif */
+  active?: boolean;
+  /** Jumlah data / counter pada chip */
+  count?: number;
+  /** Ikon sisi kiri */
+  icon?: React.ReactNode;
+  /** Ukuran chip */
+  size?: "sm" | "md" | "lg";
+  /** Handler saat chip di-klik/toggle */
+  onClick?: () => void;
+  /** Handler saat tombol hapus (X) diklik */
+  onClear?: (e: React.MouseEvent) => void;
+  /** Nonaktifkan chip */
+  disabled?: boolean;
+  /** Custom class */
+  className?: string;
+}
+
+export const FilterChip = React.forwardRef<HTMLButtonElement, FilterChipProps>(
+  (
+    {
+      label,
+      active = false,
+      count,
+      icon,
+      size = "md",
+      onClick,
+      onClear,
+      disabled = false,
+      className,
+      ...props
+    },
+    ref
+  ) => {
+    const chipClasses = [
+      styles.chip,
+      styles[size],
+      active ? styles.active : "",
+      className,
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    return (
+      <button
+        ref={ref}
+        type="button"
+        className={chipClasses}
+        onClick={onClick}
+        disabled={disabled}
+        aria-pressed={active}
+        {...props}
+      >
+        {icon && <span className={styles.iconSlot}>{icon}</span>}
+        <span>{label}</span>
+
+        {count !== undefined && (
+          <span className={styles.countBadge}>{count}</span>
+        )}
+
+        {active && onClear && (
+          <span
+            role="button"
+            className={styles.clearBtn}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClear(e);
+            }}
+            aria-label="Remove filter"
+            title="Remove filter"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </span>
+        )}
+      </button>
+    );
+  }
+);
+
+FilterChip.displayName = "FilterChip";
+export default FilterChip;
