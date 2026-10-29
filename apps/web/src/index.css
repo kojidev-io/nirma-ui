@@ -1,79 +1,147 @@
-/* Theme Tokens */
+/* Koji Design System — Theme & Semantic Tokens */
 :root,
 :root[data-theme="dark"] {
-  --bg-base: #090e11;
-  --bg-sidebar: #0d1518;
-  --bg-surface: #101a1e;
-  --bg-canvas: #0b1316;
-  --canvas-dots: rgba(255, 255, 255, 0.05);
-  --text-primary: #f8fafc;
+  /* Surface Hierarchy (Obsidian & Slate-Jade) */
+  --bg-base: #090d0f;
+  --bg-sidebar: #0c1114;
+  --bg-surface: #10171a;
+  --bg-elevated: #141d21;
+  --bg-subtle: rgba(255, 255, 255, 0.035);
+  --bg-canvas: #0b1012;
+  --canvas-dots: rgba(255, 255, 255, 0.045);
+
+  /* Typography & Ink */
+  --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.04);
+
+  /* Borders & Hairlines */
+  --border-color: rgba(255, 255, 255, 0.085);
+  --border-subtle: rgba(255, 255, 255, 0.045);
+
+  /* Controls & Interactive Surfaces */
   --toolbar-bg: rgba(255, 255, 255, 0.02);
-  --control-bg: #131f24;
+  --control-bg: #121a1e;
+  --control-hover: rgba(255, 255, 255, 0.05);
   --control-text: #f1f5f9;
-  --code-bg: #070c0e;
+  --card-bg: #10171a;
+  --card-border: rgba(255, 255, 255, 0.085);
+  --card-footer-bg: rgba(0, 0, 0, 0.18);
+  --code-bg: #070b0d;
   --code-text: #34d399;
   --primary-accent: #059669;
 
-  /* UI Tokens for @pradnyakuswara/ui (Deep Jade) */
+  /* Brand & Action Tokens (Koji Deep Jade) */
   --ui-primary: #059669;
   --ui-primary-hover: #047857;
   --ui-primary-active: #065f46;
   --ui-primary-fg: #ffffff;
-  --ui-primary-subtle: rgba(5, 150, 105, 0.14);
-  --ui-primary-border: rgba(5, 150, 105, 0.3);
+  --ui-primary-subtle: rgba(5, 150, 105, 0.12);
+  --ui-primary-border: rgba(16, 185, 129, 0.28);
   --ui-primary-border-hover: rgba(16, 185, 129, 0.45);
-  --ui-primary-ring: rgba(16, 185, 129, 0.35);
-  --ui-primary-shadow: rgba(5, 150, 105, 0.25);
-  --ui-primary-shadow-hover: rgba(5, 150, 105, 0.38);
+  --ui-primary-ring: rgba(16, 185, 129, 0.28);
+  --ui-primary-shadow: rgba(0, 0, 0, 0.25);
+  --ui-primary-shadow-hover: rgba(0, 0, 0, 0.35);
   --ui-primary-text: #34d399;
 
-  --ui-secondary: rgba(16, 185, 129, 0.08);
-  --ui-secondary-hover: rgba(16, 185, 129, 0.14);
-  --ui-secondary-border: rgba(52, 211, 153, 0.18);
-  --ui-secondary-border-hover: rgba(52, 211, 153, 0.32);
+  /* Secondary Action Tokens */
+  --ui-secondary: rgba(255, 255, 255, 0.045);
+  --ui-secondary-hover: rgba(255, 255, 255, 0.08);
+  --ui-secondary-border: rgba(255, 255, 255, 0.1);
+  --ui-secondary-border-hover: rgba(255, 255, 255, 0.18);
   --ui-secondary-fg: #e2e8f0;
+
+  /* Semantic Status Tokens */
+  --ui-success: #34d399;
+  --ui-success-subtle: rgba(16, 185, 129, 0.12);
+  --ui-success-border: rgba(16, 185, 129, 0.25);
+
+  --ui-warning: #fbbf24;
+  --ui-warning-subtle: rgba(245, 158, 11, 0.12);
+  --ui-warning-border: rgba(245, 158, 11, 0.25);
+
+  --ui-danger: #f87171;
+  --ui-danger-subtle: rgba(239, 68, 68, 0.12);
+  --ui-danger-border: rgba(239, 68, 68, 0.28);
+  --ui-danger-ring: rgba(239, 68, 68, 0.22);
 }
 
 :root[data-theme="light"] {
-  --bg-base: #f8fafc;
-  --bg-sidebar: #ffffff;
+  /* Surface Hierarchy (Warm Architectural Stone & Paper — No Pastel Mint Wash) */
+  --bg-base: #f8faf9;
+  --bg-sidebar: #f3f5f4;
   --bg-surface: #ffffff;
-  --bg-canvas: #f0fdf4;
-  --canvas-dots: rgba(0, 0, 0, 0.05);
+  --bg-elevated: #ffffff;
+  --bg-subtle: rgba(15, 23, 42, 0.035);
+  --bg-canvas: #f4f6f5;
+  --canvas-dots: rgba(15, 23, 42, 0.06);
+
+  /* Typography & Ink */
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --border-color: rgba(0, 0, 0, 0.08);
-  --border-subtle: rgba(0, 0, 0, 0.04);
-  --toolbar-bg: #f8fafc;
+  --text-muted: #64748b;
+
+  /* Borders & Hairlines */
+  --border-color: rgba(15, 23, 42, 0.1);
+  --border-subtle: rgba(15, 23, 42, 0.05);
+
+  /* Controls & Interactive Surfaces */
+  --toolbar-bg: #f8faf9;
   --control-bg: #ffffff;
+  --control-hover: rgba(15, 23, 42, 0.04);
   --control-text: #0f172a;
+  --card-bg: #ffffff;
+  --card-border: rgba(15, 23, 42, 0.1);
+  --card-footer-bg: #f8faf9;
   --code-bg: #0f172a;
   --code-text: #059669;
   --primary-accent: #059669;
 
-  /* UI Tokens for Light Mode */
+  /* Brand & Action Tokens (Koji Deep Jade) */
   --ui-primary: #059669;
   --ui-primary-hover: #047857;
   --ui-primary-active: #065f46;
   --ui-primary-fg: #ffffff;
-  --ui-primary-subtle: rgba(5, 150, 105, 0.1);
+  --ui-primary-subtle: rgba(5, 150, 105, 0.08);
   --ui-primary-border: rgba(5, 150, 105, 0.25);
-  --ui-primary-border-hover: rgba(5, 150, 105, 0.45);
-  --ui-primary-ring: rgba(5, 150, 105, 0.25);
-  --ui-primary-shadow: rgba(5, 150, 105, 0.2);
-  --ui-primary-shadow-hover: rgba(5, 150, 105, 0.32);
-  --ui-primary-text: #059669;
+  --ui-primary-border-hover: rgba(5, 150, 105, 0.42);
+  --ui-primary-ring: rgba(5, 150, 105, 0.22);
+  --ui-primary-shadow: rgba(15, 23, 42, 0.06);
+  --ui-primary-shadow-hover: rgba(15, 23, 42, 0.1);
+  --ui-primary-text: #047857;
 
-  --ui-secondary: #f0fdf4;
-  --ui-secondary-hover: #dcfce7;
-  --ui-secondary-border: rgba(5, 150, 105, 0.2);
-  --ui-secondary-border-hover: rgba(5, 150, 105, 0.35);
-  --ui-secondary-fg: #064e3b;
+  /* Secondary Action Tokens */
+  --ui-secondary: #f3f5f4;
+  --ui-secondary-hover: #e7ecea;
+  --ui-secondary-border: rgba(15, 23, 42, 0.12);
+  --ui-secondary-border-hover: rgba(15, 23, 42, 0.22);
+  --ui-secondary-fg: #0f172a;
+
+  /* Semantic Status Tokens */
+  --ui-success: #047857;
+  --ui-success-subtle: rgba(5, 150, 105, 0.1);
+  --ui-success-border: rgba(5, 150, 105, 0.25);
+
+  --ui-warning: #b45309;
+  --ui-warning-subtle: rgba(245, 158, 11, 0.12);
+  --ui-warning-border: rgba(245, 158, 11, 0.3);
+
+  --ui-danger: #dc2626;
+  --ui-danger-subtle: rgba(239, 68, 68, 0.09);
+  --ui-danger-border: rgba(239, 68, 68, 0.28);
+  --ui-danger-ring: rgba(239, 68, 68, 0.18);
+}
+
+/* Structural & Spatial Tokens */
+:root {
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Font Stacks */
@@ -197,26 +265,26 @@ body {
 }
 
 .brand-mini-logo {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, var(--ui-primary), #047857);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--ui-primary);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 750;
-  font-size: 0.75rem;
+  font-weight: 700;
+  font-size: 0.72rem;
   letter-spacing: -0.02em;
-  box-shadow: 0 2px 8px var(--ui-primary-shadow);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.2);
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease;
   flex-shrink: 0;
 }
 
 .brand-mini-logo:hover {
-  transform: scale(1.04);
-  box-shadow: 0 4px 12px var(--ui-primary-shadow-hover);
+  background: var(--ui-primary-hover);
 }
 
 .brand-title {
@@ -230,13 +298,14 @@ body {
 .version-pill {
   font-size: 0.625rem;
   font-weight: 600;
-  padding: 0.1rem 0.4rem;
-  border-radius: 9999px;
-  background: var(--ui-primary-subtle);
-  color: var(--ui-primary-text);
-  border: 1px solid var(--ui-primary-border);
+  font-family: var(--font-mono);
+  padding: 0.1rem 0.375rem;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
   white-space: nowrap;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .sidebar.collapsed .brand-title,
@@ -260,8 +329,8 @@ body {
 }
 
 .sidebar-toggle-btn:hover {
-  background: var(--ui-primary-subtle);
-  color: var(--ui-primary-text);
+  background: var(--control-hover);
+  color: var(--text-primary);
   border-color: var(--ui-primary-border);
 }
 
@@ -319,7 +388,7 @@ body {
 .search-icon-btn:hover {
   border-color: var(--primary-accent);
   color: var(--text-primary);
-  background: var(--ui-primary-subtle);
+  background: var(--control-hover);
 }
 
 /* Nav Groups */
@@ -333,11 +402,11 @@ body {
 
 .nav-group-title {
   font-size: 0.625rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: var(--text-muted);
-  padding: 0.25rem 0.35rem 0.15rem;
+  padding: 0.25rem 0.45rem 0.15rem;
   margin-bottom: 0.15rem;
 }
 
@@ -356,40 +425,50 @@ body {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.32rem 0.55rem;
+  gap: 0.5rem;
+  padding: 0.34rem 0.55rem;
   border-radius: 6px;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   color: var(--text-secondary);
   font-size: 0.785rem;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
   position: relative;
   font-family: inherit;
 }
 
 .nav-item-btn:hover {
-  background: var(--ui-primary-subtle);
+  background: var(--control-hover);
   color: var(--text-primary);
 }
 
 .nav-item-btn.active {
-  background: var(--primary-accent);
-  color: #ffffff;
+  background: var(--ui-primary-subtle);
+  color: var(--ui-primary-text);
+  border-color: var(--ui-primary-border);
   font-weight: 600;
-  box-shadow: 0 2px 8px var(--ui-primary-shadow);
 }
 
 .nav-icon {
-  font-size: 0.85rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color 0.12s ease;
+}
+
+.nav-item-btn:hover .nav-icon {
+  color: var(--text-secondary);
+}
+
+.nav-item-btn.active .nav-icon {
+  color: var(--ui-primary-text);
 }
 
 .nav-label {
@@ -411,22 +490,25 @@ body {
 }
 
 .pill-status {
-  font-size: 0.58rem;
-  padding: 0.08rem 0.35rem;
+  font-size: 0.575rem;
+  font-family: var(--font-mono);
+  padding: 0.06rem 0.32rem;
   border-radius: 4px;
-  font-weight: 600;
+  font-weight: 500;
   margin-left: auto;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .pill-ready {
-  background: rgba(34, 197, 94, 0.14);
-  color: #22c55e;
+  background: var(--ui-success-subtle);
+  color: var(--ui-success);
+  border: 1px solid var(--ui-success-border);
 }
 
 .pill-soon {
-  background: rgba(148, 163, 184, 0.12);
+  background: var(--bg-subtle);
   color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
 }
 
 /* Sidebar Footer & Theme Toggle */

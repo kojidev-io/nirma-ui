@@ -1,16 +1,16 @@
 .card {
-  border-radius: 12px;
-  background-color: var(--card-bg, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.08));
-  color: inherit;
+  border-radius: 10px;
+  background-color: var(--card-bg, var(--bg-surface, #10171a));
+  border: 1px solid var(--card-border, var(--border-color, rgba(255, 255, 255, 0.085)));
+  color: var(--text-primary, inherit);
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1), border-color 0.2s cubic-bezier(0.2, 0, 0, 1);
   overflow: hidden;
 }
 
 .default {
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 }
 
 .outline {
@@ -25,46 +25,45 @@
 }
 
 .hoverable:hover {
-  transform: translateY(-2px);
-  border-color: var(--ui-primary-border-hover, rgba(5, 150, 105, 0.35));
-  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  border-color: var(--ui-primary-border-hover, rgba(16, 185, 129, 0.42));
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.14);
 }
 
 .header {
-  padding: 1.25rem 1.5rem;
+  padding: 1.15rem 1.35rem;
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.045));
 }
 
 .title {
-  font-size: 1.125rem;
+  font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.015em;
-  color: inherit;
+  color: var(--text-primary, inherit);
   margin: 0;
 }
 
 .description {
-  font-size: 0.875rem;
-  color: #94a3b8;
+  font-size: 0.84rem;
+  color: var(--text-secondary, #94a3b8);
   line-height: 1.45;
   margin: 0;
 }
 
 .content {
-  padding: 1.5rem;
+  padding: 1.25rem 1.35rem;
   flex: 1 1 auto;
 }
 
 .footer {
-  padding: 1rem 1.5rem;
+  padding: 0.875rem 1.35rem;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  background-color: rgba(0, 0, 0, 0.05);
+  gap: 0.65rem;
+  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.045));
+  background-color: var(--card-footer-bg, var(--bg-subtle, rgba(0, 0, 0, 0.05)));
 }

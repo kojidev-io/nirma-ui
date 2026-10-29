@@ -55,8 +55,7 @@
 
 .checked {
   background-color: var(--ui-primary, #059669);
-  border-color: var(--ui-primary-border, rgba(5, 150, 105, 0.4));
-  box-shadow: 0 2px 8px var(--ui-primary-shadow, rgba(5, 150, 105, 0.28));
+  border-color: var(--ui-primary-hover, #047857);
 }
 
 .switch:focus-visible {

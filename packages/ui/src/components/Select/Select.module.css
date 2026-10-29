@@ -42,8 +42,8 @@
 }
 
 .select option {
-  background-color: #142024;
-  color: #f8fafc;
+  background-color: var(--bg-surface, #10171a);
+  color: var(--text-primary, #f1f5f9);
 }
 
 .select:focus {

@@ -31,47 +31,47 @@
   height: 28px;
 }
 
-/* Variants - Clean, subtle background with crisp borders */
+/* Variants - Clean, subtle background with crisp semantic borders */
 .default {
-  background-color: rgba(148, 163, 184, 0.12);
-  color: #94a3b8;
-  border-color: rgba(148, 163, 184, 0.2);
+  background-color: var(--bg-subtle, rgba(148, 163, 184, 0.1));
+  color: var(--text-secondary, #94a3b8);
+  border-color: var(--border-color, rgba(148, 163, 184, 0.2));
 }
 
 .primary {
-  background-color: var(--ui-primary-subtle, rgba(5, 150, 105, 0.14));
+  background-color: var(--ui-primary-subtle, rgba(5, 150, 105, 0.12));
   color: var(--ui-primary-text, #34d399);
   border-color: var(--ui-primary-border, rgba(5, 150, 105, 0.28));
 }
 
 .secondary {
-  background-color: var(--ui-secondary, rgba(16, 185, 129, 0.08));
-  color: var(--ui-secondary-fg, #a7f3d0);
-  border-color: var(--ui-secondary-border, rgba(52, 211, 153, 0.2));
+  background-color: var(--ui-secondary, rgba(255, 255, 255, 0.045));
+  color: var(--ui-secondary-fg, #e2e8f0);
+  border-color: var(--ui-secondary-border, rgba(255, 255, 255, 0.12));
 }
 
 .success {
-  background-color: rgba(16, 185, 129, 0.12);
-  color: #34d399;
-  border-color: rgba(16, 185, 129, 0.25);
+  background-color: var(--ui-success-subtle, rgba(16, 185, 129, 0.12));
+  color: var(--ui-success, #34d399);
+  border-color: var(--ui-success-border, rgba(16, 185, 129, 0.25));
 }
 
 .warning {
-  background-color: rgba(245, 158, 11, 0.12);
-  color: #fbbf24;
-  border-color: rgba(245, 158, 11, 0.25);
+  background-color: var(--ui-warning-subtle, rgba(245, 158, 11, 0.12));
+  color: var(--ui-warning, #fbbf24);
+  border-color: var(--ui-warning-border, rgba(245, 158, 11, 0.25));
 }
 
 .danger {
-  background-color: rgba(239, 68, 68, 0.12);
-  color: #f87171;
-  border-color: rgba(239, 68, 68, 0.25);
+  background-color: var(--ui-danger-subtle, rgba(239, 68, 68, 0.12));
+  color: var(--ui-danger, #f87171);
+  border-color: var(--ui-danger-border, rgba(239, 68, 68, 0.28));
 }
 
 .outline {
   background-color: transparent;
-  color: currentColor;
-  border-color: rgba(148, 163, 184, 0.3);
+  color: var(--text-secondary, currentColor);
+  border-color: var(--border-color, rgba(148, 163, 184, 0.3));
 }
 
 /* Dot Indicator */

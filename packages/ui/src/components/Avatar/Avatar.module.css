@@ -5,11 +5,11 @@
   justify-content: center;
   flex-shrink: 0;
   user-select: none;
-  background-color: #1e293b;
-  color: #cbd5e1;
+  background-color: var(--control-bg, #121a1e);
+  color: var(--text-secondary, #cbd5e1);
   font-family: inherit;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   overflow: visible;
 }
 
@@ -88,7 +88,7 @@
   min-width: 8px;
   min-height: 8px;
   border-radius: 9999px;
-  border: 2px solid #0f172a;
+  border: 2px solid var(--bg-surface, #090d0f);
 }
 
 .status_online {
@@ -114,9 +114,9 @@
 }
 
 .groupItem {
-  border: 2px solid #0f172a;
+  border: 2px solid var(--bg-surface, #090d0f);
   margin-left: -8px;
-  transition: transform 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .groupItem:first-child {
@@ -124,13 +124,12 @@
 }
 
 .groupItem:hover {
-  transform: translateY(-2px);
   z-index: 10;
 }
 
 .overflowBadge {
-  border: 2px solid #0f172a;
+  border: 2px solid var(--bg-surface, #090d0f);
   margin-left: -8px;
-  background-color: #334155;
-  color: #f8fafc;
+  background-color: var(--control-bg, #121a1e);
+  color: var(--text-primary, #f8fafc);
 }

@@ -53,12 +53,6 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-muted, #64748b);
-  animation: colonBlink 2s infinite ease-in-out;
-}
-
-@keyframes colonBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
 }
 
 .ampmBadge {

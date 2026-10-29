@@ -75,7 +75,159 @@ type FontTheme = "geist" | "inter" | "jakarta";
 
 interface ComponentCategory {
   category: string;
-  items: { id: NavTab; name: string; icon: string; status: "ready" | "soon" }[];
+  items: { id: NavTab; name: string; status: "ready" | "soon" }[];
+}
+
+function NavIcon({ id }: { id: NavTab }) {
+  const props = {
+    width: 14,
+    height: 14,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.75,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+
+  switch (id) {
+    case "installation":
+      return (
+        <svg {...props}>
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+          <line x1="12" y1="22.08" x2="12" y2="12" />
+        </svg>
+      );
+    case "input":
+      return (
+        <svg {...props}>
+          <rect x="3" y="6" width="18" height="12" rx="2" />
+          <line x1="7" y1="10" x2="7" y2="14" />
+        </svg>
+      );
+    case "textarea":
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <line x1="7" y1="9" x2="17" y2="9" />
+          <line x1="7" y1="13" x2="13" y2="13" />
+        </svg>
+      );
+    case "select":
+      return (
+        <svg {...props}>
+          <rect x="3" y="6" width="18" height="12" rx="2" />
+          <polyline points="14 11 16 13 18 11" />
+        </svg>
+      );
+    case "switch":
+      return (
+        <svg {...props}>
+          <rect x="2" y="7" width="20" height="10" rx="5" />
+          <circle cx="16" cy="12" r="2.5" />
+        </svg>
+      );
+    case "checkbox":
+      return (
+        <svg {...props}>
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+          <polyline points="9 12 11 14 15 10" />
+        </svg>
+      );
+    case "radio":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      );
+    case "filterchip":
+      return (
+        <svg {...props}>
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+        </svg>
+      );
+    case "datepicker":
+    case "daterangepicker":
+    case "calendar":
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+      );
+    case "timepicker":
+    case "datetimepicker":
+    case "countdown":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15 15" />
+        </svg>
+      );
+    case "button":
+      return (
+        <svg {...props}>
+          <rect x="3" y="7" width="18" height="10" rx="3" />
+          <line x1="8" y1="12" x2="16" y2="12" />
+        </svg>
+      );
+    case "badge":
+      return (
+        <svg {...props}>
+          <rect x="4" y="8" width="16" height="8" rx="4" />
+          <circle cx="8" cy="12" r="1" />
+        </svg>
+      );
+    case "card":
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <line x1="3" y1="9" x2="21" y2="9" />
+        </svg>
+      );
+    case "avatar":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="8" r="4" />
+          <path d="M5 20c1.5-3.5 4.2-5 7-5s5.5 1.5 7 5" />
+        </svg>
+      );
+    case "chatbubble":
+      return (
+        <svg {...props}>
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+      );
+    case "kbd":
+      return (
+        <svg {...props}>
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="6" y1="9" x2="6" y2="9" />
+          <line x1="10" y1="9" x2="10" y2="9" />
+          <line x1="14" y1="9" x2="14" y2="9" />
+          <line x1="18" y1="9" x2="18" y2="9" />
+          <line x1="8" y1="15" x2="16" y2="15" />
+        </svg>
+      );
+    case "accordion":
+    case "collapse":
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="6" rx="1" />
+          <rect x="3" y="14" width="18" height="6" rx="1" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...props}>
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+        </svg>
+      );
+  }
 }
 
 export default function App() {
@@ -213,53 +365,53 @@ export default function App() {
     {
       category: "Forms & Inputs",
       items: [
-        { id: "input", name: "Input", icon: "🔤", status: "ready" },
-        { id: "textarea", name: "Textarea", icon: "📝", status: "ready" },
-        { id: "select", name: "Select", icon: "🔽", status: "ready" },
-        { id: "switch", name: "Switch / Toggle", icon: "🔀", status: "ready" },
-        { id: "checkbox", name: "Checkbox", icon: "☑️", status: "ready" },
-        { id: "radio", name: "Radio Button", icon: "🔘", status: "ready" },
+        { id: "input", name: "Input", status: "ready" },
+        { id: "textarea", name: "Textarea", status: "ready" },
+        { id: "select", name: "Select", status: "ready" },
+        { id: "switch", name: "Switch / Toggle", status: "ready" },
+        { id: "checkbox", name: "Checkbox", status: "ready" },
+        { id: "radio", name: "Radio Button", status: "ready" },
       ],
     },
     {
       category: "Filter & Date / Time",
       items: [
-        { id: "filterchip", name: "Filter Chips", icon: "🏷️", status: "ready" },
-        { id: "datepicker", name: "Date Picker", icon: "📅", status: "ready" },
-        { id: "timepicker", name: "Time Picker", icon: "⏰", status: "ready" },
-        { id: "datetimepicker", name: "DateTime Picker", icon: "⏳", status: "ready" },
-        { id: "daterangepicker", name: "Date Range", icon: "🗓️", status: "ready" },
-        { id: "calendar", name: "Calendar", icon: "📆", status: "ready" },
+        { id: "filterchip", name: "Filter Chips", status: "ready" },
+        { id: "datepicker", name: "Date Picker", status: "ready" },
+        { id: "timepicker", name: "Time Picker", status: "ready" },
+        { id: "datetimepicker", name: "DateTime Picker", status: "ready" },
+        { id: "daterangepicker", name: "Date Range", status: "ready" },
+        { id: "calendar", name: "Calendar", status: "ready" },
       ],
     },
     {
       category: "Actions & Layout",
       items: [
-        { id: "button", name: "Button", icon: "🔘", status: "ready" },
-        { id: "badge", name: "Badge", icon: "🏷️", status: "ready" },
-        { id: "card", name: "Card", icon: "🃏", status: "ready" },
+        { id: "button", name: "Button", status: "ready" },
+        { id: "badge", name: "Badge", status: "ready" },
+        { id: "card", name: "Card", status: "ready" },
       ],
     },
     {
       category: "Data Display & Feedback",
       items: [
-        { id: "avatar", name: "Avatar", icon: "👤", status: "ready" },
-        { id: "chatbubble", name: "Chat bubble", icon: "💬", status: "ready" },
-        { id: "kbd", name: "Kbd", icon: "⌨️", status: "ready" },
-        { id: "accordion", name: "Accordion", icon: "📑", status: "ready" },
-        { id: "collapse", name: "Collapse", icon: "↕️", status: "ready" },
+        { id: "avatar", name: "Avatar", status: "ready" },
+        { id: "chatbubble", name: "Chat bubble", status: "ready" },
+        { id: "kbd", name: "Kbd", status: "ready" },
+        { id: "accordion", name: "Accordion", status: "ready" },
+        { id: "collapse", name: "Collapse", status: "ready" },
       ],
     },
     {
       category: "Roadmap",
       items: [
-        { id: "aura", name: "Aura", icon: "✨", status: "soon" },
-        { id: "carousel", name: "Carousel", icon: "🎠", status: "soon" },
-        { id: "countdown", name: "Countdown", icon: "⏳", status: "soon" },
-        { id: "diff", name: "Diff", icon: "🔀", status: "soon" },
-        { id: "hover3d", name: "Hover 3D card", icon: "🧊", status: "soon" },
-        { id: "hovergallery", name: "Hover Gallery", icon: "🖼️", status: "soon" },
-        { id: "list", name: "List", icon: "📋", status: "soon" },
+        { id: "aura", name: "Aura", status: "soon" },
+        { id: "carousel", name: "Carousel", status: "soon" },
+        { id: "countdown", name: "Countdown", status: "soon" },
+        { id: "diff", name: "Diff", status: "soon" },
+        { id: "hover3d", name: "Hover 3D card", status: "soon" },
+        { id: "hovergallery", name: "Hover Gallery", status: "soon" },
+        { id: "list", name: "List", status: "soon" },
       ],
     },
   ];
@@ -336,7 +488,10 @@ export default function App() {
               title="Search components"
               aria-label="Search components"
             >
-              🔍
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
             </button>
           )}
         </div>
@@ -349,9 +504,11 @@ export default function App() {
               <button
                 className={`nav-item-btn ${activeTab === "installation" ? "active" : ""}`}
                 onClick={() => setActiveTab("installation")}
-                title={isSidebarCollapsed ? "📦 Getting Started" : undefined}
+                title={isSidebarCollapsed ? "Getting Started" : undefined}
               >
-                <span className="nav-icon">📦</span>
+                <span className="nav-icon">
+                  <NavIcon id="installation" />
+                </span>
                 <span className="nav-label">Getting Started</span>
               </button>
             </li>
@@ -376,11 +533,13 @@ export default function App() {
                       onClick={() => setActiveTab(item.id)}
                       title={
                         isSidebarCollapsed
-                          ? `${item.icon} ${item.name} (${item.status === "ready" ? "Ready" : "Coming Soon"})`
+                          ? `${item.name} (${item.status === "ready" ? "Ready" : "Coming Soon"})`
                           : undefined
                       }
                     >
-                      <span className="nav-icon">{item.icon}</span>
+                      <span className="nav-icon">
+                        <NavIcon id={item.id} />
+                      </span>
                       <span className="nav-label">{item.name}</span>
                       <span className={`pill-status ${item.status === "ready" ? "pill-ready" : "pill-soon"}`}>
                         {item.status === "ready" ? "Ready" : "Soon"}
@@ -400,7 +559,25 @@ export default function App() {
             onClick={toggleTheme}
             title={isSidebarCollapsed ? (theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode") : undefined}
           >
-            <span>{theme === "dark" ? "🌙" : "☀️"}</span>
+            <span style={{ display: "inline-flex", alignItems: "center" }}>
+              {theme === "dark" ? (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+              )}
+            </span>
             <span>{theme === "dark" ? "Dark Mode" : "Light Mode"}</span>
           </button>
         </div>
@@ -1644,12 +1821,12 @@ export default function App() {
                       </CardHeader>
                       <CardContent>
                         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.5rem" }}>
-                          <span style={{ color: "#94a3b8", fontSize: "0.85rem" }}>Uptime</span>
+                          <span style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>Uptime</span>
                           <span style={{ fontWeight: 600 }}>99.98%</span>
                         </div>
                         <div style={{ display: "flex", justifyContent: "space-between" }}>
-                          <span style={{ color: "#94a3b8", fontSize: "0.85rem" }}>API Latency</span>
-                          <span style={{ fontWeight: 600, color: "#34d399" }}>24ms</span>
+                          <span style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>API Latency</span>
+                          <span style={{ fontWeight: 600, color: "var(--ui-primary-text)" }}>24ms</span>
                         </div>
                       </CardContent>
                       <CardFooter>
@@ -1878,14 +2055,14 @@ export default function App() {
               <div className="preview-box">
                 <div className="preview-canvas" style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                    <span style={{ color: "#94a3b8", width: "160px", fontSize: "0.9rem" }}>Command Palette:</span>
+                    <span style={{ color: "var(--text-secondary)", width: "160px", fontSize: "0.9rem" }}>Command Palette:</span>
                     <Kbd>⌘</Kbd>
                     <span>+</span>
                     <Kbd>K</Kbd>
                   </div>
 
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                    <span style={{ color: "#94a3b8", width: "160px", fontSize: "0.9rem" }}>Toggle Sidebar:</span>
+                    <span style={{ color: "var(--text-secondary)", width: "160px", fontSize: "0.9rem" }}>Toggle Sidebar:</span>
                     <Kbd>Ctrl</Kbd>
                     <span>+</span>
                     <Kbd>B</Kbd>
@@ -1992,11 +2169,13 @@ export default function App() {
               </h1>
               <p className="page-desc">Komponen ini dijadwalkan pada roadmap rilis berikutnya.</p>
             </header>
-            <div className="guide-card" style={{ textAlign: "center", padding: "4rem 2rem" }}>
-              <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>🛠️</div>
-              <h3 style={{ fontSize: "1.25rem", color: "#f8fafc", marginBottom: "0.5rem" }}>Roadmap In Progress</h3>
-              <p style={{ color: "#64748b", maxWidth: "450px", margin: "0 auto" }}>
-                Komponen <code>{activeTab}</code> sedang dipersiapkan dengan standar desain yang senada.
+            <div className="guide-card" style={{ textAlign: "center", padding: "3.5rem 2rem" }}>
+              <div style={{ display: "inline-flex", padding: "0.75rem", borderRadius: "8px", background: "var(--bg-subtle)", border: "1px solid var(--border-color)", color: "var(--text-secondary)", marginBottom: "1rem" }}>
+                <NavIcon id={activeTab} />
+              </div>
+              <h3 style={{ fontSize: "1.1rem", color: "var(--text-primary)", marginBottom: "0.4rem" }}>Scheduled in Roadmap</h3>
+              <p style={{ color: "var(--text-muted)", maxWidth: "420px", margin: "0 auto", fontSize: "0.85rem" }}>
+                Komponen <code>{activeTab}</code> sedang dipersiapkan sesuai spesifikasi arsitektur Koji Design System.
               </p>
             </div>
           </div>
