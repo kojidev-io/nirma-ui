@@ -20,6 +20,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   isClearable?: boolean;
   /** Handler saat tombol hapus diklik */
   onClear?: () => void;
+  /** Callback ringkas yang menerima string nilai baru (alternatif untuk onChange) */
+  onValueChange?: (value: string) => void;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -38,11 +40,35 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       required,
       className,
       value,
+      defaultValue,
+      onChange,
+      onValueChange,
       ...props
     },
     ref
   ) => {
-    const showClear = isClearable && Boolean(value) && !disabled;
+    const isControlled = value !== undefined;
+    const [innerValue, setInnerValue] = React.useState(String(defaultValue ?? ""));
+    const innerRef = React.useRef<HTMLInputElement | null>(null);
+    const setRefs = (node: HTMLInputElement | null) => {
+      innerRef.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
+    };
+    const currentValue = isControlled ? value : innerValue;
+    const showClear = isClearable && Boolean(currentValue) && !disabled;
+
+    const handleClear = () => {
+      if (!isControlled && innerRef.current) {
+        // Kosongkan input uncontrolled dan picu onChange lewat event native
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+        setter?.call(innerRef.current, "");
+        innerRef.current.dispatchEvent(new Event("input", { bubbles: true }));
+        innerRef.current.focus();
+      }
+      onClear?.();
+      if (isControlled) onValueChange?.("");
+    };
 
     const inputClasses = [
       styles.input,
@@ -68,11 +94,16 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           {leftIcon && <span className={styles.leftIconSlot}>{leftIcon}</span>}
 
           <input
-            ref={ref}
+            ref={setRefs}
             className={inputClasses}
             disabled={disabled}
             required={required}
-            value={value}
+            {...(isControlled ? { value } : { defaultValue })}
+            onChange={(e) => {
+              if (!isControlled) setInnerValue(e.target.value);
+              onChange?.(e);
+              onValueChange?.(e.target.value);
+            }}
             aria-invalid={Boolean(error)}
             {...props}
           />
@@ -83,7 +114,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 <button
                   type="button"
                   className={styles.clearBtn}
-                  onClick={onClear}
+                  onClick={handleClear}
                   aria-label="Clear input"
                   tabIndex={-1}
                 >

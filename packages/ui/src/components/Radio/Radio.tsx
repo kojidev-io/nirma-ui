@@ -8,6 +8,7 @@ interface RadioGroupContextType {
   size?: "sm" | "md" | "lg";
   variant?: "default" | "card";
   disabled?: boolean;
+  required?: boolean;
 }
 
 const RadioGroupContext = createContext<RadioGroupContextType | null>(null);
@@ -29,6 +30,12 @@ export interface RadioGroupProps {
   size?: "sm" | "md" | "lg";
   /** Nonaktifkan semua opsi */
   disabled?: boolean;
+  /** Tandai grup wajib dipilih (untuk validasi form native) */
+  required?: boolean;
+  /** Label aksesibel untuk grup */
+  "aria-label"?: string;
+  /** ID elemen yang melabeli grup */
+  "aria-labelledby"?: string;
   /** Child items */
   children: React.ReactNode;
   /** Class tambahan */
@@ -44,8 +51,11 @@ export function RadioGroup({
   variant = "default",
   size = "md",
   disabled = false,
+  required = false,
   children,
   className,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
 }: RadioGroupProps) {
   const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue || "");
   const isControlled = controlledValue !== undefined;
@@ -76,9 +86,16 @@ export function RadioGroup({
         size,
         variant,
         disabled,
+        required,
       }}
     >
-      <div role="radiogroup" className={groupClasses}>
+      <div
+        role="radiogroup"
+        aria-required={required || undefined}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        className={groupClasses}
+      >
         {children}
       </div>
     </RadioGroupContext.Provider>
@@ -130,6 +147,7 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
           name={ctx?.name}
           value={value}
           checked={isChecked}
+          required={ctx?.required}
           onChange={() => {}}
           disabled={isDisabled}
           style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}

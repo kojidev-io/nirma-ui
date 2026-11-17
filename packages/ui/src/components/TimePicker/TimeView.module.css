@@ -3,7 +3,7 @@
   flex-direction: column;
   background-color: var(--bg-surface, #111a1e);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 0.875rem;
   user-select: none;
   font-family: inherit;
@@ -21,7 +21,7 @@
   padding: 0.5rem 0.75rem;
   background-color: var(--control-bg, #142024);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   margin-bottom: 0.75rem;
 }
 
@@ -31,7 +31,7 @@
   font-variant-numeric: tabular-nums;
   color: var(--text-primary, #f8fafc);
   padding: 0.15rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: transparent;
   border: 1px solid transparent;
   cursor: pointer;
@@ -56,12 +56,12 @@
 }
 
 .ampmBadge {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--ui-primary-text, #34d399);
   background-color: var(--ui-primary-subtle, rgba(5, 150, 105, 0.15));
   padding: 0.15rem 0.35rem;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   text-transform: uppercase;
 }
 
@@ -72,7 +72,7 @@
   height: 180px;
   background-color: var(--control-bg, #142024);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 0.35rem;
 }
 
@@ -83,7 +83,7 @@
 }
 
 .columnTitle {
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-align: center;
   color: var(--text-muted, #64748b);
@@ -111,7 +111,7 @@
 
 .columnList::-webkit-scrollbar-thumb {
   background: var(--border-color, rgba(255, 255, 255, 0.15));
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .timeItem {
@@ -119,13 +119,13 @@
   align-items: center;
   justify-content: center;
   height: 28px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary, #94a3b8);
   background: transparent;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.12s ease;
   margin: 0 2px;
@@ -154,10 +154,10 @@
 }
 
 .presetChip {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   padding: 0.2rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   color: var(--text-secondary, #94a3b8);
@@ -183,10 +183,10 @@
 
 .nowBtn,
 .confirmBtn {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   padding: 0.25rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.15s ease;
 }

@@ -20,14 +20,14 @@
 }
 
 .label {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--text-primary, #f8fafc);
   line-height: 1.3;
 }
 
 .description {
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--text-muted, #64748b);
   line-height: 1.4;
 }
@@ -37,7 +37,7 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   background-color: var(--control-bg, #1e293b);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -104,4 +104,9 @@
 
 .lg.checked .thumb {
   transform: translateX(24px);
+}
+
+.labelLeft {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
 }

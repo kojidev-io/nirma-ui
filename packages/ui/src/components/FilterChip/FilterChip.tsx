@@ -1,4 +1,5 @@
 import React from "react";
+import { useControllable } from "../../hooks/useControllable";
 import styles from "./FilterChip.module.css";
 
 export interface FilterChipProps {
@@ -6,6 +7,10 @@ export interface FilterChipProps {
   label: React.ReactNode;
   /** Status filter aktif */
   active?: boolean;
+  /** Status awal untuk mode uncontrolled */
+  defaultActive?: boolean;
+  /** Dipanggil saat status aktif berubah akibat klik */
+  onChange?: (active: boolean) => void;
   /** Jumlah data / counter pada chip */
   count?: number;
   /** Ikon sisi kiri */
@@ -26,7 +31,9 @@ export const FilterChip = React.forwardRef<HTMLButtonElement, FilterChipProps>(
   (
     {
       label,
-      active = false,
+      active: activeProp,
+      defaultActive = false,
+      onChange,
       count,
       icon,
       size = "md",
@@ -38,6 +45,8 @@ export const FilterChip = React.forwardRef<HTMLButtonElement, FilterChipProps>(
     },
     ref
   ) => {
+    const [active, setActive] = useControllable<boolean>(activeProp, defaultActive, onChange);
+
     const chipClasses = [
       styles.chip,
       styles[size],
@@ -52,7 +61,10 @@ export const FilterChip = React.forwardRef<HTMLButtonElement, FilterChipProps>(
         ref={ref}
         type="button"
         className={chipClasses}
-        onClick={onClick}
+        onClick={() => {
+          setActive(!active);
+          onClick?.();
+        }}
         disabled={disabled}
         aria-pressed={active}
         {...props}

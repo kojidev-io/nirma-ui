@@ -11,6 +11,8 @@ const AccordionContext = createContext<AccordionContextType | null>(null);
 
 export interface AccordionProps extends React.HTMLAttributes<HTMLDivElement> {
   type?: "single" | "multiple";
+  /** Pada type="single", izinkan menutup panel yang sedang terbuka */
+  collapsible?: boolean;
   defaultValue?: string | string[];
   value?: string | string[];
   onValueChange?: (value: string[]) => void;
@@ -21,6 +23,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
     {
       children,
       type = "single",
+      collapsible = true,
       defaultValue,
       value,
       onValueChange,
@@ -47,7 +50,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
     const toggleItem = (val: string) => {
       let next: string[];
       if (type === "single") {
-        next = openValues.includes(val) ? [] : [val];
+        next = openValues.includes(val) ? (collapsible ? [] : [val]) : [val];
       } else {
         next = openValues.includes(val)
           ? openValues.filter((v) => v !== val)

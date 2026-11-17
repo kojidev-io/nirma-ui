@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { useControllable } from "../../hooks/useControllable";
 import styles from "./DatePicker.module.css";
 import { Calendar, formatDateStr, parseDateStr } from "../Calendar";
 
@@ -7,6 +8,8 @@ export interface DatePickerProps {
   label?: string;
   /** Nilai tanggal dalam format YYYY-MM-DD */
   value?: string;
+  /** Nilai awal untuk mode uncontrolled */
+  defaultValue?: string;
   /** Handler saat tanggal berubah */
   onChange?: (date: string) => void;
   /** Teks placeholder */
@@ -23,6 +26,10 @@ export interface DatePickerProps {
   minDate?: string;
   /** Batas tanggal maksimal (YYYY-MM-DD) */
   maxDate?: string;
+  /** Fungsi kustom untuk menonaktifkan tanggal tertentu */
+  isDateDisabled?: (date: string) => boolean;
+  /** Hari pertama dalam seminggu: 0 = Minggu, 1 = Senin */
+  firstDayOfWeek?: 0 | 1;
   /** Nonaktifkan input */
   disabled?: boolean;
   /** Tandai input wajib diisi */
@@ -63,7 +70,8 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
   (
     {
       label,
-      value = "",
+      value: valueProp,
+      defaultValue = "",
       onChange,
       placeholder = "Pilih tanggal...",
       helperText,
@@ -72,6 +80,8 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
       showPresets = true,
       minDate,
       maxDate,
+      isDateDisabled,
+      firstDayOfWeek,
       disabled = false,
       required = false,
       isClearable = true,
@@ -81,6 +91,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
     },
     ref
   ) => {
+    const [value, setValue] = useControllable<string>(valueProp, defaultValue, onChange);
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -127,18 +138,18 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
 
     const handleClear = (e: React.MouseEvent) => {
       e.stopPropagation();
-      onChange?.("");
+      setValue("");
     };
 
     const handlePreset = (offsetDays: number) => {
       if (disabled) return;
       const target = new Date();
       target.setDate(target.getDate() + offsetDays);
-      onChange?.(formatDateStr(target));
+      setValue(formatDateStr(target));
     };
 
     const handleDateSelect = (selectedDate: string) => {
-      onChange?.(selectedDate);
+      setValue(selectedDate);
       setIsOpen(false);
     };
 
@@ -217,10 +228,12 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
                 onChange={handleDateSelect}
                 minDate={minDate}
                 maxDate={maxDate}
+                isDateDisabled={isDateDisabled}
+                firstDayOfWeek={firstDayOfWeek}
                 showTodayButton
                 showClearButton={Boolean(value)}
                 onClear={() => {
-                  onChange?.("");
+                  setValue("");
                   setIsOpen(false);
                 }}
               />

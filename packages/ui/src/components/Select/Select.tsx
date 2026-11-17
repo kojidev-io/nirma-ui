@@ -20,6 +20,8 @@ export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectE
   placeholder?: string;
   /** Daftar opsi (opsional, dapat juga menggunakan children <option>) */
   options?: SelectOption[];
+  /** Callback ringkas yang menerima nilai opsi terpilih (alternatif untuk onChange) */
+  onValueChange?: (value: string) => void;
 }
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
@@ -35,6 +37,10 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       disabled,
       required,
       className,
+      value,
+      defaultValue,
+      onChange,
+      onValueChange,
       ...props
     },
     ref
@@ -59,6 +65,13 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             disabled={disabled}
             required={required}
             aria-invalid={Boolean(error)}
+            {...(value !== undefined
+              ? { value }
+              : { defaultValue: defaultValue ?? (placeholder ? "" : undefined) })}
+            onChange={(e) => {
+              onChange?.(e);
+              onValueChange?.(e.target.value);
+            }}
             {...props}
           >
             {placeholder && (

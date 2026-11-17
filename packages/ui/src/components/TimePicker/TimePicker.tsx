@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { useControllable } from "../../hooks/useControllable";
 import styles from "./TimePicker.module.css";
 import { TimeView } from "./TimeView";
 
@@ -7,6 +8,8 @@ export interface TimePickerProps {
   label?: string;
   /** Nilai waktu dalam format HH:mm */
   value?: string;
+  /** Nilai awal untuk mode uncontrolled */
+  defaultValue?: string;
   /** Handler saat waktu berubah */
   onChange?: (time: string) => void;
   /** Teks placeholder */
@@ -39,7 +42,8 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>(
   (
     {
       label,
-      value = "",
+      value: valueProp,
+      defaultValue = "",
       onChange,
       placeholder = "Pilih waktu...",
       helperText,
@@ -56,6 +60,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>(
     },
     ref
   ) => {
+    const [value, setValue] = useControllable<string>(valueProp, defaultValue, onChange);
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -102,7 +107,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>(
 
     const handleClear = (e: React.MouseEvent) => {
       e.stopPropagation();
-      onChange?.("");
+      setValue("");
     };
 
     const handlePreset = (timeStr: string) => {
@@ -111,9 +116,9 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>(
         const now = new Date();
         const hh = String(now.getHours()).padStart(2, "0");
         const mm = String(now.getMinutes()).padStart(2, "0");
-        onChange?.(`${hh}:${mm}`);
+        setValue(`${hh}:${mm}`);
       } else {
-        onChange?.(timeStr);
+        setValue(timeStr);
       }
     };
 
@@ -198,7 +203,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>(
               <TimeView
                 value={value}
                 onChange={(t) => {
-                  onChange?.(t);
+                  setValue(t);
                 }}
                 use12Hours={use12Hours}
                 minuteStep={minuteStep}

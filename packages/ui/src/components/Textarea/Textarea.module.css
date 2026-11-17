@@ -7,7 +7,7 @@
 }
 
 .label {
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--text-primary, #f8fafc);
   display: flex;
@@ -30,7 +30,7 @@
   color: var(--text-primary, #f8fafc);
   background-color: var(--control-bg, #142024);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   outline: none;
   resize: vertical;
   min-height: 80px;
@@ -56,12 +56,12 @@
 
 /* Sizes */
 .sm {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   padding: 0.5rem 0.75rem;
 }
 
 .md {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   padding: 0.625rem 0.875rem;
 }
 
@@ -75,7 +75,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
 }
 
 .errorText {

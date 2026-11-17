@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { useControllable } from "../../hooks/useControllable";
 import styles from "./DateTimePicker.module.css";
 import { Calendar, formatDateStr, parseDateStr } from "../Calendar";
 import { TimeView } from "../TimePicker/TimeView";
@@ -8,6 +9,8 @@ export interface DateTimePickerProps {
   label?: string;
   /** Nilai tanggal & waktu dalam format "YYYY-MM-DD HH:mm" */
   value?: string;
+  /** Nilai awal untuk mode uncontrolled */
+  defaultValue?: string;
   /** Handler saat tanggal atau waktu berubah */
   onChange?: (dateTime: string) => void;
   /** Teks placeholder */
@@ -24,6 +27,10 @@ export interface DateTimePickerProps {
   minDate?: string;
   /** Batas tanggal maksimal (YYYY-MM-DD) */
   maxDate?: string;
+  /** Fungsi kustom untuk menonaktifkan tanggal tertentu */
+  isDateDisabled?: (date: string) => boolean;
+  /** Hari pertama dalam seminggu: 0 = Minggu, 1 = Senin */
+  firstDayOfWeek?: 0 | 1;
   /** Gunakan format 12 jam (AM/PM) */
   use12Hours?: boolean;
   /** Nonaktifkan input */
@@ -83,7 +90,8 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
   (
     {
       label,
-      value = "",
+      value: valueProp,
+      defaultValue = "",
       onChange,
       placeholder = "Pilih tanggal & waktu...",
       helperText,
@@ -92,6 +100,8 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
       showPresets = true,
       minDate,
       maxDate,
+      isDateDisabled,
+      firstDayOfWeek,
       use12Hours = false,
       disabled = false,
       required = false,
@@ -102,6 +112,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
     },
     ref
   ) => {
+    const [value, setValue] = useControllable<string>(valueProp, defaultValue, onChange);
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -161,11 +172,11 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
 
     const handleClear = (e: React.MouseEvent) => {
       e.stopPropagation();
-      onChange?.("");
+      setValue("");
     };
 
     const handleApply = () => {
-      onChange?.(`${tempDate} ${tempTime}`);
+      setValue(`${tempDate} ${tempTime}`);
       setIsOpen(false);
     };
 
@@ -208,7 +219,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
       const tStr = `${h}:${m}`;
       setTempDate(dStr);
       setTempTime(tStr);
-      onChange?.(`${dStr} ${tStr}`);
+      setValue(`${dStr} ${tStr}`);
     };
 
     const inputClasses = [
@@ -289,6 +300,8 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
                     onChange={(d) => setTempDate(d)}
                     minDate={minDate}
                     maxDate={maxDate}
+                    isDateDisabled={isDateDisabled}
+                    firstDayOfWeek={firstDayOfWeek}
                     showTodayButton
                     showClearButton={false}
                   />

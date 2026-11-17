@@ -10,6 +10,8 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   size?: "sm" | "md" | "lg";
   /** Status indeterminate (antara checked dan unchecked) */
   indeterminate?: boolean;
+  /** Callback ringkas yang menerima status checked baru (alternatif untuk onChange) */
+  onCheckedChange?: (checked: boolean) => void;
 }
 
 export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
@@ -22,6 +24,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       checked: controlledChecked,
       defaultChecked = false,
       onChange,
+      onCheckedChange,
       disabled = false,
       className,
       ...props
@@ -38,7 +41,18 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         setUncontrolledChecked(e.target.checked);
       }
       onChange?.(e);
+      onCheckedChange?.(e.target.checked);
     };
+
+    const inputRef = React.useRef<HTMLInputElement | null>(null);
+    const setRefs = (node: HTMLInputElement | null) => {
+      inputRef.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
+    };
+    React.useEffect(() => {
+      if (inputRef.current) inputRef.current.indeterminate = indeterminate;
+    }, [indeterminate]);
 
     const isBoxActive = isChecked || indeterminate;
 
@@ -53,8 +67,9 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     return (
       <label className={`${styles.wrapper} ${disabled ? styles.disabled : ""} ${className || ""}`}>
         <input
-          ref={ref}
+          ref={setRefs}
           type="checkbox"
+          aria-checked={indeterminate ? "mixed" : isChecked}
           checked={isChecked}
           onChange={handleChange}
           disabled={disabled}

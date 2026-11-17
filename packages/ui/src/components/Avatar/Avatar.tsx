@@ -3,7 +3,10 @@ import styles from "./Avatar.module.css";
 
 export interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
   src?: string;
+  /** Teks alternatif gambar */
   alt?: string;
+  /** Nama pengguna; dipakai untuk membuat inisial saat gambar tidak ada */
+  name?: string;
   fallback?: React.ReactNode;
   size?: "xs" | "sm" | "md" | "lg" | "xl";
   shape?: "circle" | "rounded" | "square";
@@ -15,6 +18,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
     {
       src,
       alt = "Avatar",
+      name,
       fallback,
       size = "md",
       shape = "circle",
@@ -29,12 +33,13 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
     // Compute fallback initials if alt is given and no custom fallback
     const renderFallback = () => {
       if (fallback) return fallback;
-      if (alt) {
-        const parts = alt.trim().split(" ");
+      const source = name ?? alt;
+      if (source) {
+        const parts = source.trim().split(/\s+/);
         if (parts.length >= 2) {
           return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
         }
-        return alt.slice(0, 2).toUpperCase();
+        return source.slice(0, 2).toUpperCase();
       }
       return "??";
     };
@@ -53,7 +58,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
         {src && !hasError ? (
           <img
             src={src}
-            alt={alt}
+            alt={name ?? alt}
             className={styles.image}
             onError={() => setHasError(true)}
           />

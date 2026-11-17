@@ -27,17 +27,17 @@
 
 /* Shapes */
 .circle {
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
 }
 .circle .image {
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
 }
 
 .rounded {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 .rounded .image {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .square {
@@ -51,19 +51,19 @@
 .xs {
   width: 24px;
   height: 24px;
-  font-size: 0.625rem;
+  font-size: 0.8125rem;
 }
 
 .sm {
   width: 32px;
   height: 32px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .md {
   width: 40px;
   height: 40px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .lg {
@@ -87,7 +87,7 @@
   height: 28%;
   min-width: 8px;
   min-height: 8px;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   border: 2px solid var(--bg-surface, #090d0f);
 }
 

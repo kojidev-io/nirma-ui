@@ -34,6 +34,8 @@ import {
   DateTimePicker,
 } from "@pradnyakuswara/ui";
 import { CodeEditor } from "./components/CodeEditor";
+import { PropsTable } from "./components/PropsTable";
+import { FormDemo } from "./components/FormDemo";
 
 type NavTab =
   | "installation"
@@ -44,6 +46,7 @@ type NavTab =
   | "switch"
   | "checkbox"
   | "radio"
+  | "form"
   // Filter & Date / Time
   | "filterchip"
   | "datepicker"
@@ -71,7 +74,7 @@ type NavTab =
   | "list";
 
 type Theme = "dark" | "light";
-type FontTheme = "geist" | "inter" | "jakarta";
+type FontTheme = "genesis" | "inter" | "system";
 
 interface ComponentCategory {
   category: string;
@@ -232,10 +235,10 @@ function NavIcon({ id }: { id: NavTab }) {
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>(() => {
-    return (localStorage.getItem("theme") as Theme) || "dark";
+    return (localStorage.getItem("theme") as Theme) || "light";
   });
   const [fontTheme, setFontTheme] = useState<FontTheme>(() => {
-    return (localStorage.getItem("font_theme") as FontTheme) || "geist";
+    return (localStorage.getItem("font_theme") as FontTheme) || "genesis";
   });
   const [activeTab, setActiveTab] = useState<NavTab>("button");
   const [searchQuery, setSearchQuery] = useState("");
@@ -360,6 +363,35 @@ export default function App() {
   // Calendar
   const [calendarVal, setCalendarVal] = useState("2026-10-07");
 
+  // Demo props tambahan
+  const [btnFullWidth, setBtnFullWidth] = useState(false);
+  const [badgeIcon, setBadgeIcon] = useState(false);
+  const [badgeRemovable, setBadgeRemovable] = useState(false);
+  const [badgeRemoved, setBadgeRemoved] = useState(false);
+  const [textareaAutoResize, setTextareaAutoResize] = useState(false);
+  const [textareaResize, setTextareaResize] = useState<"none" | "vertical" | "horizontal" | "both">("vertical");
+  const [switchLabelLeft, setSwitchLabelLeft] = useState(false);
+  const [accCollapsible, setAccCollapsible] = useState(true);
+  const [dateTimeUse12, setDateTimeUse12] = useState(false);
+  const [timeUse12, setTimeUse12] = useState(false);
+  const [timeStep, setTimeStep] = useState(1);
+  const [limitMonth, setLimitMonth] = useState(false);
+  const [dateClearable, setDateClearable] = useState(true);
+  const [dateCustomFormat, setDateCustomFormat] = useState(false);
+  const [calMode, setCalMode] = useState<"single" | "range">("single");
+  const [calRange, setCalRange] = useState({ startDate: "2026-10-05", endDate: "2026-10-12" });
+  const minDateLimit = limitMonth ? "2026-10-01" : undefined;
+  const maxDateLimit = limitMonth ? "2026-10-31" : undefined;
+  const longDate = (d: string) =>
+    d ? new Date(d + "T00:00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "";
+  const [weekStartMonday, setWeekStartMonday] = useState(false);
+  const [disableWeekend, setDisableWeekend] = useState(false);
+  const firstDayOfWeek: 0 | 1 = weekStartMonday ? 1 : 0;
+  const isWeekend = (d: string) => {
+    const day = new Date(d + "T00:00:00").getDay();
+    return day === 0 || day === 6;
+  };
+
   // ================= CATALOG DEFINITIONS =================
   const categories: ComponentCategory[] = [
     {
@@ -371,6 +403,7 @@ export default function App() {
         { id: "switch", name: "Switch / Toggle", status: "ready" },
         { id: "checkbox", name: "Checkbox", status: "ready" },
         { id: "radio", name: "Radio Button", status: "ready" },
+        { id: "form", name: "Form (Demo)", status: "ready" },
       ],
     },
     {
@@ -557,7 +590,7 @@ export default function App() {
           <button
             className="theme-toggle-btn"
             onClick={toggleTheme}
-            title={isSidebarCollapsed ? (theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode") : undefined}
+            title={isSidebarCollapsed ? (theme === "dark" ? "Switch to Light Mode" : "Switch to Night Mode") : undefined}
           >
             <span style={{ display: "inline-flex", alignItems: "center" }}>
               {theme === "dark" ? (
@@ -578,7 +611,7 @@ export default function App() {
                 </svg>
               )}
             </span>
-            <span>{theme === "dark" ? "Dark Mode" : "Light Mode"}</span>
+            <span>{theme === "dark" ? "Night Mode" : "Light Mode"}</span>
           </button>
         </div>
       </aside>
@@ -603,6 +636,16 @@ export default function App() {
           </div>
 
           <div className="top-bar-right">
+            <div className="theme-segment" role="group" aria-label="Pilih mode tampilan">
+              <button type="button" className={theme === "light" ? "active" : ""} aria-pressed={theme === "light"} onClick={() => setTheme("light")}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+                Light
+              </button>
+              <button type="button" className={theme === "dark" ? "active" : ""} aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+                Night
+              </button>
+            </div>
             <div className="font-selector-wrap" title="Pilih Font Tipografi">
               <span className="font-selector-label">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -618,13 +661,31 @@ export default function App() {
                 onChange={(e) => setFontTheme(e.target.value as FontTheme)}
                 aria-label="Pilih Font Tipografi"
               >
-                <option value="geist">Geist (Modern Dev / Vercel)</option>
+                <option value="genesis">Genesis (General Sans + DM Sans)</option>
                 <option value="inter">Inter (SaaS Standard / Linear)</option>
-                <option value="jakarta">Plus Jakarta Sans (Startup)</option>
+                <option value="system">System UI</option>
               </select>
             </div>
           </div>
         </div>
+
+        {/* ================= FORM DEMO ================= */}
+        {activeTab === "form" && (
+          <div>
+            <div className="breadcrumb">Components / Forms & Inputs / Form</div>
+            <header className="page-header">
+              <h1 className="page-title">Form</h1>
+              <p className="page-desc">
+                Contoh form lengkap yang menggabungkan Input, Select, RadioGroup, Textarea, Switch, dan Checkbox. Bandingkan mode controlled (state di React) dengan uncontrolled (defaultValue dan FormData).
+              </p>
+            </header>
+
+            <div className="section-block">
+              <h2 className="section-heading">Form Playground</h2>
+              <FormDemo />
+            </div>
+          </div>
+        )}
 
         {/* ================= DOCS ================= */}
         {activeTab === "installation" && (
@@ -778,6 +839,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="input" />
           </div>
         )}
 
@@ -817,6 +880,30 @@ export default function App() {
                     />
                     Show Character Count
                   </label>
+
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={textareaAutoResize}
+                      onChange={(e) => setTextareaAutoResize(e.target.checked)}
+                    />
+                    autoResize
+                  </label>
+
+                  <div className="tool-group">
+                    <label>resize:</label>
+                    <select
+                      className="select-control"
+                      value={textareaResize}
+                      disabled={textareaAutoResize}
+                      onChange={(e) => setTextareaResize(e.target.value as typeof textareaResize)}
+                    >
+                      <option value="none">none</option>
+                      <option value="vertical">vertical</option>
+                      <option value="horizontal">horizontal</option>
+                      <option value="both">both</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -828,6 +915,8 @@ export default function App() {
                       onChange={(e) => setTextareaVal(e.target.value)}
                       size={textareaSize}
                       showCount={textareaShowCount}
+                      autoResize={textareaAutoResize}
+                      resize={textareaResize}
                       maxLength={180}
                       rows={4}
                       helperText="Gunakan teks yang padat dan informatif."
@@ -845,6 +934,7 @@ export default function App() {
   rows={4}
   maxLength={180}
   showCount
+  ${textareaAutoResize ? "autoResize" : `resize="${textareaResize}"`}
   required
 />`}
                   language="tsx"
@@ -853,6 +943,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="textarea" />
           </div>
         )}
 
@@ -932,6 +1024,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="select" />
           </div>
         )}
 
@@ -962,6 +1056,15 @@ export default function App() {
                       <option value="lg">lg</option>
                     </select>
                   </div>
+
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={switchLabelLeft}
+                      onChange={(e) => setSwitchLabelLeft(e.target.checked)}
+                    />
+                    labelPosition="left"
+                  </label>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -972,6 +1075,7 @@ export default function App() {
                       checked={switch1}
                       onChange={setSwitch1}
                       size={switchSize}
+                      labelPosition={switchLabelLeft ? "left" : "right"}
                     />
 
                     <Switch
@@ -980,6 +1084,7 @@ export default function App() {
                       checked={switch2}
                       onChange={setSwitch2}
                       size={switchSize}
+                      labelPosition={switchLabelLeft ? "left" : "right"}
                     />
 
                     <Switch
@@ -988,6 +1093,7 @@ export default function App() {
                       checked={false}
                       disabled
                       size={switchSize}
+                      labelPosition={switchLabelLeft ? "left" : "right"}
                     />
                   </div>
                 </div>
@@ -1006,6 +1112,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="switch" />
           </div>
         )}
 
@@ -1100,6 +1208,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="checkbox" />
           </div>
         )}
 
@@ -1189,6 +1299,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="radio" />
           </div>
         )}
 
@@ -1265,6 +1377,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="filterchip" />
           </div>
         )}
 
@@ -1304,6 +1418,48 @@ export default function App() {
                     />
                     Show Quick Presets
                   </label>
+
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={weekStartMonday}
+                      onChange={(e) => setWeekStartMonday(e.target.checked)}
+                    />
+                    firstDayOfWeek = 1
+                  </label>
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={disableWeekend}
+                      onChange={(e) => setDisableWeekend(e.target.checked)}
+                    />
+                    isDateDisabled: akhir pekan
+                  </label>
+
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={limitMonth}
+                      onChange={(e) => setLimitMonth(e.target.checked)}
+                    />
+                    minDate / maxDate: Okt 2026
+                  </label>
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={dateClearable}
+                      onChange={(e) => setDateClearable(e.target.checked)}
+                    />
+                    isClearable
+                  </label>
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={dateCustomFormat}
+                      onChange={(e) => setDateCustomFormat(e.target.checked)}
+                    />
+                    formatDisplay: tanggal panjang
+                  </label>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -1314,6 +1470,12 @@ export default function App() {
                       onChange={setDateVal}
                       size={dateSize}
                       showPresets={dateShowPresets}
+                      firstDayOfWeek={firstDayOfWeek}
+                      isDateDisabled={disableWeekend ? isWeekend : undefined}
+                      minDate={minDateLimit}
+                      maxDate={maxDateLimit}
+                      isClearable={dateClearable}
+                      formatDisplay={dateCustomFormat ? longDate : undefined}
                       helperText="Klik input untuk membuka kalender kustom tema deep jade."
                       required
                     />
@@ -1327,7 +1489,7 @@ export default function App() {
   onChange={setDateVal}
   size="${dateSize}"
   showPresets={${dateShowPresets}}
-  required
+  ${limitMonth ? 'minDate="2026-10-01"\n  maxDate="2026-10-31"\n  ' : ""}${dateClearable ? "" : "isClearable={false}\n  "}${dateCustomFormat ? "formatDisplay={(d) => longDate(d)}\n  " : ""}  required
 />`}
                   language="tsx"
                   filename="DatePickerDemo.tsx"
@@ -1335,6 +1497,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="datepicker" />
           </div>
         )}
 
@@ -1365,6 +1529,28 @@ export default function App() {
                       <option value="lg">lg</option>
                     </select>
                   </div>
+
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={timeUse12}
+                      onChange={(e) => setTimeUse12(e.target.checked)}
+                    />
+                    use12Hours
+                  </label>
+                  <div className="tool-group">
+                    <label>minuteStep:</label>
+                    <select
+                      className="select-control"
+                      value={timeStep}
+                      onChange={(e) => setTimeStep(Number(e.target.value))}
+                    >
+                      <option value={1}>1</option>
+                      <option value={5}>5</option>
+                      <option value={15}>15</option>
+                      <option value={30}>30</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -1374,6 +1560,8 @@ export default function App() {
                       value={timeVal}
                       onChange={setTimeVal}
                       size={timeSize}
+                      use12Hours={timeUse12}
+                      minuteStep={timeStep}
                       helperText="Klik untuk memilih jam dan menit secara kustom tanpa picker bawaan browser."
                       required
                     />
@@ -1386,7 +1574,7 @@ export default function App() {
   value="${timeVal}"
   onChange={setTimeVal}
   size="${timeSize}"
-  showPresets
+  ${timeUse12 ? "use12Hours\n  " : ""}${timeStep !== 1 ? `minuteStep={${timeStep}}\n  ` : ""}showPresets
   required
 />`}
                   language="tsx"
@@ -1395,6 +1583,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="timepicker" />
           </div>
         )}
 
@@ -1425,6 +1615,40 @@ export default function App() {
                       <option value="lg">lg</option>
                     </select>
                   </div>
+
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={dateTimeUse12}
+                      onChange={(e) => setDateTimeUse12(e.target.checked)}
+                    />
+                    use12Hours
+                  </label>
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={weekStartMonday}
+                      onChange={(e) => setWeekStartMonday(e.target.checked)}
+                    />
+                    firstDayOfWeek = 1
+                  </label>
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={disableWeekend}
+                      onChange={(e) => setDisableWeekend(e.target.checked)}
+                    />
+                    isDateDisabled: akhir pekan
+                  </label>
+
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={limitMonth}
+                      onChange={(e) => setLimitMonth(e.target.checked)}
+                    />
+                    minDate / maxDate: Okt 2026
+                  </label>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -1434,6 +1658,11 @@ export default function App() {
                       value={dateTimeVal}
                       onChange={setDateTimeVal}
                       size={dateTimeSize}
+                      use12Hours={dateTimeUse12}
+                      firstDayOfWeek={firstDayOfWeek}
+                      isDateDisabled={disableWeekend ? isWeekend : undefined}
+                      minDate={minDateLimit}
+                      maxDate={maxDateLimit}
                       helperText="Pilih tanggal di panel kiri dan jam/menit di panel kanan popover."
                       required
                     />
@@ -1446,7 +1675,7 @@ export default function App() {
   value="${dateTimeVal}"
   onChange={setDateTimeVal}
   size="${dateTimeSize}"
-  showPresets
+  ${dateTimeUse12 ? "use12Hours\n  " : ""}${weekStartMonday ? "firstDayOfWeek={1}\n  " : ""}${disableWeekend ? "isDateDisabled={(d) => [0, 6].includes(new Date(d).getDay())}\n  " : ""}${limitMonth ? 'minDate="2026-10-01"\n  maxDate="2026-10-31"\n  ' : ""}showPresets
   required
 />`}
                   language="tsx"
@@ -1455,6 +1684,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="datetimepicker" />
           </div>
         )}
 
@@ -1472,12 +1703,35 @@ export default function App() {
             <div className="section-block">
               <h2 className="section-heading">Date Range Playground</h2>
               <div className="preview-box">
+                <div className="playground-toolbar">
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={weekStartMonday}
+                      onChange={(e) => setWeekStartMonday(e.target.checked)}
+                    />
+                    firstDayOfWeek = 1 (Senin)
+                  </label>
+
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={limitMonth}
+                      onChange={(e) => setLimitMonth(e.target.checked)}
+                    />
+                    minDate / maxDate: Okt 2026
+                  </label>
+                </div>
+
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div style={{ width: "100%", maxWidth: "480px" }}>
                     <DateRangePicker
                       label="Filter Periode Analitik"
                       value={dateRange}
                       onChange={setDateRange}
+                      firstDayOfWeek={firstDayOfWeek}
+                      minDate={minDateLimit}
+                      maxDate={maxDateLimit}
                     />
                   </div>
                 </div>
@@ -1497,6 +1751,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="daterangepicker" />
           </div>
         )}
 
@@ -1514,28 +1770,79 @@ export default function App() {
             <div className="section-block">
               <h2 className="section-heading">Inline Calendar Playground</h2>
               <div className="preview-box">
+                <div className="playground-toolbar">
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={weekStartMonday}
+                      onChange={(e) => setWeekStartMonday(e.target.checked)}
+                    />
+                    firstDayOfWeek = 1 (Senin)
+                  </label>
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={disableWeekend}
+                      onChange={(e) => setDisableWeekend(e.target.checked)}
+                    />
+                    isDateDisabled: akhir pekan
+                  </label>
+
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={limitMonth}
+                      onChange={(e) => setLimitMonth(e.target.checked)}
+                    />
+                    minDate / maxDate: Okt 2026
+                  </label>
+                  <div className="tool-group">
+                    <label>mode:</label>
+                    <select
+                      className="select-control"
+                      value={calMode}
+                      onChange={(e) => setCalMode(e.target.value as "single" | "range")}
+                    >
+                      <option value="single">single</option>
+                      <option value="range">range</option>
+                    </select>
+                  </div>
+                </div>
+
                 <div className="preview-canvas" style={{ padding: "2.5rem", display: "flex", justifyContent: "center" }}>
                   <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem" }}>
                     <Calendar
-                      mode="single"
+                      mode={calMode}
                       value={calendarVal}
                       onChange={setCalendarVal}
+                      rangeValue={calRange}
+                      onRangeChange={setCalRange}
+                      minDate={minDateLimit}
+                      maxDate={maxDateLimit}
+                      firstDayOfWeek={firstDayOfWeek}
+                      isDateDisabled={disableWeekend ? isWeekend : undefined}
                       showTodayButton
                       showClearButton
-                      onClear={() => setCalendarVal("")}
+                      onClear={() => (calMode === "range" ? setCalRange({ startDate: "", endDate: "" }) : setCalendarVal(""))}
                     />
                     <div style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
-                      Tanggal terpilih: <strong style={{ color: "var(--ui-primary-text)" }}>{calendarVal || "Belum ada"}</strong>
+                      Tanggal terpilih:{" "}
+                      <strong style={{ color: "var(--ui-primary-text)" }}>
+                        {calMode === "range"
+                          ? calRange.startDate && calRange.endDate
+                            ? `${calRange.startDate} → ${calRange.endDate}`
+                            : "Belum ada"
+                          : calendarVal || "Belum ada"}
+                      </strong>
                     </div>
                   </div>
                 </div>
 
                 <CodeEditor
                   code={`<Calendar
-  mode="single"
-  value="${calendarVal}"
-  onChange={setCalendarVal}
-  showTodayButton
+  mode="${calMode}"
+  ${calMode === "range" ? "rangeValue={range}\n  onRangeChange={setRange}" : `value="${calendarVal}"\n  onChange={setCalendarVal}`}
+  ${limitMonth ? 'minDate="2026-10-01"\n  maxDate="2026-10-31"\n  ' : ""}  ${weekStartMonday ? "firstDayOfWeek={1}\n  " : ""}${disableWeekend ? "isDateDisabled={(d) => [0, 6].includes(new Date(d).getDay())}\n  " : ""}showTodayButton
   showClearButton
 />`}
                   language="tsx"
@@ -1544,6 +1851,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="calendar" />
           </div>
         )}
 
@@ -1607,6 +1916,15 @@ export default function App() {
                     disabled
                   </label>
 
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={btnFullWidth}
+                      onChange={(e) => setBtnFullWidth(e.target.checked)}
+                    />
+                    fullWidth
+                  </label>
+
                   <div className="tool-group">
                     <label>Text:</label>
                     <input
@@ -1625,13 +1943,14 @@ export default function App() {
                     size={btnSize}
                     isLoading={btnLoading}
                     disabled={btnDisabled}
+                    fullWidth={btnFullWidth}
                   >
                     {btnText}
                   </Button>
                 </div>
 
                 <CodeEditor
-                  code={`<Button variant="${btnVariant}" size="${btnSize}"${btnLoading ? " isLoading" : ""}${btnDisabled ? " disabled" : ""}>
+                  code={`<Button variant="${btnVariant}" size="${btnSize}"${btnLoading ? " isLoading" : ""}${btnDisabled ? " disabled" : ""}${btnFullWidth ? " fullWidth" : ""}>
   ${btnText}
 </Button>`}
                   language="tsx"
@@ -1652,6 +1971,8 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            <PropsTable tab="button" />
           </div>
         )}
 
@@ -1719,6 +2040,24 @@ export default function App() {
                     Pulsing Ping
                   </label>
 
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={badgeIcon}
+                      onChange={(e) => setBadgeIcon(e.target.checked)}
+                    />
+                    icon
+                  </label>
+
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={badgeRemovable}
+                      onChange={(e) => { setBadgeRemovable(e.target.checked); setBadgeRemoved(false); }}
+                    />
+                    onRemove
+                  </label>
+
                   <div className="tool-group">
                     <label>Text:</label>
                     <input
@@ -1732,18 +2071,32 @@ export default function App() {
                 </div>
 
                 <div className="preview-canvas">
-                  <Badge
-                    variant={badgeVariant}
-                    size={badgeSize}
-                    dot={badgeDot}
-                    ping={badgePing}
-                  >
-                    {badgeText}
-                  </Badge>
+                  {badgeRemoved ? (
+                    <Button variant="secondary" size="sm" onClick={() => setBadgeRemoved(false)}>
+                      Tampilkan lagi
+                    </Button>
+                  ) : (
+                    <Badge
+                      variant={badgeVariant}
+                      size={badgeSize}
+                      dot={badgeDot}
+                      ping={badgePing}
+                      icon={
+                        badgeIcon ? (
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                        ) : undefined
+                      }
+                      onRemove={badgeRemovable ? () => setBadgeRemoved(true) : undefined}
+                    >
+                      {badgeText}
+                    </Badge>
+                  )}
                 </div>
 
                 <CodeEditor
-                  code={`<Badge variant="${badgeVariant}" size="${badgeSize}"${badgeDot ? " dot" : ""}${badgePing ? " ping" : ""}>
+                  code={`<Badge variant="${badgeVariant}" size="${badgeSize}"${badgeDot ? " dot" : ""}${badgePing ? " ping" : ""}${badgeIcon ? " icon={<CheckIcon />}" : ""}${badgeRemovable ? " onRemove={() => {}}" : ""}>
   ${badgeText}
 </Badge>`}
                   language="tsx"
@@ -1766,6 +2119,8 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            <PropsTable tab="badge" />
           </div>
         )}
 
@@ -1822,11 +2177,11 @@ export default function App() {
                       <CardContent>
                         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.5rem" }}>
                           <span style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>Uptime</span>
-                          <span style={{ fontWeight: 600 }}>99.98%</span>
+                          <span style={{ fontWeight: 700 }}>99.98%</span>
                         </div>
                         <div style={{ display: "flex", justifyContent: "space-between" }}>
                           <span style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>API Latency</span>
-                          <span style={{ fontWeight: 600, color: "var(--ui-primary-text)" }}>24ms</span>
+                          <span style={{ fontWeight: 700, color: "var(--ui-primary-text)" }}>24ms</span>
                         </div>
                       </CardContent>
                       <CardFooter>
@@ -1856,6 +2211,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="card" />
           </div>
         )}
 
@@ -1873,9 +2230,20 @@ export default function App() {
             <div className="section-block">
               <h2 className="section-heading">Single Open (FAQ Pattern)</h2>
               <div className="preview-box">
+                <div className="playground-toolbar">
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={accCollapsible}
+                      onChange={(e) => setAccCollapsible(e.target.checked)}
+                    />
+                    collapsible
+                  </label>
+                </div>
+
                 <div className="preview-canvas" style={{ padding: "2rem" }}>
                   <div style={{ maxWidth: "600px", width: "100%" }}>
-                    <Accordion type="single" defaultValue="item-1">
+                    <Accordion type="single" collapsible={accCollapsible} defaultValue="item-1">
                       <AccordionItem value="item-1">
                         <AccordionTrigger>Bagaimana cara menginstal library ini?</AccordionTrigger>
                         <AccordionContent>
@@ -1901,7 +2269,7 @@ export default function App() {
                 </div>
 
                 <CodeEditor
-                  code={`<Accordion type="single" defaultValue="item-1">
+                  code={`<Accordion type="single"${accCollapsible ? "" : " collapsible={false}"} defaultValue="item-1">
   <AccordionItem value="item-1">
     <AccordionTrigger>Bagaimana cara menginstal library ini?</AccordionTrigger>
     <AccordionContent>
@@ -1915,6 +2283,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab={activeTab} />
           </div>
         )}
 
@@ -1987,7 +2357,7 @@ export default function App() {
 
                   {/* Fallback Initials */}
                   <Avatar
-                    alt="Budi Santoso"
+                    name="Budi Santoso"
                     size={avatarSize}
                     shape={avatarShape}
                     status={avatarStatus}
@@ -2001,7 +2371,10 @@ export default function App() {
   size="${avatarSize}"
   shape="${avatarShape}"
   status="${avatarStatus}"
-/>`}
+/>
+
+{/* Inisial otomatis dari prop name */}
+<Avatar name="Budi Santoso" size="${avatarSize}" />`}
                   language="tsx"
                   filename="AvatarDemo.tsx"
                   breadcrumb="src > components > Avatar.tsx > <Avatar>"
@@ -2036,6 +2409,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="avatar" />
           </div>
         )}
 
@@ -2081,6 +2456,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="kbd" />
           </div>
         )}
 
@@ -2108,7 +2485,7 @@ export default function App() {
                       />
                       <ChatBubble placement="start">
                         <ChatBubbleHeader>
-                          <span style={{ fontWeight: 600 }}>Pradnya</span>
+                          <span style={{ fontWeight: 700 }}>Pradnya</span>
                           <span>12:45 PM</span>
                         </ChatBubbleHeader>
                         <ChatBubbleMessage variant="default">
@@ -2121,7 +2498,7 @@ export default function App() {
                       <ChatBubble placement="end">
                         <ChatBubbleHeader>
                           <span>12:46 PM</span>
-                          <span style={{ fontWeight: 600 }}>You</span>
+                          <span style={{ fontWeight: 700 }}>You</span>
                         </ChatBubbleHeader>
                         <ChatBubbleMessage variant="primary">
                           Sudah! Ada Input, Textarea, Select, Switch, Checkbox, Radio, FilterChip, DatePicker, DateRangePicker, dan TimePicker!
@@ -2156,6 +2533,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <PropsTable tab="chatbubble" />
           </div>
         )}
 
@@ -2170,12 +2549,12 @@ export default function App() {
               <p className="page-desc">Komponen ini dijadwalkan pada roadmap rilis berikutnya.</p>
             </header>
             <div className="guide-card" style={{ textAlign: "center", padding: "3.5rem 2rem" }}>
-              <div style={{ display: "inline-flex", padding: "0.75rem", borderRadius: "8px", background: "var(--bg-subtle)", border: "1px solid var(--border-color)", color: "var(--text-secondary)", marginBottom: "1rem" }}>
+              <div style={{ display: "inline-flex", padding: "0.75rem", borderRadius: "var(--radius-md)", background: "var(--bg-subtle)", border: "1px solid var(--border-color)", color: "var(--text-secondary)", marginBottom: "1rem" }}>
                 <NavIcon id={activeTab} />
               </div>
               <h3 style={{ fontSize: "1.1rem", color: "var(--text-primary)", marginBottom: "0.4rem" }}>Scheduled in Roadmap</h3>
               <p style={{ color: "var(--text-muted)", maxWidth: "420px", margin: "0 auto", fontSize: "0.85rem" }}>
-                Komponen <code>{activeTab}</code> sedang dipersiapkan sesuai spesifikasi arsitektur Koji Design System.
+                Komponen <code>{activeTab}</code> sedang dipersiapkan sesuai spesifikasi arsitektur Genesis Design System.
               </p>
             </div>
           </div>

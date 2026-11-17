@@ -1,13 +1,19 @@
 import React from "react";
 import styles from "./Switch.module.css";
 
-export interface SwitchProps {
+export interface SwitchProps
+  extends Omit<
+    React.InputHTMLAttributes<HTMLInputElement>,
+    "size" | "onChange" | "checked" | "defaultChecked" | "type" | "className"
+  > {
   /** Label teks samping toggle switch */
   label?: string;
   /** Deskripsi keterangan pelengkap */
   description?: string;
   /** Ukuran switch */
   size?: "sm" | "md" | "lg";
+  /** Posisi label relatif terhadap toggle */
+  labelPosition?: "left" | "right";
   /** Status aktif (terkontrol) */
   checked?: boolean;
   /** Status aktif awal (tidak terkontrol) */
@@ -28,12 +34,14 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
       label,
       description,
       size = "md",
+      labelPosition = "right",
       checked: controlledChecked,
       defaultChecked = false,
       onChange,
       disabled = false,
       name,
       className,
+      required,
       ...props
     },
     ref
@@ -68,7 +76,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
 
     return (
       <label
-        className={`${styles.wrapper} ${disabled ? styles.disabled : ""} ${className || ""}`}
+        className={`${styles.wrapper} ${labelPosition === "left" ? styles.labelLeft : ""} ${disabled ? styles.disabled : ""} ${className || ""}`}
         onClick={handleToggle}
       >
         <input
@@ -78,6 +86,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
           checked={isChecked}
           onChange={() => {}}
           disabled={disabled}
+          required={required}
           style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}
           {...props}
         />

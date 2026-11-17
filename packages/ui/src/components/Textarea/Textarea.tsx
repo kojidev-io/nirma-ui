@@ -12,6 +12,12 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
   size?: "sm" | "md" | "lg";
   /** Tampilkan penghitung karakter */
   showCount?: boolean;
+  /** Tinggi menyesuaikan isi secara otomatis (resize handle dinonaktifkan) */
+  autoResize?: boolean;
+  /** Callback ringkas yang menerima string nilai baru (alternatif untuk onChange) */
+  onValueChange?: (value: string) => void;
+  /** Perilaku resize handle */
+  resize?: "none" | "vertical" | "horizontal" | "both";
 }
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
@@ -22,8 +28,14 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       error,
       size = "md",
       showCount = false,
+      resize = "vertical",
+      autoResize = false,
+      onChange,
+      onValueChange,
+      style,
       maxLength,
       value,
+      defaultValue,
       required,
       disabled,
       className,
@@ -32,7 +44,24 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     },
     ref
   ) => {
-    const currentLength = typeof value === "string" ? value.length : 0;
+    const innerRef = React.useRef<HTMLTextAreaElement | null>(null);
+    const setRefs = (node: HTMLTextAreaElement | null) => {
+      innerRef.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) (ref as React.MutableRefObject<HTMLTextAreaElement | null>).current = node;
+    };
+    const fit = () => {
+      const el = innerRef.current;
+      if (autoResize && el) {
+        el.style.height = "auto";
+        el.style.height = `${el.scrollHeight}px`;
+      }
+    };
+    React.useLayoutEffect(fit, [value, autoResize]);
+    React.useEffect(fit, []);
+
+    const [innerLength, setInnerLength] = React.useState(String(defaultValue ?? "").length);
+    const currentLength = typeof value === "string" ? value.length : innerLength;
     const isAtLimit = maxLength ? currentLength >= maxLength : false;
 
     const textareaClasses = [styles.textarea, styles[size], className]
@@ -50,11 +79,18 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
 
         <div className={styles.textareaContainer}>
           <textarea
-            ref={ref}
+            ref={setRefs}
             className={textareaClasses}
             rows={rows}
+            style={{ resize: autoResize ? "none" : resize, overflow: autoResize ? "hidden" : undefined, ...style }}
+            onChange={(e) => {
+              fit();
+              if (value === undefined) setInnerLength(e.target.value.length);
+              onChange?.(e);
+              onValueChange?.(e.target.value);
+            }}
             maxLength={maxLength}
-            value={value}
+            {...(value !== undefined ? { value } : { defaultValue })}
             disabled={disabled}
             required={required}
             aria-invalid={Boolean(error)}

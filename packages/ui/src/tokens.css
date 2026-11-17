@@ -1,144 +1,193 @@
 /* ==========================================================================
-   Koji Design System — Core & Semantic Tokens (@pradnyakuswara/ui)
-   Philosophy: Quiet Precision, Tactile Depth, Zero AI Slop
+   Genesis Design System — Core & Semantic Tokens (@pradnyakuswara/ui)
+   Editorial precision: indigo for interactive only, flat cards, hairline borders
    ========================================================================== */
 
 :root,
-:root[data-theme="dark"] {
-  /* 1. Surface Hierarchy (Obsidian & Slate-Jade) */
-  --bg-base: #090d0f;
-  --bg-sidebar: #0c1114;
-  --bg-surface: #10171a;
-  --bg-elevated: #141d21;
-  --bg-subtle: rgba(255, 255, 255, 0.035);
-  --bg-canvas: #0b1012;
-
-  /* 2. Typography & Ink */
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-
-  /* 3. Borders & Hairlines */
-  --border-color: rgba(255, 255, 255, 0.085);
-  --border-subtle: rgba(255, 255, 255, 0.045);
-
-  /* 4. Interactive Controls & Containers */
-  --control-bg: #121a1e;
-  --control-hover: rgba(255, 255, 255, 0.05);
-  --control-text: #f1f5f9;
-  --card-bg: #10171a;
-  --card-border: rgba(255, 255, 255, 0.085);
-  --card-footer-bg: rgba(0, 0, 0, 0.18);
-
-  /* 5. Brand & Primary Action Tokens (Koji Deep Jade) */
-  --ui-primary: #059669;
-  --ui-primary-hover: #047857;
-  --ui-primary-active: #065f46;
-  --ui-primary-fg: #ffffff;
-  --ui-primary-subtle: rgba(5, 150, 105, 0.12);
-  --ui-primary-border: rgba(16, 185, 129, 0.28);
-  --ui-primary-border-hover: rgba(16, 185, 129, 0.45);
-  --ui-primary-ring: rgba(16, 185, 129, 0.28);
-  --ui-primary-shadow: rgba(0, 0, 0, 0.25);
-  --ui-primary-shadow-hover: rgba(0, 0, 0, 0.35);
-  --ui-primary-text: #34d399;
-
-  /* 6. Secondary Action Tokens */
-  --ui-secondary: rgba(255, 255, 255, 0.045);
-  --ui-secondary-hover: rgba(255, 255, 255, 0.08);
-  --ui-secondary-border: rgba(255, 255, 255, 0.1);
-  --ui-secondary-border-hover: rgba(255, 255, 255, 0.18);
-  --ui-secondary-fg: #e2e8f0;
-
-  /* 7. Semantic Status Tokens */
-  --ui-success: #34d399;
-  --ui-success-subtle: rgba(16, 185, 129, 0.12);
-  --ui-success-border: rgba(16, 185, 129, 0.25);
-
-  --ui-warning: #fbbf24;
-  --ui-warning-subtle: rgba(245, 158, 11, 0.12);
-  --ui-warning-border: rgba(245, 158, 11, 0.25);
-
-  --ui-danger: #f87171;
-  --ui-danger-subtle: rgba(239, 68, 68, 0.12);
-  --ui-danger-border: rgba(239, 68, 68, 0.28);
-  --ui-danger-ring: rgba(239, 68, 68, 0.22);
-}
-
 :root[data-theme="light"] {
-  /* 1. Surface Hierarchy (Warm Architectural Stone & Paper) */
-  --bg-base: #f8faf9;
-  --bg-sidebar: #f3f5f4;
+  /* 1. Surface Hierarchy */
+  --bg-base: #fafafa;
+  --bg-sidebar: #ffffff;
   --bg-surface: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-subtle: rgba(15, 23, 42, 0.035);
-  --bg-canvas: #f4f6f5;
+  --bg-subtle: #f3f4f6;
+  --bg-canvas: #fafafa;
+  --canvas-dots: rgba(10, 10, 10, 0.08);
 
   /* 2. Typography & Ink */
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-primary: #0a0a0a;
+  --text-secondary: #6b6b6b;
+  --text-muted: #9c9c9c;
 
   /* 3. Borders & Hairlines */
-  --border-color: rgba(15, 23, 42, 0.1);
-  --border-subtle: rgba(15, 23, 42, 0.05);
+  --border-color: #e8e8ec;
+  --border-subtle: #f0f0f3;
 
   /* 4. Interactive Controls & Containers */
+  --toolbar-bg: #fafafa;
   --control-bg: #ffffff;
-  --control-hover: rgba(15, 23, 42, 0.04);
-  --control-text: #0f172a;
+  --control-hover: rgba(10, 10, 10, 0.04);
+  --control-text: #0a0a0a;
   --card-bg: #ffffff;
-  --card-border: rgba(15, 23, 42, 0.1);
-  --card-footer-bg: #f8faf9;
+  --card-border: #e8e8ec;
+  --card-footer-bg: #fafafa;
+  --code-bg: #0a0a0a;
+  --code-text: #a5b4fc;
+  --primary-accent: #6366f1;
 
-  /* 5. Brand & Primary Action Tokens (Koji Deep Jade) */
-  --ui-primary: #059669;
-  --ui-primary-hover: #047857;
-  --ui-primary-active: #065f46;
+  /* 5. Brand & Primary Action Tokens (Genesis Indigo) */
+  --ui-primary: #6366f1;
+  --ui-primary-hover: #4f46e5;
+  --ui-primary-active: #4338ca;
   --ui-primary-fg: #ffffff;
-  --ui-primary-subtle: rgba(5, 150, 105, 0.08);
-  --ui-primary-border: rgba(5, 150, 105, 0.25);
-  --ui-primary-border-hover: rgba(5, 150, 105, 0.42);
-  --ui-primary-ring: rgba(5, 150, 105, 0.22);
-  --ui-primary-shadow: rgba(15, 23, 42, 0.06);
-  --ui-primary-shadow-hover: rgba(15, 23, 42, 0.1);
-  --ui-primary-text: #047857;
+  --ui-primary-subtle: rgba(99, 102, 241, 0.08);
+  --ui-primary-border: rgba(99, 102, 241, 0.3);
+  --ui-primary-border-hover: rgba(99, 102, 241, 0.55);
+  --ui-primary-ring: rgba(99, 102, 241, 0.12);
+  --ui-primary-shadow: transparent;
+  --ui-primary-shadow-hover: rgba(99, 102, 241, 0.35);
+  --ui-primary-text: #4f46e5;
+
+  /* Brand highlight — reserved for the DESIGN.md highlight on the homepage */
+  --brand-secondary: #20970b;
 
   /* 6. Secondary Action Tokens */
-  --ui-secondary: #f3f5f4;
-  --ui-secondary-hover: #e7ecea;
-  --ui-secondary-border: rgba(15, 23, 42, 0.12);
-  --ui-secondary-border-hover: rgba(15, 23, 42, 0.22);
-  --ui-secondary-fg: #0f172a;
+  --ui-secondary: transparent;
+  --ui-secondary-hover: rgba(10, 10, 10, 0.04);
+  --ui-secondary-border: #e8e8ec;
+  --ui-secondary-border-hover: #d4d4da;
+  --ui-secondary-fg: #0a0a0a;
 
   /* 7. Semantic Status Tokens */
-  --ui-success: #047857;
-  --ui-success-subtle: rgba(5, 150, 105, 0.1);
-  --ui-success-border: rgba(5, 150, 105, 0.25);
+  --ui-success: #10b981;
+  --ui-success-subtle: rgba(16, 185, 129, 0.1);
+  --ui-success-border: rgba(16, 185, 129, 0.3);
 
-  --ui-warning: #b45309;
+  --ui-warning: #f59e0b;
   --ui-warning-subtle: rgba(245, 158, 11, 0.12);
+  --ui-warning-border: rgba(245, 158, 11, 0.35);
+
+  --ui-danger: #ef4444;
+  --ui-danger-subtle: rgba(239, 68, 68, 0.09);
+  --ui-danger-border: rgba(239, 68, 68, 0.35);
+  --ui-danger-ring: rgba(239, 68, 68, 0.15);
+}
+
+/* Dark mode is NOT specified by Genesis — neutral values derived from the same palette. */
+:root[data-theme="dark"] {
+  --bg-base: #0a0a0a;
+  --bg-sidebar: #0f0f10;
+  --bg-surface: #131314;
+  --bg-elevated: #1a1a1c;
+  --bg-subtle: rgba(255, 255, 255, 0.05);
+  --bg-canvas: #0a0a0a;
+  --canvas-dots: rgba(255, 255, 255, 0.07);
+
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1a6;
+  --text-muted: #6b6b70;
+
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+
+  --toolbar-bg: rgba(255, 255, 255, 0.02);
+  --control-bg: #131314;
+  --control-hover: rgba(255, 255, 255, 0.06);
+  --control-text: #fafafa;
+  --card-bg: #131314;
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-footer-bg: rgba(255, 255, 255, 0.02);
+  --code-bg: #050505;
+  --code-text: #a5b4fc;
+  --primary-accent: #6366f1;
+
+  --ui-primary: #6366f1;
+  --ui-primary-hover: #4f46e5;
+  --ui-primary-active: #4338ca;
+  --ui-primary-fg: #ffffff;
+  --ui-primary-subtle: rgba(99, 102, 241, 0.16);
+  --ui-primary-border: rgba(129, 140, 248, 0.35);
+  --ui-primary-border-hover: rgba(129, 140, 248, 0.6);
+  --ui-primary-ring: rgba(99, 102, 241, 0.25);
+  --ui-primary-shadow: transparent;
+  --ui-primary-shadow-hover: rgba(99, 102, 241, 0.35);
+  --ui-primary-text: #a5b4fc;
+
+  --brand-secondary: #20970b;
+
+  --ui-secondary: transparent;
+  --ui-secondary-hover: rgba(255, 255, 255, 0.06);
+  --ui-secondary-border: rgba(255, 255, 255, 0.12);
+  --ui-secondary-border-hover: rgba(255, 255, 255, 0.22);
+  --ui-secondary-fg: #fafafa;
+
+  --ui-success: #34d399;
+  --ui-success-subtle: rgba(16, 185, 129, 0.14);
+  --ui-success-border: rgba(16, 185, 129, 0.3);
+
+  --ui-warning: #fbbf24;
+  --ui-warning-subtle: rgba(245, 158, 11, 0.14);
   --ui-warning-border: rgba(245, 158, 11, 0.3);
 
-  --ui-danger: #dc2626;
-  --ui-danger-subtle: rgba(239, 68, 68, 0.09);
-  --ui-danger-border: rgba(239, 68, 68, 0.28);
-  --ui-danger-ring: rgba(239, 68, 68, 0.18);
+  --ui-danger: #f87171;
+  --ui-danger-subtle: rgba(239, 68, 68, 0.14);
+  --ui-danger-border: rgba(239, 68, 68, 0.35);
+  --ui-danger-ring: rgba(239, 68, 68, 0.22);
 }
 
 /* Structural, Radius & Motion Tokens */
 :root {
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
+  --radius-xs: 4px;   /* tags, chips, badges, inline code */
+  --radius-sm: 6px;   /* buttons, inputs, selects */
+  --radius-md: 8px;   /* metadata cards, dropdowns, panels */
+  --radius-lg: 12px;  /* kit preview cards, search bar, featured sections */
   --radius-xl: 12px;
   --radius-full: 9999px;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
+:root {
+  --font-display: 'General Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Spacing (4px base) */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --container-max: 1280px;
+  --nav-height: 56px;
+
+  /* Type scale */
+  --text-display: 72px;
+  --text-headline: 60px;
+  --text-section: 32px;
+  --text-subhead: 24px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-caption: 13px;
+  --text-overline: 12px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --tracking-display: -0.03em;
+
+  --duration-card: 200ms;
+}

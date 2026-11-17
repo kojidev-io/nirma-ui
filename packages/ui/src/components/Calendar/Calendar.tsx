@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useControllable } from "../../hooks/useControllable";
 import styles from "./Calendar.module.css";
 
 export interface DateRangeValue {
@@ -11,10 +12,14 @@ export interface CalendarProps {
   mode?: "single" | "range";
   /** Nilai tanggal terpilih (YYYY-MM-DD) untuk mode single */
   value?: string;
+  /** Nilai awal untuk mode single (uncontrolled) */
+  defaultValue?: string;
   /** Handler saat tanggal dipilih pada mode single */
   onChange?: (date: string) => void;
   /** Nilai rentang aktif untuk mode range */
   rangeValue?: DateRangeValue;
+  /** Nilai awal untuk mode range (uncontrolled) */
+  defaultRangeValue?: DateRangeValue;
   /** Handler saat rentang tanggal berubah pada mode range */
   onRangeChange?: (range: DateRangeValue) => void;
   /** Batas tanggal minimal (YYYY-MM-DD) */
@@ -25,6 +30,10 @@ export interface CalendarProps {
   showTodayButton?: boolean;
   /** Tampilkan tombol hapus / reset */
   showClearButton?: boolean;
+  /** Hari pertama dalam seminggu: 0 = Minggu, 1 = Senin */
+  firstDayOfWeek?: 0 | 1;
+  /** Fungsi kustom untuk menonaktifkan tanggal tertentu (mis. akhir pekan, hari libur) */
+  isDateDisabled?: (date: string) => boolean;
   /** Handler saat tombol hapus diklik */
   onClear?: () => void;
   /** Custom class name */
@@ -84,17 +93,24 @@ export function parseDateStr(str?: string): Date | null {
 
 export function Calendar({
   mode = "single",
-  value,
+  value: valueProp,
+  defaultValue = "",
   onChange,
-  rangeValue,
+  rangeValue: rangeValueProp,
+  defaultRangeValue = { startDate: "", endDate: "" },
   onRangeChange,
   minDate,
   maxDate,
   showTodayButton = true,
   showClearButton = false,
+  firstDayOfWeek = 0,
+  isDateDisabled: isDateDisabledProp,
   onClear,
   className,
 }: CalendarProps) {
+  const [value, setValue] = useControllable<string>(valueProp, defaultValue, onChange);
+  const [rangeValue, setRangeValue] = useControllable<DateRangeValue>(rangeValueProp, defaultRangeValue, onRangeChange);
+
   // Determine initial view year & month from value or today
   const initialDate = useMemo(() => {
     if (mode === "single" && value) {
@@ -168,13 +184,14 @@ export function Calendar({
     setViewMonth(today.getMonth());
     setViewMode("days");
     if (mode === "single") {
-      onChange?.(todayStr);
+      setValue(todayStr);
     }
   };
 
   const isDateDisabled = (dateStr: string) => {
     if (minDate && dateStr < minDate) return true;
     if (maxDate && dateStr > maxDate) return true;
+    if (isDateDisabledProp?.(dateStr)) return true;
     return false;
   };
 
@@ -182,20 +199,20 @@ export function Calendar({
     if (isDateDisabled(dateStr)) return;
 
     if (mode === "single") {
-      onChange?.(dateStr);
+      setValue(dateStr);
     } else if (mode === "range") {
       const currentStart = rangeValue?.startDate;
       const currentEnd = rangeValue?.endDate;
 
       if (!currentStart || (currentStart && currentEnd)) {
         // Start new range
-        onRangeChange?.({ startDate: dateStr, endDate: "" });
+        setRangeValue({ startDate: dateStr, endDate: "" });
       } else {
         // Complete the range
         if (dateStr < currentStart) {
-          onRangeChange?.({ startDate: dateStr, endDate: currentStart });
+          setRangeValue({ startDate: dateStr, endDate: currentStart });
         } else {
-          onRangeChange?.({ startDate: currentStart, endDate: dateStr });
+          setRangeValue({ startDate: currentStart, endDate: dateStr });
         }
       }
     }
@@ -204,7 +221,7 @@ export function Calendar({
   // Generate 42 calendar grid cells
   const calendarCells = useMemo(() => {
     const firstDay = new Date(viewYear, viewMonth, 1);
-    const dayOfWeek = firstDay.getDay(); // 0 = Sun, 1 = Mon ...
+    const dayOfWeek = (firstDay.getDay() - firstDayOfWeek + 7) % 7;
     const daysInCurrentMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
     const daysInPrevMonth = new Date(viewYear, viewMonth, 0).getDate();
 
@@ -246,7 +263,7 @@ export function Calendar({
     }
 
     return cells;
-  }, [viewYear, viewMonth]);
+  }, [viewYear, viewMonth, firstDayOfWeek]);
 
   return (
     <div className={`${styles.calendarContainer} ${className || ""}`}>
@@ -296,7 +313,7 @@ export function Calendar({
       {viewMode === "days" && (
         <>
           <div className={styles.weekdaysGrid}>
-            {WEEKDAYS.map((wd) => (
+            {[...WEEKDAYS.slice(firstDayOfWeek), ...WEEKDAYS.slice(0, firstDayOfWeek)].map((wd) => (
               <span key={wd} className={styles.weekdayHeader}>
                 {wd}
               </span>

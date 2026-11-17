@@ -5,7 +5,7 @@
   font-family: inherit;
   font-weight: 500;
   line-height: 1;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   border: 1px solid transparent;
   white-space: nowrap;
   user-select: none;
@@ -14,19 +14,19 @@
 
 /* Sizes */
 .sm {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   padding: 0.15rem 0.5rem;
   height: 20px;
 }
 
 .md {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   padding: 0.25rem 0.625rem;
   height: 24px;
 }
 
 .lg {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   padding: 0.375rem 0.75rem;
   height: 28px;
 }
@@ -106,4 +106,27 @@
     transform: scale(2.2);
     opacity: 0;
   }
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.25rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  border-radius: var(--radius-full);
+}
+
+.remove:hover {
+  opacity: 1;
+}
+
+.remove:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
 }

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useControllable } from "../../hooks/useControllable";
 import styles from "./DateRangePicker.module.css";
 import { Calendar, formatDateStr, parseDateStr } from "../Calendar";
 
@@ -12,12 +13,20 @@ export interface DateRangePickerProps {
   label?: string;
   /** Nilai rentang aktif */
   value?: DateRange;
+  /** Nilai awal untuk mode uncontrolled */
+  defaultValue?: DateRange;
   /** Handler saat rentang tanggal berubah */
   onChange?: (range: DateRange) => void;
   /** Custom class */
   className?: string;
   /** Nonaktifkan picker */
   disabled?: boolean;
+  /** Batas tanggal minimal (YYYY-MM-DD) */
+  minDate?: string;
+  /** Batas tanggal maksimal (YYYY-MM-DD) */
+  maxDate?: string;
+  /** Hari pertama dalam seminggu: 0 = Minggu, 1 = Senin */
+  firstDayOfWeek?: 0 | 1;
 }
 
 const MONTH_SHORT = [
@@ -44,11 +53,16 @@ function formatShortDate(str?: string): string {
 
 export function DateRangePicker({
   label,
-  value = { startDate: "", endDate: "" },
+  value: valueProp,
+  defaultValue = { startDate: "", endDate: "" },
   onChange,
   className,
   disabled = false,
+  minDate,
+  maxDate,
+  firstDayOfWeek,
 }: DateRangePickerProps) {
+  const [value, setValue] = useControllable<DateRange>(valueProp, defaultValue, onChange);
   const { startDate, endDate } = value;
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -91,7 +105,7 @@ export function DateRangePicker({
     const start = new Date();
     start.setDate(end.getDate() - (days - 1));
 
-    onChange?.({
+    setValue({
       startDate: formatDateStr(start),
       endDate: formatDateStr(end),
     });
@@ -103,7 +117,7 @@ export function DateRangePicker({
     const start = new Date(now.getFullYear(), now.getMonth(), 1);
     const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
 
-    onChange?.({
+    setValue({
       startDate: formatDateStr(start),
       endDate: formatDateStr(end),
     });
@@ -165,9 +179,12 @@ export function DateRangePicker({
           <div className={styles.popover} role="dialog" aria-modal="true">
             <Calendar
               mode="range"
+              minDate={minDate}
+              maxDate={maxDate}
+              firstDayOfWeek={firstDayOfWeek}
               rangeValue={{ startDate, endDate }}
               onRangeChange={(range) => {
-                onChange?.(range);
+                setValue(range);
                 if (range.startDate && range.endDate) {
                   setIsOpen(false);
                 }
@@ -175,7 +192,7 @@ export function DateRangePicker({
               showTodayButton
               showClearButton={Boolean(startDate || endDate)}
               onClear={() => {
-                onChange?.({ startDate: "", endDate: "" });
+                setValue({ startDate: "", endDate: "" });
                 setIsOpen(false);
               }}
             />
