@@ -4,15 +4,6 @@ React UI component library built on a design-token based design system.
 
 ## Installation
 
-This package is published to [GitHub Packages](https://github.com/PradnyaKuswara/ui/pkgs/npm/ui). Point the `@pradnyakuswara` scope at the GitHub registry in your project's `.npmrc`:
-
-```ini
-@pradnyakuswara:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
-
-`GITHUB_TOKEN` must be a personal access token with the `read:packages` scope. Then install:
-
 ```bash
 pnpm add @pradnyakuswara/ui
 ```
