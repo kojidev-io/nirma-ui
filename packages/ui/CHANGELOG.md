@@ -1,5 +1,11 @@
 # @pradnyakuswara/ui
 
+## 0.2.1
+
+### Patch Changes
+
+- Fix the published build: CSS Modules were bundled as global CSS, so the class maps in `dist` were empty (`styles.button` was `undefined`) and components rendered without their class names, with unscoped selectors that could collide with other CSS. `*.module.css` is now compiled with esbuild's `local-css` loader through a small tsup plugin: class names are scoped per component (e.g. `Button_button`), the maps are populated in both the ESM and CJS bundles, and the styles still ship in `dist/index.css`. Also adds the missing `@keyframes fadeIn` to `CommandPalette`, which previously only animated by accident through a global keyframe from `Modal`.
+
 ## 0.2.0
 
 ### Minor Changes
