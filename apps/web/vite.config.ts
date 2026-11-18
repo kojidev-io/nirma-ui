@@ -13,5 +13,11 @@ export default defineConfig({
   server: {
     port: 3000,
     open: false
+  },
+  // Used by `vite preview` (e.g. inside Docker): listen on all interfaces and accept any Host header
+  preview: {
+    host: true,
+    port: 4173,
+    allowedHosts: true
   }
 });
