@@ -1,0 +1,88 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  font-family: inherit;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary, inherit);
+}
+
+.value {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-subtle);
+}
+
+.sm {
+  height: var(--space-1);
+}
+
+.md {
+  height: var(--space-2);
+}
+
+.lg {
+  height: var(--space-3);
+}
+
+.bar {
+  height: 100%;
+  border-radius: inherit;
+  transition: width var(--duration-card, 200ms) ease;
+}
+
+.primary {
+  background-color: var(--ui-primary);
+}
+
+.success {
+  background-color: var(--ui-success);
+}
+
+.warning {
+  background-color: var(--ui-warning);
+}
+
+.danger {
+  background-color: var(--ui-danger);
+}
+
+.indeterminate {
+  width: 40%;
+  animation: slide 1.2s ease-in-out infinite;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indeterminate {
+    animation: none;
+    width: 100%;
+    opacity: 0.5;
+  }
+  .bar {
+    transition: none;
+  }
+}

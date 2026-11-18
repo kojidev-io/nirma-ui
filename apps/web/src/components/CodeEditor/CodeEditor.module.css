@@ -1,205 +1,51 @@
 /* VS Code Authentic Dark+ Text Editor Styling */
 
 .editorContainer {
+  position: relative;
   margin-top: 1rem;
   border-radius: 10px;
   overflow: hidden;
-  background-color: #1e1e1e;
+  background-color: var(--code-bg);
   border: 1px solid #2d2d2d;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(255, 255, 255, 0.05);
-  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, Monaco, monospace;
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.editorContainer:hover {
-  border-color: #3e3e3e;
-  box-shadow: 0 14px 36px -5px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.08);
-}
-
-/* Title bar / Tab bar */
-.titleBar {
-  background-color: #252526;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #1e1e1e;
-  user-select: none;
-}
-
-.titleBarLeft {
-  display: flex;
-  align-items: center;
-  height: 100%;
-}
-
-/* macOS Traffic Light Window Controls */
-.windowDots {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0 12px 0 14px;
-}
-
-.dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  display: inline-block;
-  opacity: 0.85;
-  transition: opacity 0.15s ease;
-}
-
-.windowDots:hover .dot {
-  opacity: 1;
-}
-
-.dotClose {
-  background-color: #ff5f56;
-  border: 1px solid #e0443e;
-}
-
-.dotMinimize {
-  background-color: #ffbd2e;
-  border: 1px solid #dea123;
-}
-
-.dotMaximize {
-  background-color: #27c93f;
-  border: 1px solid #1aab29;
-}
-
-/* Active File Tab */
-.activeTab {
-  background-color: #1e1e1e;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 14px;
-  font-size: 12.5px;
-  color: #ffffff;
-  border-top: 2px solid #007acc;
-  border-right: 1px solid #252526;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  letter-spacing: -0.01em;
-}
-
-.tabIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tabTitle {
-  font-weight: 400;
-  color: #e2e8f0;
-}
-
-.tabCloseBtn {
-  background: transparent;
-  border: none;
-  color: #858585;
-  cursor: pointer;
-  padding: 2px;
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  line-height: 1;
-  transition: color 0.15s ease, background-color 0.15s ease;
-  margin-left: 2px;
-}
-
-.tabCloseBtn:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-}
-
-/* Action Controls (Right side of title bar) */
-.titleBarRight {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-right: 12px;
-}
-
-.langPill {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: #9cdcfe;
-  background-color: rgba(156, 220, 254, 0.08);
-  border: 1px solid rgba(156, 220, 254, 0.15);
-  padding: 2px 7px;
-  border-radius: 4px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono), "Fira Code", "Cascadia Code", Consolas, Monaco, monospace;
 }
 
 .copyButton {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  background-color: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cccccc;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  border: none;
+  color: var(--primitive-color-neutral-400);
   font-size: 11.5px;
-  font-weight: 500;
   padding: 4px 10px;
   border-radius: 5px;
   cursor: pointer;
-  transition: all 0.15s ease;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.editorContainer:hover .copyButton,
+.copyButton:focus-visible,
+.copyButton.copied {
+  opacity: 1;
 }
 
 .copyButton:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  background-color: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  color: var(--primitive-color-neutral-0);
 }
 
 .copyButton.copied {
-  background-color: rgba(78, 201, 176, 0.12);
-  border-color: rgba(78, 201, 176, 0.35);
-  color: #4ec9b0;
-}
-
-/* Breadcrumbs bar */
-.breadcrumbBar {
-  background-color: #1e1e1e;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  height: 24px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  font-size: 11px;
-  color: #858585;
-  gap: 6px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  user-select: none;
-}
-
-.crumbItem {
-  color: #969696;
-}
-
-.crumbSep {
-  color: #606060;
-  font-size: 10px;
-}
-
-.crumbActive {
-  color: #d4d4d4;
-  font-weight: 500;
+  color: color-mix(in srgb, var(--primitive-color-success-700) 45%, white);
 }
 
 /* Editor Main Body */
 .editorBody {
   display: flex;
-  background-color: #1e1e1e;
+  background-color: var(--code-bg);
   overflow-x: auto;
   font-size: 13px;
   line-height: 1.6;
@@ -209,11 +55,10 @@
 /* Gutter (Line numbers) */
 .gutter {
   user-select: none;
-  background-color: #1e1e1e;
+  background-color: var(--code-bg);
   padding: 12px 14px 12px 14px;
   text-align: right;
-  color: #858585;
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--primitive-color-neutral-500);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -222,13 +67,13 @@
 .gutterNumber {
   height: 20.8px;
   font-size: 12.5px;
-  color: #6e7681;
+  color: var(--primitive-color-neutral-500);
   font-variant-numeric: tabular-nums;
   transition: color 0.15s ease;
 }
 
 .gutterNumber.activeLine {
-  color: #c6c6c6;
+  color: var(--primitive-color-neutral-300);
 }
 
 /* Code Lines Container */
@@ -238,7 +83,7 @@
   overflow-x: auto;
   white-space: pre;
   tab-size: 2;
-  color: #d4d4d4;
+  color: var(--primitive-color-neutral-100);
 }
 
 .codeLine {
@@ -249,7 +94,7 @@
 }
 
 .codeLine:hover {
-  background-color: rgba(255, 255, 255, 0.035);
+  background-color: color-mix(in srgb, var(--text-primary) 4%, transparent);
 }
 
 /* Scrollbar customization */
@@ -259,62 +104,16 @@
 }
 
 .codeContent::-webkit-scrollbar-track {
-  background: #1e1e1e;
+  background: var(--code-bg);
 }
 
 .codeContent::-webkit-scrollbar-thumb {
-  background: #424242;
+  background: color-mix(in srgb, white 18%, transparent);
   border-radius: 4px;
 }
 
 .codeContent::-webkit-scrollbar-thumb:hover {
-  background: #4f4f4f;
-}
-
-/* Status Bar */
-.statusBar {
-  background-color: #181818;
-  border-top: 1px solid #2d2d2d;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 12px;
-  font-size: 11px;
-  color: #9d9d9d;
-  user-select: none;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-.statusLeft,
-.statusRight {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.statusItem {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  cursor: default;
-  transition: color 0.15s ease;
-}
-
-.statusItem:hover {
-  color: #ffffff;
-}
-
-.branchItem {
-  background-color: #007acc;
-  color: #ffffff;
-  padding: 0 6px;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 500;
-  margin-left: -12px;
+  background: color-mix(in srgb, white 28%, transparent);
 }
 
 /* =========================================
@@ -323,63 +122,63 @@
 
 /* Keywords (import, export, from, return, default, as) */
 .tokControl {
-  color: #c586c0 !important;
+  color: color-mix(in srgb, var(--primitive-color-brand-500) 45%, white) !important;
   font-weight: 500;
 }
 
 /* Declarations (const, let, var, function, type, interface) */
 .tokDecl {
-  color: #569cd6 !important;
+  color: color-mix(in srgb, var(--primitive-color-brand-500) 45%, white) !important;
 }
 
 /* HTML Tags (div, span, header, h1, p, pre, code) */
 .tokTag {
-  color: #569cd6 !important;
+  color: color-mix(in srgb, var(--primitive-color-brand-500) 45%, white) !important;
 }
 
 /* React Components & Types (Button, Card, Avatar, etc.) */
 .tokComponent {
-  color: #4ec9b0 !important;
+  color: color-mix(in srgb, var(--primitive-color-success-700) 45%, white) !important;
 }
 
 /* JSX Tag Brackets (<, >, </, />) */
 .tokTagBracket {
-  color: #808080 !important;
+  color: var(--primitive-color-neutral-500) !important;
 }
 
 /* JSX Props & Attributes (variant, size, isLoading, src) */
 .tokProp {
-  color: #9cdcfe !important;
+  color: var(--primitive-color-neutral-100) !important;
 }
 
 /* Strings ("primary", 'offline', `hello`) */
 .tokString {
-  color: #ce9178 !important;
+  color: color-mix(in srgb, var(--primitive-color-warning-500) 80%, white) !important;
 }
 
 /* Numbers (1, 24, 100) */
 .tokNumber {
-  color: #b5cea8 !important;
+  color: color-mix(in srgb, var(--primitive-color-success-700) 45%, white) !important;
 }
 
 /* Booleans & null (true, false, null) */
 .tokBoolean {
-  color: #569cd6 !important;
+  color: color-mix(in srgb, var(--primitive-color-brand-500) 45%, white) !important;
 }
 
 /* Comments (// ..., {/* ... * /}, # ...) */
 .tokComment {
-  color: #6a9955 !important;
+  color: var(--primitive-color-neutral-500) !important;
   font-style: italic;
 }
 
 /* VS Code Bracket Pair Colorization */
 .tokBracketGold {
-  color: #ffd700 !important;
+  color: var(--primitive-color-warning-500) !important;
 }
 
 .tokBracketPurp {
-  color: #da70d6 !important;
+  color: color-mix(in srgb, var(--primitive-color-brand-500) 45%, white) !important;
 }
 
 .tokBracketBlue {
@@ -388,20 +187,20 @@
 
 /* Operators (=, +, -, ?) */
 .tokOperator {
-  color: #d4d4d4 !important;
+  color: var(--primitive-color-neutral-100) !important;
 }
 
 /* Punctuation (;, ,, :) */
 .tokPunct {
-  color: #d4d4d4 !important;
+  color: var(--primitive-color-neutral-100) !important;
 }
 
 /* Shell Commands (pnpm, npm, git) */
 .tokCmd {
-  color: #dcdcaa !important;
+  color: var(--primitive-color-warning-500) !important;
 }
 
 /* Plain Text & Whitespace */
 .tokText {
-  color: #d4d4d4;
+  color: var(--primitive-color-neutral-100);
 }

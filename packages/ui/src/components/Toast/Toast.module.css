@@ -1,0 +1,120 @@
+.viewport {
+  position: fixed;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 360px;
+  max-width: calc(100vw - var(--space-8));
+  pointer-events: none;
+}
+
+.top-right {
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.top-left {
+  top: var(--space-4);
+  left: var(--space-4);
+}
+
+.bottom-right {
+  bottom: var(--space-4);
+  right: var(--space-4);
+  flex-direction: column-reverse;
+}
+
+.bottom-left {
+  bottom: var(--space-4);
+  left: var(--space-4);
+  flex-direction: column-reverse;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border, var(--border-color));
+  border-left-width: 4px;
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-card-hover);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--text-small);
+  pointer-events: auto;
+  animation: toastIn var(--duration-card, 200ms) ease;
+}
+
+.default {
+  border-left-color: var(--ui-primary);
+}
+
+.success {
+  border-left-color: var(--ui-success);
+}
+
+.warning {
+  border-left-color: var(--ui-warning);
+}
+
+.danger {
+  border-left-color: var(--ui-danger);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  font-weight: var(--weight-medium);
+}
+
+.description {
+  color: var(--text-secondary);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--space-6);
+  height: var(--space-6);
+  margin: -2px -4px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.close:hover {
+  background-color: var(--control-hover);
+  color: var(--text-primary);
+}
+
+.close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

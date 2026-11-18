@@ -39,5 +39,8 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/PradnyaKuswara/ui.git"
+  },
+  "dependencies": {
+    "@tanstack/react-table": "^8.21.3"
   }
 }

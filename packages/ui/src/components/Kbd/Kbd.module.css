@@ -4,12 +4,12 @@
   justify-content: center;
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
   font-weight: 550;
-  color: var(--text-secondary, #cbd5e1);
-  background-color: var(--control-bg, #121a1e);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  color: var(--text-secondary);
+  background-color: var(--control-bg);
+  border: 1px solid var(--border-color);
   border-bottom-width: 2px;
   border-radius: var(--radius-xs);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 1px rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 5%, transparent), 0 1px 1px rgba(0, 0, 0, 0.08);
   line-height: 1;
   user-select: none;
   white-space: nowrap;

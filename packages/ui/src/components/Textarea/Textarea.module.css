@@ -9,14 +9,14 @@
 .label {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.25rem;
 }
 
 .required {
-  color: #ef4444;
+  color: var(--ui-danger);
 }
 
 .textareaContainer {
@@ -27,10 +27,10 @@
 .textarea {
   width: 100%;
   font-family: inherit;
-  color: var(--text-primary, #f8fafc);
-  background-color: var(--control-bg, #142024);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  background-color: var(--control-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xs);
   outline: none;
   resize: vertical;
   min-height: 80px;
@@ -40,18 +40,18 @@
 }
 
 .textarea::placeholder {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
 }
 
 .textarea:focus {
-  border-color: var(--ui-primary, #059669);
-  box-shadow: 0 0 0 3px var(--ui-primary-ring, rgba(16, 185, 129, 0.25));
+  border-color: var(--ui-primary);
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
 }
 
 .textarea:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: color-mix(in srgb, var(--text-primary) 2%, transparent);
 }
 
 /* Sizes */
@@ -79,28 +79,28 @@
 }
 
 .errorText {
-  color: #ef4444;
+  color: var(--ui-danger);
 }
 
 .helperText {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
 }
 
 .charCount {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
   margin-left: auto;
   font-variant-numeric: tabular-nums;
 }
 
 .charCountMax {
-  color: #ef4444;
+  color: var(--ui-danger);
   font-weight: 600;
 }
 
 .hasError .textarea {
-  border-color: #ef4444 !important;
+  border-color: var(--ui-danger) !important;
 }
 
 .hasError .textarea:focus {
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 25%, transparent) !important;
 }

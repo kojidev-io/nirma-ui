@@ -1,0 +1,135 @@
+.root {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: inherit;
+}
+
+.horizontal {
+  align-items: flex-start;
+}
+
+.vertical {
+  flex-direction: column;
+}
+
+.step {
+  position: relative;
+  display: flex;
+}
+
+.horizontal .step {
+  flex: 1;
+  align-items: flex-start;
+}
+
+.horizontal .step:last-child {
+  flex: 0 0 auto;
+}
+
+.vertical .step {
+  flex-direction: column;
+  padding-bottom: var(--space-6);
+}
+
+.vertical .step:last-child {
+  padding-bottom: 0;
+}
+
+.content {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+button.content {
+  cursor: pointer;
+}
+
+button.content:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-bold);
+  color: var(--text-muted);
+  background-color: var(--bg-elevated);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.marker.current {
+  border-color: var(--ui-primary);
+  color: var(--ui-primary-text);
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
+}
+
+.marker.complete {
+  border-color: var(--ui-primary);
+  background-color: var(--ui-primary);
+  color: var(--ui-primary-fg);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: var(--space-1);
+}
+
+.title {
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+
+.current .title,
+.complete .title {
+  color: var(--text-primary);
+}
+
+.description {
+  font-size: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.connector {
+  background-color: var(--border-color);
+  transition: background-color 0.2s ease;
+}
+
+.connectorDone {
+  background-color: var(--ui-primary);
+}
+
+.horizontal .connector {
+  flex: 1;
+  height: 2px;
+  margin: calc(var(--space-4) - 1px) var(--space-3) 0;
+  min-width: var(--space-6);
+}
+
+.vertical .connector {
+  position: absolute;
+  left: calc(var(--space-4) - 1px);
+  top: var(--space-8);
+  bottom: 0;
+  width: 2px;
+}

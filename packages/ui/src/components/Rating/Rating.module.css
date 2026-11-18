@@ -1,0 +1,68 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sm {
+  --star-size: var(--space-4);
+}
+
+.md {
+  --star-size: var(--space-6);
+}
+
+.lg {
+  --star-size: var(--space-8);
+}
+
+.star {
+  display: inline-flex;
+  width: var(--star-size);
+  height: var(--star-size);
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.star svg {
+  width: 100%;
+  height: 100%;
+}
+
+.on {
+  color: var(--ui-warning);
+}
+
+.button {
+  border: none;
+  border-radius: var(--radius-xs);
+  background: none;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: scale(1.12);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
+}
+
+.disabled {
+  opacity: 0.5;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .button:hover:not(:disabled) {
+    transform: none;
+  }
+}

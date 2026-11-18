@@ -1,205 +1,7 @@
-/* Genesis Design System — Theme & Semantic Tokens */
-:root,
-:root[data-theme="light"] {
-  /* 1. Surface Hierarchy */
-  --bg-base: #fafafa;
-  --bg-sidebar: #ffffff;
-  --bg-surface: #ffffff;
-  --bg-elevated: #ffffff;
-  --bg-subtle: #f3f4f6;
-  --bg-canvas: #fafafa;
-  --canvas-dots: rgba(10, 10, 10, 0.08);
-
-  /* 2. Typography & Ink */
-  --text-primary: #0a0a0a;
-  --text-secondary: #6b6b6b;
-  --text-muted: #9c9c9c;
-
-  /* 3. Borders & Hairlines */
-  --border-color: #e8e8ec;
-  --border-subtle: #f0f0f3;
-
-  /* 4. Interactive Controls & Containers */
-  --toolbar-bg: #fafafa;
-  --control-bg: #ffffff;
-  --control-hover: rgba(10, 10, 10, 0.04);
-  --control-text: #0a0a0a;
-  --card-bg: #ffffff;
-  --card-border: #e8e8ec;
-  --card-footer-bg: #fafafa;
-  --code-bg: #0a0a0a;
-  --code-text: #a5b4fc;
-  --primary-accent: #6366f1;
-
-  /* 5. Brand & Primary Action Tokens (Genesis Indigo) */
-  --ui-primary: #6366f1;
-  --ui-primary-hover: #4f46e5;
-  --ui-primary-active: #4338ca;
-  --ui-primary-fg: #ffffff;
-  --ui-primary-subtle: rgba(99, 102, 241, 0.08);
-  --ui-primary-border: rgba(99, 102, 241, 0.3);
-  --ui-primary-border-hover: rgba(99, 102, 241, 0.55);
-  --ui-primary-ring: rgba(99, 102, 241, 0.12);
-  --ui-primary-shadow: transparent;
-  --ui-primary-shadow-hover: rgba(99, 102, 241, 0.35);
-  --ui-primary-text: #4f46e5;
-
-  /* Brand highlight — reserved for the DESIGN.md highlight on the homepage */
-  --brand-secondary: #20970b;
-
-  /* 6. Secondary Action Tokens */
-  --ui-secondary: transparent;
-  --ui-secondary-hover: rgba(10, 10, 10, 0.04);
-  --ui-secondary-border: #e8e8ec;
-  --ui-secondary-border-hover: #d4d4da;
-  --ui-secondary-fg: #0a0a0a;
-
-  /* 7. Semantic Status Tokens */
-  --ui-success: #10b981;
-  --ui-success-subtle: rgba(16, 185, 129, 0.1);
-  --ui-success-border: rgba(16, 185, 129, 0.3);
-
-  --ui-warning: #f59e0b;
-  --ui-warning-subtle: rgba(245, 158, 11, 0.12);
-  --ui-warning-border: rgba(245, 158, 11, 0.35);
-
-  --ui-danger: #ef4444;
-  --ui-danger-subtle: rgba(239, 68, 68, 0.09);
-  --ui-danger-border: rgba(239, 68, 68, 0.35);
-  --ui-danger-ring: rgba(239, 68, 68, 0.15);
-}
-
-/* Dark mode is NOT specified by Genesis — neutral values derived from the same palette. */
-:root[data-theme="dark"] {
-  --bg-base: #0a0a0a;
-  --bg-sidebar: #0f0f10;
-  --bg-surface: #131314;
-  --bg-elevated: #1a1a1c;
-  --bg-subtle: rgba(255, 255, 255, 0.05);
-  --bg-canvas: #0a0a0a;
-  --canvas-dots: rgba(255, 255, 255, 0.07);
-
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1a6;
-  --text-muted: #6b6b70;
-
-  --border-color: rgba(255, 255, 255, 0.1);
-  --border-subtle: rgba(255, 255, 255, 0.06);
-
-  --toolbar-bg: rgba(255, 255, 255, 0.02);
-  --control-bg: #131314;
-  --control-hover: rgba(255, 255, 255, 0.06);
-  --control-text: #fafafa;
-  --card-bg: #131314;
-  --card-border: rgba(255, 255, 255, 0.1);
-  --card-footer-bg: rgba(255, 255, 255, 0.02);
-  --code-bg: #050505;
-  --code-text: #a5b4fc;
-  --primary-accent: #6366f1;
-
-  --ui-primary: #6366f1;
-  --ui-primary-hover: #4f46e5;
-  --ui-primary-active: #4338ca;
-  --ui-primary-fg: #ffffff;
-  --ui-primary-subtle: rgba(99, 102, 241, 0.16);
-  --ui-primary-border: rgba(129, 140, 248, 0.35);
-  --ui-primary-border-hover: rgba(129, 140, 248, 0.6);
-  --ui-primary-ring: rgba(99, 102, 241, 0.25);
-  --ui-primary-shadow: transparent;
-  --ui-primary-shadow-hover: rgba(99, 102, 241, 0.35);
-  --ui-primary-text: #a5b4fc;
-
-  --brand-secondary: #20970b;
-
-  --ui-secondary: transparent;
-  --ui-secondary-hover: rgba(255, 255, 255, 0.06);
-  --ui-secondary-border: rgba(255, 255, 255, 0.12);
-  --ui-secondary-border-hover: rgba(255, 255, 255, 0.22);
-  --ui-secondary-fg: #fafafa;
-
-  --ui-success: #34d399;
-  --ui-success-subtle: rgba(16, 185, 129, 0.14);
-  --ui-success-border: rgba(16, 185, 129, 0.3);
-
-  --ui-warning: #fbbf24;
-  --ui-warning-subtle: rgba(245, 158, 11, 0.14);
-  --ui-warning-border: rgba(245, 158, 11, 0.3);
-
-  --ui-danger: #f87171;
-  --ui-danger-subtle: rgba(239, 68, 68, 0.14);
-  --ui-danger-border: rgba(239, 68, 68, 0.35);
-  --ui-danger-ring: rgba(239, 68, 68, 0.22);
-}
-
-/* Structural, Radius & Motion Tokens */
-:root {
-  --radius-xs: 4px;   /* tags, chips, badges, inline code */
-  --radius-sm: 6px;   /* buttons, inputs, selects */
-  --radius-md: 8px;   /* metadata cards, dropdowns, panels */
-  --radius-lg: 12px;  /* kit preview cards, search bar, featured sections */
-  --radius-xl: 12px;
-  --radius-full: 9999px;
-
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.08);
-}
-
-
-/* Spacing (4px base) */
-:root {
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
-
-  --container-max: 1280px;
-  --nav-height: 56px;
-
-  /* Type scale */
-  --text-display: 72px;
-  --text-headline: 60px;
-  --text-section: 32px;
-  --text-subhead: 24px;
-  --text-body: 16px;
-  --text-small: 14px;
-  --text-caption: 13px;
-  --text-overline: 12px;
-
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-bold: 700;
-  --tracking-display: -0.03em;
-
-  --duration-card: 200ms;
-}
-
-/* Font Stacks (default: Genesis — General Sans display + DM Sans body) */
-:root,
-:root[data-font="genesis"] {
-  --font-display: 'General Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-}
-
-:root[data-font="inter"] {
-  --font-display: 'Inter', sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}
-
+/* Tokens live in @pradnyakuswara/ui/src/tokens.css (single source). Only the docs-shell font switch is local. */
 :root[data-font="system"] {
   --font-display: system-ui, sans-serif;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, Menlo, Monaco, monospace;
 }
 
@@ -307,7 +109,7 @@ body {
   border-radius: var(--radius-sm);
   background: var(--ui-primary);
   border: 1px solid transparent;
-  color: #ffffff;
+  color: var(--primitive-color-neutral-0);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -441,8 +243,6 @@ body {
 .nav-group-title {
   font-size: var(--text-overline);
   font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
   color: var(--text-muted);
   padding: 0.25rem 0.45rem 0.15rem;
   margin-bottom: 0.15rem;
@@ -874,8 +674,6 @@ body {
   color: var(--text-muted);
   font-weight: var(--weight-bold);
   font-size: var(--text-overline);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .props-table td {
@@ -930,7 +728,7 @@ body {
   height: 22px;
   border-radius: var(--radius-full);
   background: var(--primary-accent);
-  color: #ffffff;
+  color: var(--primitive-color-neutral-0);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1021,3 +819,56 @@ body {
   overflow-x: auto; white-space: pre-wrap; word-break: break-word;
 }
 .form-demo-output + .form-demo-output { margin-top: var(--space-4); }
+
+/* ---------- Design token pages ---------- */
+.token-note { color: var(--text-secondary); font-size: var(--text-small); margin: 0 0 var(--space-4); max-width: 72ch; }
+.token-value { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--text-muted); }
+.token-use { color: var(--text-secondary); font-size: var(--text-caption); }
+.token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+.token-swatch {
+  display: flex; gap: var(--space-3); align-items: center; text-align: left;
+  padding: var(--space-2); background: var(--card-bg); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); cursor: pointer; font: inherit; color: inherit;
+  transition: border-color 0.15s var(--ease-standard);
+}
+.token-swatch:hover { border-color: var(--border-strong); }
+.token-swatch:focus-visible, .token-row:focus-visible, .token-box:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--ui-primary), 0 0 0 4px var(--ui-primary-ring); }
+.token-chip { flex: none; width: 44px; height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
+.token-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.token-meta code, .token-box code, .token-row code { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--text-primary); }
+.token-fonts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-4); }
+.token-font-card { display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); }
+.token-font-card p { margin: var(--space-1) 0 var(--space-2); }
+.token-font-sample { flex: none; width: 72px; height: 72px; display: grid; place-items: center; font-size: 32px; background: var(--bg-subtle); border-radius: var(--radius-md); }
+.token-table { border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--card-bg); overflow: hidden; }
+.token-row {
+  display: grid; grid-template-columns: 200px minmax(0, 1fr) 220px; gap: var(--space-4); align-items: center; width: 100%;
+  padding: var(--space-3) var(--space-4); border: 0; border-bottom: 1px solid var(--border-subtle);
+  background: transparent; text-align: left; font: inherit; color: inherit; cursor: pointer;
+}
+.token-row:last-child { border-bottom: 0; }
+button.token-row:hover { background: var(--control-hover); }
+.token-row-static { cursor: default; }
+.token-row-compact { grid-template-columns: 200px minmax(0, 1fr) 260px; }
+.token-row-meta { display: flex; flex-direction: column; gap: 2px; }
+.token-row-sample { color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.token-bar { height: 12px; background: var(--ui-primary); border-radius: var(--radius-xs); }
+.token-rules { margin: 0; padding-left: var(--space-5); color: var(--text-secondary); font-size: var(--text-small); display: grid; gap: var(--space-2); max-width: 72ch; }
+.token-rules code { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--text-primary); }
+.token-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-4); }
+.token-box {
+  display: flex; flex-direction: column; gap: var(--space-1); align-items: flex-start; text-align: left;
+  padding: var(--space-4); background: var(--card-bg); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); font: inherit; color: inherit; cursor: pointer;
+}
+.token-box-shape { width: 72px; height: 72px; margin-bottom: var(--space-2); background: var(--ui-primary-subtle); border: 1px solid var(--ui-primary-border); }
+.token-box-elev { background: var(--bg-elevated); border-color: var(--border-subtle); }
+.token-focus-demo { display: grid; gap: var(--space-3); max-width: 480px; }
+.token-focus-input {
+  height: 32px; padding: 0 10px; font: inherit; font-size: var(--text-body); color: var(--text-primary);
+  background: var(--control-bg); border: 1px solid var(--border-color); border-radius: var(--radius-xs); outline: none;
+}
+.token-focus-input:focus { border-color: var(--ui-primary); box-shadow: 0 0 0 3px var(--ui-primary-ring); }
+@media (max-width: 760px) {
+  .token-row, .token-row-compact { grid-template-columns: 1fr; gap: var(--space-2); }
+}

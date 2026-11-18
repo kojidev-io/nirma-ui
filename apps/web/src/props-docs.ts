@@ -15,6 +15,15 @@ export interface ComponentDoc {
 
 const SIZE: Pick<PropDoc, "type" | "default"> = { type: '"sm" | "md" | "lg"', default: '"md"' };
 const CLASS: PropDoc = { name: "className", type: "string", description: "Class CSS tambahan untuk elemen root." };
+const CHILDREN = (description = "Konten di dalam komponen."): PropDoc => ({ name: "children", type: "ReactNode", description });
+const STYLE: PropDoc = { name: "style", type: "CSSProperties", description: "Inline style untuk elemen utama." };
+const NATIVE_FIELD: PropDoc[] = [
+  { name: "id", type: "string", description: "ID elemen; berguna untuk menghubungkan label eksternal." },
+  { name: "name", type: "string", description: "Nama field untuk submit form." },
+  { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan field." },
+  { name: "required", type: "boolean", default: "false", description: "Wajib diisi; menampilkan tanda bintang pada label dan memicu validasi form native." },
+  { name: "readOnly", type: "boolean", default: "false", description: "Hanya baca; nilai tidak bisa diubah tetapi tetap bisa difokus." },
+];
 const FIELD_COMMON: PropDoc[] = [
   { name: "label", type: "string", description: "Label teks di atas field." },
   { name: "helperText", type: "string", description: "Teks bantuan di bawah field. Disembunyikan saat `error` terisi." },
@@ -47,10 +56,14 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
   input: [
     {
       component: "Input",
-      note: "Semua atribut <input> native (type, name, onChange, dst.) ikut diteruskan.",
+      note: "Semua atribut <input> native ikut diteruskan; ref diteruskan ke elemen <input>.",
       props: [
         ...FIELD_COMMON,
         ...VALUE_PROPS("input"),
+        { name: "placeholder", type: "string", description: "Teks petunjuk saat input kosong." },
+        { name: "type", type: "HTMLInputTypeAttribute", default: '"text"', description: "Tipe input native (text, email, password, number, dst.)." },
+        ...NATIVE_FIELD,
+        { name: "className", type: "string", description: "Class CSS tambahan untuk elemen <input> (bukan wrapper)." },
         { name: "variant", type: '"default" | "filled" | "flushed"', default: '"default"', description: "Gaya tampilan input." },
         { name: "leftIcon", type: "ReactNode", description: "Ikon di sisi kiri." },
         { name: "rightIcon", type: "ReactNode", description: "Ikon di sisi kanan." },
@@ -62,10 +75,15 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
   textarea: [
     {
       component: "Textarea",
-      note: "Semua atribut <textarea> native (rows, maxLength, onChange, dst.) ikut diteruskan.",
+      note: "Semua atribut <textarea> native ikut diteruskan; ref diteruskan ke elemen <textarea>.",
       props: [
         ...FIELD_COMMON,
         ...VALUE_PROPS("textarea"),
+        { name: "placeholder", type: "string", description: "Teks petunjuk saat textarea kosong." },
+        { name: "maxLength", type: "number", description: "Batas jumlah karakter; ditampilkan pada penghitung jika `showCount` aktif." },
+        ...NATIVE_FIELD,
+        { name: "className", type: "string", description: "Class CSS tambahan untuk elemen <textarea> (bukan wrapper)." },
+        STYLE,
         { name: "showCount", type: "boolean", default: "false", description: "Tampilkan penghitung karakter; menampilkan batas jika `maxLength` diisi." },
         { name: "resize", type: '"none" | "vertical" | "horizontal" | "both"', default: '"vertical"', description: "Perilaku resize handle." },
         { name: "autoResize", type: "boolean", default: "false", description: "Tinggi menyesuaikan isi secara otomatis; resize handle dinonaktifkan." },
@@ -76,12 +94,15 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
   select: [
     {
       component: "Select",
-      note: "Semua atribut <select> native ikut diteruskan.",
+      note: "Semua atribut <select> native ikut diteruskan; ref diteruskan ke elemen <select>.",
       props: [
         ...FIELD_COMMON,
         ...VALUE_PROPS("select"),
         { name: "placeholder", type: "string", description: "Teks opsi kosong (disabled). Jika value dan defaultValue kosong, placeholder otomatis menjadi pilihan awal." },
         { name: "options", type: "SelectOption[]", description: "Daftar opsi { label, value, disabled? }. Alternatifnya, gunakan children <option>." },
+        CHILDREN("Elemen <option> / <optgroup> manual sebagai alternatif `options`."),
+        ...NATIVE_FIELD.filter((p) => p.name !== "readOnly"),
+        { name: "className", type: "string", description: "Class CSS tambahan untuk elemen <select> (bukan wrapper)." },
       ],
     },
   ],
@@ -108,7 +129,7 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
   checkbox: [
     {
       component: "Checkbox",
-      note: 'Semua atribut <input type="checkbox"> native ikut diteruskan.',
+      note: 'Semua atribut <input type="checkbox"> native ikut diteruskan; ref diteruskan ke <input>.',
       props: [
         { name: "label", type: "ReactNode", description: "Label di samping checkbox." },
         { name: "description", type: "ReactNode", description: "Keterangan pelengkap." },
@@ -120,6 +141,8 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
         { name: "onChange", type: "ChangeEventHandler<HTMLInputElement>", description: "Dipanggil saat status berubah." },
         { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Callback ringkas yang langsung menerima status checked baru." },
         { name: "name / value / required", type: "native", description: "Atribut input native untuk submit form dan validasi; ikut diteruskan." },
+        { name: "id", type: "string", description: "ID elemen <input>." },
+        { name: "className", type: "string", description: "Class CSS tambahan untuk elemen <label> root." },
       ],
     },
   ],
@@ -127,7 +150,7 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
     {
       component: "RadioGroup",
       props: [
-        { name: "children", type: "ReactNode", required: true, description: "Item <Radio />." },
+        { ...CHILDREN("Item <Radio />."), required: true },
         { name: "value", type: "string", description: "Nilai terpilih (terkontrol)." },
         { name: "defaultValue", type: "string", description: "Nilai awal (tidak terkontrol)." },
         { name: "onChange", type: "(value: string) => void", description: "Dipanggil saat pilihan berubah." },
@@ -174,6 +197,7 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
   datepicker: [
     {
       component: "DatePicker",
+      note: "ref diteruskan ke elemen root.",
       props: [
         { name: "value", type: "string", default: '""', description: "Tanggal terpilih, format YYYY-MM-DD." },
         { name: "defaultValue", type: "string", description: "Nilai awal untuk mode uncontrolled. Diabaikan jika `value` diisi." },
@@ -190,6 +214,7 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
   timepicker: [
     {
       component: "TimePicker",
+      note: "ref diteruskan ke elemen root.",
       props: [
         { name: "value", type: "string", default: '""', description: "Waktu terpilih, format HH:mm." },
         { name: "defaultValue", type: "string", description: "Nilai awal untuk mode uncontrolled. Diabaikan jika `value` diisi." },
@@ -199,10 +224,24 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
         ...withPlaceholder('"Pilih waktu..."'),
       ],
     },
+    {
+      component: "TimeView",
+      note: "Panel pemilih waktu mandiri (dipakai di dalam TimePicker dan DateTimePicker); bisa dipakai langsung tanpa popover.",
+      props: [
+        { name: "value", type: "string", description: "Waktu aktif, format HH:mm." },
+        { name: "onChange", type: "(time: string) => void", description: "Dipanggil saat waktu berubah." },
+        { name: "use12Hours", type: "boolean", default: "false", description: "Gunakan format 12 jam (AM/PM)." },
+        { name: "minuteStep", type: "number", default: "1", description: "Kelipatan menit pada kolom menit (1, 5, 10, 15)." },
+        { name: "showPresets", type: "boolean", default: "true", description: "Tampilkan tombol pintasan cepat." },
+        { name: "onConfirm", type: "() => void", description: "Dipanggil saat tombol Selesai diklik." },
+        CLASS,
+      ],
+    },
   ],
   datetimepicker: [
     {
       component: "DateTimePicker",
+      note: "ref diteruskan ke elemen root.",
       props: [
         { name: "value", type: "string", default: '""', description: 'Tanggal & waktu, format "YYYY-MM-DD HH:mm".' },
         { name: "defaultValue", type: "string", description: "Nilai awal untuk mode uncontrolled. Diabaikan jika `value` diisi." },
@@ -228,6 +267,17 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
         { name: "minDate", type: "string", description: "Batas tanggal minimal (YYYY-MM-DD)." },
         { name: "maxDate", type: "string", description: "Batas tanggal maksimal (YYYY-MM-DD)." },
         { name: "firstDayOfWeek", type: "0 | 1", default: "0", description: "Hari pertama dalam seminggu: 0 = Minggu, 1 = Senin." },
+        { name: "isDateDisabled", type: "(date: string) => boolean", description: "Nonaktifkan tanggal tertentu secara kustom (mis. akhir pekan atau hari libur)." },
+        { name: "formatDisplay", type: "(dateStr: string) => string", description: "Format tampilan kustom untuk tanggal mulai dan selesai." },
+        { name: "startPlaceholder", type: "string", default: '"Mulai"', description: "Teks saat tanggal mulai belum dipilih." },
+        { name: "endPlaceholder", type: "string", default: '"Selesai"', description: "Teks saat tanggal selesai belum dipilih." },
+        { name: "helperText", type: "string", description: "Teks bantuan di bawah picker." },
+        { name: "error", type: "string", description: "Pesan error validasi." },
+        { name: "size", ...SIZE, description: "Ukuran trigger." },
+        { name: "showPresets", type: "boolean", default: "true", description: "Tampilkan tombol pintasan cepat (7/30/90 hari, bulan ini)." },
+        { name: "required", type: "boolean", default: "false", description: "Tandai field wajib diisi (tanda bintang pada label)." },
+        { name: "isClearable", type: "boolean", default: "true", description: "Tampilkan tombol hapus (x) saat ada nilai." },
+        { name: "id", type: "string", description: "ID elemen root." },
         { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan picker." },
         CLASS,
       ],
@@ -267,6 +317,10 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
         { name: "rightIcon", type: "ReactNode", description: "Ikon setelah teks." },
         { name: "fullWidth", type: "boolean", default: "false", description: "Lebarkan tombol memenuhi container." },
         { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan tombol." },
+        { name: "type", type: '"button" | "submit" | "reset"', default: '"button"', description: "Tipe tombol native." },
+        { name: "onClick", type: "MouseEventHandler<HTMLButtonElement>", description: "Dipanggil saat tombol diklik." },
+        CHILDREN("Teks / konten tombol."),
+        CLASS,
       ],
     },
   ],
@@ -280,7 +334,10 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
         { name: "ping", type: "boolean", default: "false", description: "Titik berkedip (hanya berlaku bersama `dot`)." },
         { name: "icon", type: "ReactNode", description: "Ikon di sisi kiri teks." },
         { name: "onRemove", type: "() => void", description: "Jika diisi, tampilkan tombol hapus (x) dan panggil handler ini saat diklik." },
+        CHILDREN("Teks badge."),
+        CLASS,
       ],
+      note: "Atribut <span> native lain ikut diteruskan; ref diteruskan ke elemen <span>.",
     },
   ],
   card: [
@@ -289,16 +346,473 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
       props: [
         { name: "variant", type: '"default" | "outline" | "ghost"', default: '"default"', description: "Gaya permukaan kartu." },
         { name: "hoverable", type: "boolean", default: "false", description: "Aktifkan efek hover: naik 2px dan shadow." },
+        CHILDREN("Isi kartu (CardHeader, CardContent, CardFooter, dst.)."),
+        CLASS,
       ],
     },
     {
       component: "CardTitle",
-      props: [{ name: "as", type: '"h1" | "h2" | "h3" | "h4" | "h5" | "h6"', default: '"h3"', description: "Elemen heading yang dirender." }],
+      props: [
+        { name: "as", type: '"h1" | "h2" | "h3" | "h4" | "h5" | "h6"', default: '"h3"', description: "Elemen heading yang dirender." },
+        CHILDREN("Teks judul."),
+        CLASS,
+      ],
     },
     {
       component: "CardHeader / CardDescription / CardContent / CardFooter",
-      note: "Tidak punya prop khusus; menerima atribut HTML standar dan className.",
+      note: "Tidak punya prop khusus; menerima children, className, dan atribut HTML standar; ref diteruskan ke elemen root.",
       props: [],
+    },
+  ],
+  table: [
+    {
+      component: "Table",
+      note: "Dibangun di atas @tanstack/react-table v8. Kolom memakai ColumnDef TanStack; createColumnHelper, ColumnDef, SortingState, dan RowSelectionState di-re-export dari paket ini.",
+      props: [
+        { name: "data", type: "TData[]", required: true, description: "Array data baris." },
+        { name: "columns", type: "ColumnDef<TData>[]", required: true, description: "Definisi kolom. Atur `enableSorting: false` pada kolom tertentu untuk mematikan sorting-nya." },
+        { name: "enableSorting", type: "boolean", default: "true", description: "Aktifkan pengurutan lewat klik header kolom." },
+        { name: "selectable", type: "boolean", default: "false", description: "Tambahkan kolom checkbox untuk memilih baris (termasuk pilih semua di halaman aktif)." },
+        { name: "onSelectionChange", type: "(rows: TData[]) => void", description: "Dipanggil dengan data baris terpilih setiap pilihan berubah." },
+        { name: "searchable", type: "boolean", default: "false", description: "Tampilkan kotak pencarian global yang menyaring semua kolom." },
+        { name: "searchPlaceholder", type: "string", default: '"Cari..."', description: "Placeholder kotak pencarian." },
+        { name: "pagination", type: "boolean", default: "false", description: "Aktifkan pagination di bawah tabel." },
+        { name: "pageSize", type: "number", default: "10", description: "Jumlah baris per halaman." },
+        { name: "pageSizeOptions", type: "number[]", description: "Pilihan baris per halaman; jika kosong pemilih disembunyikan." },
+        { name: "size", ...SIZE, description: "Kepadatan baris." },
+        { name: "striped", type: "boolean", default: "false", description: "Warna selang-seling pada baris." },
+        { name: "hoverable", type: "boolean", default: "true", description: "Efek hover pada baris." },
+        { name: "bordered", type: "boolean", default: "false", description: "Garis pemisah antar kolom." },
+        { name: "stickyHeader", type: "boolean", default: "false", description: "Header menempel saat di-scroll; tinggi maksimum diatur lewat CSS var `--table-max-height` (default 420px)." },
+        { name: "isLoading", type: "boolean", default: "false", description: "Tampilkan skeleton sebagai pengganti baris data." },
+        { name: "emptyMessage", type: "ReactNode", default: '"Tidak ada data."', description: "Konten saat tidak ada baris (data kosong atau hasil pencarian kosong)." },
+        { name: "caption", type: "ReactNode", description: "Judul tabel; juga dibaca screen reader." },
+        { name: "getRowId", type: "(row: TData, index: number) => string", description: "Kunci unik tiap baris. Disarankan diisi agar pilihan baris tetap stabil saat data berubah." },
+        { name: "onRowClick", type: "(row: TData) => void", description: "Dipanggil saat baris diklik." },
+        CLASS,
+      ],
+    },
+  ],
+  spinner: [
+    {
+      component: "Spinner",
+      note: "Atribut <span> native lain ikut diteruskan; ref diteruskan ke elemen <span>.",
+      props: [
+        { name: "size", ...SIZE, description: "Ukuran spinner: 16px, 24px, atau 32px." },
+        { name: "label", type: "string", default: '"Memuat"', description: "Label aksesibel yang dibacakan screen reader (role=\"status\")." },
+        CLASS,
+      ],
+    },
+  ],
+  progress: [
+    {
+      component: "Progress",
+      note: "Atribut <div> native lain ikut diteruskan; ref diteruskan ke elemen root.",
+      props: [
+        { name: "value", type: "number", description: "Nilai saat ini. Kosongkan untuk mode indeterminate (animasi tanpa nilai)." },
+        { name: "max", type: "number", default: "100", description: "Nilai maksimum." },
+        { name: "size", ...SIZE, description: "Ketebalan bar: 4px, 8px, atau 12px." },
+        { name: "variant", type: '"primary" | "success" | "warning" | "danger"', default: '"primary"', description: "Warna bar." },
+        { name: "label", type: "string", description: "Label teks di atas bar; juga menjadi aria-label." },
+        { name: "showValue", type: "boolean", default: "false", description: "Tampilkan persentase di sisi kanan label (tidak berlaku saat indeterminate)." },
+        CLASS,
+      ],
+    },
+  ],
+  alert: [
+    {
+      component: "Alert",
+      note: "Atribut <div> native lain ikut diteruskan; ref diteruskan ke elemen root. variant danger/warning memakai role=\"alert\", sisanya role=\"status\".",
+      props: [
+        { name: "variant", type: '"info" | "success" | "warning" | "danger"', default: '"info"', description: "Gaya dan makna pesan." },
+        { name: "title", type: "ReactNode", description: "Judul tebal di atas isi pesan." },
+        { name: "icon", type: "ReactNode | false", description: "Ikon kustom. Isi `false` untuk menyembunyikan ikon bawaan." },
+        { name: "onClose", type: "() => void", description: "Jika diisi, tampilkan tombol tutup (x) dan panggil handler ini saat diklik." },
+        CHILDREN("Isi pesan."),
+        CLASS,
+      ],
+    },
+  ],
+  tabs: [
+    {
+      component: "Tabs",
+      props: [
+        { name: "value", type: "string", description: "Tab aktif (terkontrol)." },
+        { name: "defaultValue", type: "string", description: "Tab aktif awal (tidak terkontrol)." },
+        { name: "onValueChange", type: "(value: string) => void", description: "Dipanggil saat tab aktif berubah." },
+        { name: "variant", type: '"underline" | "pill"', default: '"underline"', description: "Gaya tampilan daftar tab." },
+        { ...CHILDREN("TabsList dan TabsContent."), required: true },
+        CLASS,
+      ],
+    },
+    {
+      component: "TabsList",
+      note: "Menerima children, className, dan atribut div standar. Navigasi keyboard: panah kiri/kanan, Home, End. Beri aria-label untuk label aksesibel.",
+      props: [],
+    },
+    {
+      component: "TabsTrigger",
+      note: "Menerima children, className, disabled, dan atribut button standar; ref diteruskan ke elemen <button>.",
+      props: [{ name: "value", type: "string", required: true, description: "Identitas unik tab; harus sama dengan value pada TabsContent." }],
+    },
+    {
+      component: "TabsContent",
+      note: "Menerima children, className, dan atribut div standar. Hanya panel tab aktif yang dirender.",
+      props: [{ name: "value", type: "string", required: true, description: "Identitas tab pemilik panel ini." }],
+    },
+  ],
+  modal: [
+    {
+      component: "Modal",
+      note: "Dirender lewat portal ke document.body. Fokus dikunci di dalam modal (Tab / Shift+Tab), scroll halaman dikunci, dan fokus dikembalikan ke elemen pemicu saat ditutup.",
+      props: [
+        { name: "open", type: "boolean", required: true, description: "Tampilkan atau sembunyikan modal." },
+        { name: "onClose", type: "() => void", required: true, description: "Dipanggil saat pengguna meminta menutup: Esc, klik overlay, atau tombol tutup." },
+        { name: "title", type: "ReactNode", description: "Judul modal; juga menjadi label aksesibel (aria-labelledby)." },
+        { name: "description", type: "ReactNode", description: "Keterangan singkat di bawah judul (aria-describedby)." },
+        { name: "children", type: "ReactNode", description: "Isi modal." },
+        { name: "footer", type: "ReactNode", description: "Area aksi di bagian bawah, biasanya tombol." },
+        { name: "size", ...SIZE, description: "Lebar maksimum panel: 400px, 520px, atau 720px." },
+        { name: "closeOnOverlayClick", type: "boolean", default: "true", description: "Tutup saat overlay diklik." },
+        { name: "closeOnEsc", type: "boolean", default: "true", description: "Tutup saat tombol Esc ditekan." },
+        { name: "showCloseButton", type: "boolean", default: "true", description: "Tampilkan tombol tutup (x) di pojok." },
+        { name: "className", type: "string", description: "Class CSS tambahan untuk panel modal." },
+      ],
+    },
+  ],
+  tooltip: [
+    {
+      component: "Tooltip",
+      note: "Muncul saat hover atau fokus keyboard; Esc menutupnya. Posisi memakai CSS absolut, jadi bisa terpotong oleh container dengan overflow: hidden.",
+      props: [
+        { name: "content", type: "ReactNode", required: true, description: "Isi tooltip." },
+        { name: "children", type: "ReactElement", required: true, description: "Elemen pemicu; sebaiknya yang bisa difokus (button, link). Menerima aria-describedby otomatis." },
+        { name: "placement", type: '"top" | "bottom" | "left" | "right"', default: '"top"', description: "Sisi munculnya tooltip." },
+        { name: "delay", type: "number", default: "150", description: "Jeda sebelum tooltip muncul (ms)." },
+        { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan tooltip." },
+        { name: "className", type: "string", description: "Class CSS tambahan untuk elemen pembungkus." },
+      ],
+    },
+  ],
+  separator: [
+    {
+      component: "Separator",
+      note: "Atribut <div> native lain ikut diteruskan; ref diteruskan ke elemen root.",
+      props: [
+        { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Arah garis pemisah." },
+        { name: "label", type: "ReactNode", description: "Teks di tengah garis (hanya untuk horizontal)." },
+        CLASS,
+      ],
+    },
+  ],
+  breadcrumb: [
+    {
+      component: "Breadcrumb",
+      note: "Atribut <nav> native lain ikut diteruskan; ref diteruskan ke elemen <nav>. Item terakhir otomatis diberi aria-current=\"page\".",
+      props: [
+        { name: "items", type: "BreadcrumbItemData[]", required: true, description: "Daftar item { label, href?, onClick? } dari paling awal. Item dengan href jadi tautan, dengan onClick saja jadi tombol, tanpa keduanya jadi teks." },
+        { name: "separator", type: "ReactNode", default: '"/"', description: "Pemisah antar item." },
+        CLASS,
+      ],
+    },
+  ],
+  pagination: [
+    {
+      component: "Pagination",
+      note: "Atribut <nav> native lain ikut diteruskan; ref diteruskan ke elemen <nav>.",
+      props: [
+        { name: "totalPages", type: "number", required: true, description: "Jumlah total halaman." },
+        { name: "page", type: "number", description: "Halaman aktif, mulai dari 1 (terkontrol)." },
+        { name: "defaultPage", type: "number", default: "1", description: "Halaman aktif awal (tidak terkontrol)." },
+        { name: "onPageChange", type: "(page: number) => void", description: "Dipanggil saat halaman berubah." },
+        { name: "siblingCount", type: "number", default: "1", description: "Jumlah halaman di kiri dan kanan halaman aktif sebelum diganti elipsis." },
+        { name: "size", ...SIZE, description: "Ukuran tombol: 32px, 40px, atau 48px." },
+        { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan seluruh kontrol." },
+        CLASS,
+      ],
+    },
+  ],
+  slider: [
+    {
+      component: "Slider",
+      note: "Dibangun di atas <input type=\"range\">; atribut input native lain (name, aria-*, onBlur, dst.) ikut diteruskan, ref diteruskan ke <input>. className diterapkan pada elemen root.",
+      props: [
+        { name: "value", type: "number", description: "Nilai saat ini (terkontrol)." },
+        { name: "defaultValue", type: "number", description: "Nilai awal (tidak terkontrol); default sama dengan min." },
+        { name: "onValueChange", type: "(value: number) => void", description: "Dipanggil dengan nilai angka baru saat slider digeser." },
+        { name: "min", type: "number", default: "0", description: "Nilai minimum." },
+        { name: "max", type: "number", default: "100", description: "Nilai maksimum." },
+        { name: "step", type: "number", default: "1", description: "Kelipatan langkah." },
+        { name: "label", type: "string", description: "Label teks di atas slider." },
+        { name: "showValue", type: "boolean", default: "false", description: "Tampilkan nilai saat ini di samping label." },
+        { name: "size", ...SIZE, description: "Ukuran track dan thumb." },
+        { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan slider." },
+        { name: "id", type: "string", description: "ID elemen input; otomatis dibuat jika kosong." },
+        CLASS,
+      ],
+    },
+  ],
+  drawer: [
+    {
+      component: "Drawer",
+      note: "Dirender lewat portal ke document.body. Perilaku fokus sama dengan Modal: focus trap, scroll halaman dikunci, fokus dikembalikan ke pemicu saat ditutup.",
+      props: [
+        { name: "open", type: "boolean", required: true, description: "Tampilkan atau sembunyikan drawer." },
+        { name: "onClose", type: "() => void", required: true, description: "Dipanggil saat pengguna meminta menutup: Esc, klik overlay, atau tombol tutup." },
+        { name: "side", type: '"left" | "right" | "top" | "bottom"', default: '"right"', description: "Sisi layar tempat drawer muncul." },
+        { name: "title", type: "ReactNode", description: "Judul drawer; juga menjadi label aksesibel." },
+        { name: "description", type: "ReactNode", description: "Keterangan singkat di bawah judul." },
+        { name: "children", type: "ReactNode", description: "Isi drawer." },
+        { name: "footer", type: "ReactNode", description: "Area aksi di bagian bawah." },
+        { name: "size", ...SIZE, description: "Lebar (kiri/kanan) atau tinggi (atas/bawah) maksimum." },
+        { name: "closeOnOverlayClick", type: "boolean", default: "true", description: "Tutup saat overlay diklik." },
+        { name: "closeOnEsc", type: "boolean", default: "true", description: "Tutup saat tombol Esc ditekan." },
+        { name: "showCloseButton", type: "boolean", default: "true", description: "Tampilkan tombol tutup (x) di pojok." },
+        { name: "className", type: "string", description: "Class CSS tambahan untuk panel drawer." },
+      ],
+    },
+  ],
+  popover: [
+    {
+      component: "Popover",
+      note: "Tutup dengan klik di luar atau Esc. Posisi memakai CSS absolut, jadi bisa terpotong oleh container dengan overflow: hidden.",
+      props: [
+        { name: "content", type: "ReactNode", required: true, description: "Isi popover." },
+        { name: "children", type: "ReactElement", required: true, description: "Elemen pemicu; klik untuk membuka / menutup. Menerima aria-haspopup dan aria-expanded otomatis." },
+        { name: "open", type: "boolean", description: "Status buka (terkontrol)." },
+        { name: "defaultOpen", type: "boolean", default: "false", description: "Status buka awal (tidak terkontrol)." },
+        { name: "onOpenChange", type: "(open: boolean) => void", description: "Dipanggil saat status buka berubah." },
+        { name: "placement", type: '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end"', default: '"bottom-start"', description: "Posisi popover relatif terhadap pemicu." },
+        { name: "className", type: "string", description: "Class CSS tambahan untuk elemen pembungkus." },
+        { name: "contentClassName", type: "string", description: "Class CSS tambahan untuk panel popover." },
+      ],
+    },
+  ],
+  dropdown: [
+    {
+      component: "DropdownMenu",
+      note: "Keyboard: ArrowDown pada pemicu membuka menu; panah atas/bawah, Home, End berpindah item; Enter memilih; Esc menutup dan mengembalikan fokus. Posisi memakai CSS absolut.",
+      props: [
+        { name: "children", type: "ReactElement", required: true, description: "Elemen pemicu menu. Menerima aria-haspopup dan aria-expanded otomatis." },
+        { name: "items", type: "DropdownMenuItem[]", required: true, description: "Daftar item menu: { label, onSelect?, icon?, disabled?, danger?, separator? }. Item dengan separator: true dirender sebagai garis pemisah." },
+        { name: "align", type: '"start" | "end"', default: '"start"', description: "Perataan menu terhadap pemicu." },
+        { name: "className", type: "string", description: "Class CSS tambahan untuk elemen pembungkus." },
+      ],
+    },
+  ],
+  toast: [
+    {
+      component: "ToastProvider",
+      note: "Pasang sekali di root aplikasi. Toast dirender lewat portal; jeda otomatis saat di-hover.",
+      props: [
+        { name: "children", type: "ReactNode", description: "Aplikasi kamu." },
+        { name: "position", type: '"top-right" | "top-left" | "bottom-right" | "bottom-left"', default: '"bottom-right"', description: "Posisi tumpukan toast di layar." },
+        { name: "duration", type: "number", default: "4000", description: "Durasi default tiap toast (ms); 0 = tidak hilang otomatis." },
+        { name: "maxToasts", type: "number", default: "5", description: "Jumlah toast maksimum sekaligus; yang tertua dibuang." },
+      ],
+    },
+    {
+      component: "useToast()",
+      note: "Hook yang mengembalikan { toast, dismiss }; hanya bisa dipakai di dalam ToastProvider. toast(options) mengembalikan id, dismiss(id) menutup toast tertentu.",
+      props: [
+        { name: "title", type: "ReactNode", description: "Opsi toast: judul tebal." },
+        { name: "description", type: "ReactNode", description: "Opsi toast: isi pesan." },
+        { name: "variant", type: '"default" | "success" | "warning" | "danger"', default: '"default"', description: "Opsi toast: gaya dan makna. danger/warning memakai role=\"alert\"." },
+        { name: "duration", type: "number", description: "Opsi toast: lama tampil (ms), menimpa default provider; 0 = persisten." },
+      ],
+    },
+  ],
+  combobox: [
+    {
+      component: "Combobox",
+      note: "Mengikuti pola ARIA combobox. Keyboard: ArrowDown/Up berpindah opsi (melompati yang disabled), Home/End, Enter memilih, Esc menutup. Daftar memakai posisi CSS absolut.",
+      props: [
+        { name: "options", type: "ComboboxOption[]", required: true, description: "Daftar opsi { label, value, disabled? }." },
+        { name: "value", type: "string", description: "Nilai terpilih (terkontrol)." },
+        { name: "defaultValue", type: "string", default: '""', description: "Nilai awal (tidak terkontrol)." },
+        { name: "onValueChange", type: "(value: string) => void", description: "Dipanggil dengan nilai opsi terpilih; string kosong saat pilihan dihapus." },
+        { name: "label", type: "string", description: "Label teks di atas field." },
+        { name: "placeholder", type: "string", default: '"Cari..."', description: "Teks petunjuk saat belum ada pilihan." },
+        { name: "helperText", type: "string", description: "Teks bantuan di bawah field. Disembunyikan saat `error` terisi." },
+        { name: "error", type: "string", description: "Pesan error validasi. Mengubah border menjadi merah." },
+        { name: "size", ...SIZE, description: "Ukuran kontrol: 32px, 40px, atau 48px." },
+        { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan interaksi." },
+        { name: "required", type: "boolean", default: "false", description: "Tandai field wajib diisi (tanda bintang pada label)." },
+        { name: "isClearable", type: "boolean", default: "true", description: "Tampilkan tombol hapus (x) saat ada pilihan." },
+        { name: "emptyMessage", type: "string", default: '"Tidak ada hasil."', description: "Pesan saat tidak ada opsi yang cocok dengan pencarian." },
+        { name: "filter", type: "(option: ComboboxOption, query: string) => boolean", description: "Fungsi penyaring kustom; default mencocokkan label tanpa membedakan huruf besar/kecil." },
+        { name: "name", type: "string", description: "Nama field untuk submit form (dikirim lewat input tersembunyi)." },
+        { name: "id", type: "string", description: "ID elemen input." },
+        CLASS,
+      ],
+    },
+  ],
+  skeleton: [
+    {
+      component: "Skeleton",
+      note: "Atribut <div> native lain ikut diteruskan; ref diteruskan ke elemen root. Selalu aria-hidden.",
+      props: [
+        { name: "shape", type: '"text" | "rect" | "circle"', default: '"text"', description: "Bentuk placeholder." },
+        { name: "width", type: "number | string", description: "Lebar; angka = px, atau string CSS seperti \"60%\". Untuk circle, juga dipakai sebagai tinggi jika height kosong." },
+        { name: "height", type: "number | string", description: "Tinggi; default mengikuti bentuk." },
+        { name: "lines", type: "number", default: "1", description: "Jumlah baris untuk shape=\"text\"; baris terakhir dibuat lebih pendek." },
+        { name: "animated", type: "boolean", default: "true", description: "Aktifkan animasi shimmer (otomatis nonaktif untuk reduced motion)." },
+        CLASS,
+      ],
+    },
+  ],
+  numberinput: [
+    {
+      component: "NumberInput",
+      note: "Atribut <input> native lain (id, name, placeholder, readOnly, aria-*, dst.) ikut diteruskan; ref diteruskan ke <input>. Nilai dikoreksi (clamp & pembulatan) saat fokus hilang atau Enter. Panah atas/bawah mengubah nilai sebesar step.",
+      props: [
+        { name: "value", type: "number | null", description: "Nilai angka (terkontrol); null berarti kosong." },
+        { name: "defaultValue", type: "number | null", default: "null", description: "Nilai awal (tidak terkontrol)." },
+        { name: "onValueChange", type: "(value: number | null) => void", description: "Dipanggil dengan angka baru, atau null saat dikosongkan." },
+        { name: "min", type: "number", description: "Nilai minimum." },
+        { name: "max", type: "number", description: "Nilai maksimum." },
+        { name: "step", type: "number", default: "1", description: "Selisih tiap klik tombol atau tombol panah." },
+        { name: "precision", type: "number", description: "Jumlah angka di belakang koma; default mengikuti jumlah desimal pada step." },
+        { name: "label", type: "string", description: "Label teks di atas field." },
+        { name: "helperText", type: "string", description: "Teks bantuan di bawah field. Disembunyikan saat `error` terisi." },
+        { name: "error", type: "string", description: "Pesan error validasi. Mengubah border menjadi merah." },
+        { name: "size", ...SIZE, description: "Ukuran kontrol: 32px, 40px, atau 48px." },
+        { name: "showControls", type: "boolean", default: "true", description: "Tampilkan tombol − dan +." },
+        { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan field." },
+        { name: "required", type: "boolean", default: "false", description: "Wajib diisi; menampilkan tanda bintang pada label." },
+        CLASS,
+      ],
+    },
+  ],
+  otpinput: [
+    {
+      component: "OTPInput",
+      note: "Fokus selalu diarahkan ke kotak kosong pertama agar kode terisi berurutan. Mendukung tempel (paste) seluruh kode, Backspace, dan panah kiri/kanan.",
+      props: [
+        { name: "length", type: "number", default: "6", description: "Jumlah kotak." },
+        { name: "value", type: "string", description: "Nilai kode (terkontrol)." },
+        { name: "defaultValue", type: "string", default: '""', description: "Nilai awal (tidak terkontrol)." },
+        { name: "onValueChange", type: "(value: string) => void", description: "Dipanggil setiap kode berubah." },
+        { name: "onComplete", type: "(value: string) => void", description: "Dipanggil sekali saat semua kotak terisi." },
+        { name: "type", type: '"numeric" | "alphanumeric"', default: '"numeric"', description: "Jenis karakter yang diterima." },
+        { name: "mask", type: "boolean", default: "false", description: "Sembunyikan karakter seperti password." },
+        { name: "label", type: "string", description: "Label teks di atas kotak." },
+        { name: "helperText", type: "string", description: "Teks bantuan di bawah kotak. Disembunyikan saat `error` terisi." },
+        { name: "error", type: "string", description: "Pesan error validasi." },
+        { name: "size", ...SIZE, description: "Ukuran kotak." },
+        { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan interaksi." },
+        { name: "autoFocus", type: "boolean", default: "false", description: "Fokus otomatis ke kotak pertama saat dimuat." },
+        { name: "name", type: "string", description: "Nama field untuk submit form (dikirim lewat input tersembunyi)." },
+        CLASS,
+      ],
+    },
+  ],
+  rating: [
+    {
+      component: "Rating",
+      note: "Atribut <div> native lain ikut diteruskan; ref diteruskan ke elemen root. Mode interaktif memakai role=\"radiogroup\"; mode readOnly memakai role=\"img\". Keyboard: panah, Home, End.",
+      props: [
+        { name: "value", type: "number", description: "Nilai saat ini, 0 = belum dinilai (terkontrol)." },
+        { name: "defaultValue", type: "number", default: "0", description: "Nilai awal (tidak terkontrol)." },
+        { name: "onValueChange", type: "(value: number) => void", description: "Dipanggil dengan nilai baru." },
+        { name: "max", type: "number", default: "5", description: "Jumlah bintang." },
+        { name: "size", ...SIZE, description: "Ukuran bintang: 16px, 24px, atau 32px." },
+        { name: "readOnly", type: "boolean", default: "false", description: "Hanya tampilkan nilai, tanpa interaksi." },
+        { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan interaksi." },
+        { name: "allowClear", type: "boolean", default: "true", description: "Klik bintang yang sama untuk mengosongkan nilai." },
+        { name: "aria-label", type: "string", default: '"Penilaian"', description: "Label aksesibel untuk grup." },
+        CLASS,
+      ],
+    },
+  ],
+  segmented: [
+    {
+      component: "SegmentedControl",
+      note: "Atribut <div> native lain ikut diteruskan; ref diteruskan ke elemen root. Memakai role=\"radiogroup\"; keyboard: panah, Home, End (segmen disabled dilewati).",
+      props: [
+        { name: "options", type: "SegmentedOption[]", required: true, description: "Daftar segmen { label, value, disabled?, icon? }." },
+        { name: "value", type: "string", description: "Nilai terpilih (terkontrol)." },
+        { name: "defaultValue", type: "string", description: "Nilai awal (tidak terkontrol); default segmen pertama yang aktif." },
+        { name: "onValueChange", type: "(value: string) => void", description: "Dipanggil dengan nilai segmen baru." },
+        { name: "size", ...SIZE, description: "Ukuran kontrol: 24px, 32px, atau 40px." },
+        { name: "fullWidth", type: "boolean", default: "false", description: "Lebarkan kontrol memenuhi container dengan segmen sama lebar." },
+        { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan semua segmen." },
+        { name: "aria-label", type: "string", description: "Label aksesibel untuk grup." },
+        CLASS,
+      ],
+    },
+  ],
+  taginput: [
+    {
+      component: "TagInput",
+      note: "Enter atau koma menambah tag; Backspace pada input kosong menghapus tag terakhir; teks yang belum ditambahkan otomatis menjadi tag saat fokus hilang.",
+      props: [
+        { name: "value", type: "string[]", description: "Daftar tag (terkontrol)." },
+        { name: "defaultValue", type: "string[]", default: "[]", description: "Daftar tag awal (tidak terkontrol)." },
+        { name: "onValueChange", type: "(tags: string[]) => void", description: "Dipanggil dengan daftar tag baru." },
+        { name: "label", type: "string", description: "Label teks di atas field." },
+        { name: "placeholder", type: "string", default: '"Ketik lalu tekan Enter"', description: "Teks petunjuk saat belum ada tag." },
+        { name: "helperText", type: "string", description: "Teks bantuan di bawah field. Disembunyikan saat `error` terisi." },
+        { name: "error", type: "string", description: "Pesan error validasi." },
+        { name: "size", ...SIZE, description: "Tinggi minimum kontrol." },
+        { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan interaksi." },
+        { name: "required", type: "boolean", default: "false", description: "Tandai field wajib diisi." },
+        { name: "maxTags", type: "number", description: "Jumlah tag maksimum; input berhenti menerima tag baru setelah tercapai dan penghitung ditampilkan." },
+        { name: "allowDuplicates", type: "boolean", default: "false", description: "Izinkan tag dengan teks yang sama." },
+        { name: "validate", type: "(tag: string) => boolean", description: "Validasi tag sebelum ditambahkan; kembalikan false untuk menolak." },
+        { name: "name", type: "string", description: "Nama field untuk submit form; dikirim sebagai satu input tersembunyi per tag." },
+        { name: "id", type: "string", description: "ID elemen input teks." },
+        CLASS,
+      ],
+    },
+  ],
+  fileupload: [
+    {
+      component: "FileUpload",
+      note: "Area bisa dioperasikan dengan keyboard (Enter / Spasi). Validasi dilakukan di sisi klien; berkas yang ditolak dilaporkan lewat onReject dan ditampilkan di bawah area unggah.",
+      props: [
+        { name: "onFilesChange", type: "(files: File[]) => void", description: "Dipanggil dengan daftar berkas yang diterima setiap berubah." },
+        { name: "onReject", type: "(rejections: FileRejection[]) => void", description: "Dipanggil dengan berkas yang ditolak { file, reason: \"type\" | \"size\" | \"count\" }." },
+        { name: "accept", type: "string", description: "Tipe berkas yang diterima, format sama dengan atribut accept (mis. \"image/*,.pdf\")." },
+        { name: "multiple", type: "boolean", default: "false", description: "Izinkan memilih lebih dari satu berkas." },
+        { name: "maxSize", type: "number", description: "Ukuran maksimum per berkas, dalam byte." },
+        { name: "maxFiles", type: "number", description: "Jumlah berkas maksimum (hanya untuk multiple)." },
+        { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan interaksi." },
+        { name: "label", type: "string", description: "Label teks di atas area unggah." },
+        { name: "title", type: "string", default: '"Tarik berkas ke sini, atau klik untuk memilih"', description: "Teks utama di dalam area unggah." },
+        { name: "description", type: "string", description: "Keterangan di dalam area unggah, mis. batas ukuran." },
+        { name: "error", type: "string", description: "Pesan error validasi dari luar." },
+        { name: "name", type: "string", description: "Nama field untuk submit form." },
+        CLASS,
+      ],
+    },
+  ],
+  stepper: [
+    {
+      component: "Stepper",
+      note: "Atribut <ol> native lain ikut diteruskan; ref diteruskan ke elemen <ol>. Langkah aktif memakai aria-current=\"step\".",
+      props: [
+        { name: "steps", type: "StepperStep[]", required: true, description: "Daftar langkah { title, description? }." },
+        { name: "currentStep", type: "number", required: true, description: "Indeks langkah aktif mulai dari 0. Langkah sebelumnya dianggap selesai; isi sama dengan jumlah langkah untuk menandai semuanya selesai." },
+        { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Arah susunan langkah." },
+        { name: "onStepClick", type: "(index: number) => void", description: "Jika diisi, langkah yang sudah selesai bisa diklik untuk kembali." },
+        CLASS,
+      ],
+    },
+  ],
+  emptystate: [
+    {
+      component: "EmptyState",
+      note: "Atribut <div> native lain ikut diteruskan; ref diteruskan ke elemen root.",
+      props: [
+        { name: "title", type: "ReactNode", required: true, description: "Judul utama." },
+        { name: "description", type: "ReactNode", description: "Penjelasan singkat." },
+        { name: "icon", type: "ReactNode | false", description: "Ikon di atas judul. Isi `false` untuk menyembunyikan ikon bawaan." },
+        { name: "action", type: "ReactNode", description: "Aksi utama, biasanya sebuah tombol." },
+        { name: "size", ...SIZE, description: "Ukuran ikon dan kepadatan ruang." },
+        CHILDREN("Konten tambahan di antara deskripsi dan aksi."),
+        CLASS,
+      ],
     },
   ],
   accordion: [
@@ -310,6 +824,8 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
         { name: "value", type: "string | string[]", description: "Panel terbuka (terkontrol)." },
         { name: "defaultValue", type: "string | string[]", description: "Panel yang terbuka di awal (tidak terkontrol)." },
         { name: "onValueChange", type: "(value: string[]) => void", description: "Dipanggil saat panel terbuka/tertutup." },
+        { ...CHILDREN("Item <AccordionItem />."), required: true },
+        CLASS,
       ],
     },
     {
@@ -317,11 +833,13 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
       props: [
         { name: "value", type: "string", required: true, description: "Identitas unik item." },
         { name: "disabled", type: "boolean", description: "Nonaktifkan item." },
+        { ...CHILDREN("<AccordionTrigger /> dan <AccordionContent />."), required: true },
+        CLASS,
       ],
     },
     {
       component: "AccordionTrigger / AccordionContent",
-      note: "Tidak punya prop khusus; menerima atribut button / div standar. Harus berada di dalam AccordionItem.",
+      note: "Tidak punya prop khusus; menerima children, className, dan atribut button / div standar; ref diteruskan ke elemen root. Harus berada di dalam AccordionItem.",
       props: [],
     },
   ],
@@ -336,34 +854,51 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
         { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "Ukuran: 24, 32, 40, 48, atau 64px." },
         { name: "shape", type: '"circle" | "rounded" | "square"', default: '"circle"', description: "Bentuk avatar." },
         { name: "status", type: '"online" | "offline" | "busy" | "away"', description: "Indikator status di pojok avatar." },
+        CLASS,
       ],
+      note: "Atribut <div> native lain ikut diteruskan; ref diteruskan ke elemen root.",
     },
     {
       component: "AvatarGroup",
       props: [
         { name: "max", type: "number", description: "Jumlah avatar maksimal; sisanya diringkas menjadi “+N”." },
         { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "Ukuran semua avatar dalam grup." },
+        { ...CHILDREN("Item <Avatar />."), required: true },
+        CLASS,
       ],
     },
   ],
   kbd: [
     {
       component: "Kbd",
-      props: [{ name: "size", ...SIZE, description: "Ukuran tombol keyboard." }],
+      props: [
+        { name: "size", ...SIZE, description: "Ukuran tombol keyboard." },
+        CHILDREN('Teks tombol, mis. "Ctrl" atau "K".'),
+        CLASS,
+      ],
+      note: "Atribut <kbd> native lain ikut diteruskan; ref diteruskan ke elemen <kbd>.",
     },
   ],
   chatbubble: [
     {
       component: "ChatBubble",
-      props: [{ name: "placement", type: '"start" | "end"', default: '"start"', description: "Sisi bubble: kiri (lawan bicara) atau kanan (pengguna)." }],
+      props: [
+        { name: "placement", type: '"start" | "end"', default: '"start"', description: "Sisi bubble: kiri (lawan bicara) atau kanan (pengguna)." },
+        CHILDREN("ChatBubbleHeader, ChatBubbleMessage, ChatBubbleFooter."),
+        CLASS,
+      ],
     },
     {
       component: "ChatBubbleMessage",
-      props: [{ name: "variant", type: '"default" | "primary" | "secondary" | "muted"', default: '"default"', description: "Gaya latar pesan." }],
+      props: [
+        { name: "variant", type: '"default" | "primary" | "secondary" | "muted"', default: '"default"', description: "Gaya latar pesan." },
+        CHILDREN("Isi pesan."),
+        CLASS,
+      ],
     },
     {
       component: "ChatBubbleHeader / ChatBubbleFooter",
-      note: "Tidak punya prop khusus; menerima atribut div standar.",
+      note: "Tidak punya prop khusus; menerima children, className, dan atribut div standar.",
       props: [],
     },
   ],

@@ -10,7 +10,7 @@
 .label {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -23,8 +23,8 @@
   gap: 0.75rem;
   padding: 0.85rem;
   border-radius: var(--radius-lg);
-  background-color: var(--card-bg, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
 }
 
 .triggerBox {
@@ -32,25 +32,25 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  background-color: var(--control-bg, #142024);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  background-color: var(--control-bg);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   padding: 0.5rem 0.85rem;
   cursor: pointer;
   gap: 0.65rem;
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
   outline: none;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .triggerBox:hover:not(:disabled) {
-  border-color: var(--ui-primary-border, rgba(5, 150, 105, 0.35));
+  border-color: var(--ui-primary-border);
 }
 
 .triggerBox:focus-visible,
 .isOpen .triggerBox {
-  border-color: var(--ui-primary, #059669);
-  box-shadow: 0 0 0 3px var(--ui-primary-ring, rgba(16, 185, 129, 0.25));
+  border-color: var(--ui-primary);
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
 }
 
 .triggerBox:disabled {
@@ -67,15 +67,15 @@
 }
 
 .datePill {
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
 }
 
 .datePlaceholder {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
 }
 
 .arrowSep {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
@@ -89,15 +89,15 @@
   font-size: 0.8125rem;
   padding: 0.18rem 0.55rem;
   border-radius: var(--radius-full);
-  background-color: var(--ui-primary-subtle, rgba(5, 150, 105, 0.15));
-  color: var(--ui-primary-text, #34d399);
-  border: 1px solid var(--ui-primary-border, rgba(5, 150, 105, 0.3));
+  background-color: var(--ui-primary-subtle);
+  color: var(--ui-primary-text);
+  border: 1px solid var(--ui-primary-border);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .chevronSlot {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   transition: transform 0.2s ease, color 0.15s ease;
@@ -105,7 +105,7 @@
 
 .chevronRotated {
   transform: rotate(180deg);
-  color: var(--ui-primary-text, #34d399);
+  color: var(--ui-primary-text);
 }
 
 /* Floating Popover */
@@ -134,7 +134,7 @@
   gap: 0.4rem;
   flex-wrap: wrap;
   padding-top: 0.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
 
 .presetBtn {
@@ -142,15 +142,69 @@
   font-weight: 500;
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  color: var(--text-secondary, #94a3b8);
+  background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .presetBtn:hover {
-  background-color: var(--ui-primary-subtle, rgba(5, 150, 105, 0.15));
-  color: var(--ui-primary-text, #34d399);
-  border-color: var(--ui-primary-border, rgba(5, 150, 105, 0.3));
+  background-color: var(--ui-primary-subtle);
+  color: var(--ui-primary-text);
+  border-color: var(--ui-primary-border);
+}
+
+.required {
+  color: var(--ui-danger);
+}
+
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clearBtn:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  color: var(--text-primary);
+}
+
+.sm .triggerBox {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.875rem;
+}
+
+.md .triggerBox {
+  padding: 0.5rem 0.85rem;
+}
+
+.lg .triggerBox {
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+}
+
+.errorText {
+  font-size: 0.8125rem;
+  color: var(--ui-danger);
+}
+
+.helperText {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.hasError .triggerBox {
+  border-color: var(--ui-danger);
+}
+
+.hasError .triggerBox:focus-visible,
+.hasError.isOpen .triggerBox {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 25%, transparent);
 }

@@ -1,0 +1,79 @@
+.root {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  font-family: inherit;
+}
+
+.full {
+  display: flex;
+  width: 100%;
+}
+
+.full .segment {
+  flex: 1;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sm .segment {
+  height: var(--space-6);
+  padding: 0 var(--space-3);
+  font-size: var(--text-caption);
+}
+
+.md .segment {
+  height: var(--space-8);
+  padding: 0 var(--space-4);
+  font-size: var(--text-small);
+}
+
+.lg .segment {
+  height: var(--space-10);
+  padding: 0 var(--space-5);
+  font-size: var(--text-body);
+}
+
+.segment:hover:not(:disabled):not(.active) {
+  color: var(--text-primary);
+}
+
+.segment:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
+}
+
+.segment:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.active {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-1);
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.disabled {
+  opacity: 0.6;
+}

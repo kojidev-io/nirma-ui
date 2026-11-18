@@ -1,0 +1,63 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.trigger {
+  display: inline-flex;
+}
+
+.panel {
+  position: absolute;
+  z-index: 1100;
+  min-width: 200px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border, var(--border-color));
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-card-hover);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--text-small);
+  animation: pop 0.12s ease;
+}
+
+.bottom-start,
+.bottom,
+.bottom-end {
+  top: calc(100% + var(--space-2));
+}
+
+.top-start,
+.top,
+.top-end {
+  bottom: calc(100% + var(--space-2));
+}
+
+.bottom-start,
+.top-start {
+  left: 0;
+}
+
+.bottom-end,
+.top-end {
+  right: 0;
+}
+
+.bottom,
+.top {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}

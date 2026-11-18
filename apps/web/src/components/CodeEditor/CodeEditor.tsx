@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import styles from "./CodeEditor.module.css";
 
 export interface CodeEditorProps {
@@ -413,123 +413,42 @@ function getTokenClass(type: Token["type"]): string {
 export function CodeEditor({
   code,
   language = "tsx",
-  filename,
-  breadcrumb,
   showLineNumbers = true,
-  showStatusBar = true,
   className = "",
 }: CodeEditorProps) {
   const [copied, setCopied] = useState(false);
 
-  const defaultFilename = language === "bash" ? "terminal.sh" : "ComponentDemo.tsx";
-  const displayFilename = filename || defaultFilename;
-  const displayBreadcrumb = breadcrumb || `src > components > ${displayFilename}`;
-
   const tokenizedLines = tokenizeCode(code, language);
-  const lineCount = tokenizedLines.length;
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback
       const ta = document.createElement("textarea");
       ta.value = code;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
     }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <div className={`${styles.editorContainer} ${className}`}>
-      {/* VS Code Title Bar */}
-      <div className={styles.titleBar}>
-        <div className={styles.titleBarLeft}>
-          {/* macOS window controls */}
-          <div className={styles.windowDots}>
-            <span className={`${styles.dot} ${styles.dotClose}`} />
-            <span className={`${styles.dot} ${styles.dotMinimize}`} />
-            <span className={`${styles.dot} ${styles.dotMaximize}`} />
-          </div>
+      <button
+        className={`${styles.copyButton} ${copied ? styles.copied : ""}`}
+        onClick={handleCopy}
+        title="Copy code"
+        aria-label="Copy code"
+      >
+        {copied ? "Copied" : "Copy"}
+      </button>
 
-          {/* Active File Tab */}
-          <div className={styles.activeTab}>
-            <span className={styles.tabIcon}>
-              {language === "bash" ? (
-                // Terminal icon
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ec9b0" strokeWidth="2.5">
-                  <polyline points="4 17 10 11 4 5" />
-                  <line x1="12" y1="19" x2="20" y2="19" />
-                </svg>
-              ) : (
-                // TSX / React icon
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#61dafb" strokeWidth="2">
-                  <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)" />
-                  <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(90 12 12)" />
-                  <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(150 12 12)" />
-                  <circle cx="12" cy="12" r="2" fill="#61dafb" />
-                </svg>
-              )}
-            </span>
-            <span className={styles.tabTitle}>{displayFilename}</span>
-            <button className={styles.tabCloseBtn} title="Close tab" aria-label="Close tab">
-              ✕
-            </button>
-          </div>
-        </div>
-
-        {/* Action Controls */}
-        <div className={styles.titleBarRight}>
-          <span className={styles.langPill}>{language.toUpperCase()}</span>
-
-          <button
-            className={`${styles.copyButton} ${copied ? styles.copied : ""}`}
-            onClick={handleCopy}
-            title="Copy code to clipboard"
-          >
-            {copied ? (
-              <>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>Copied!</span>
-              </>
-            ) : (
-              <>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                <span>Copy</span>
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Breadcrumb Path Bar */}
-      <div className={styles.breadcrumbBar}>
-        {displayBreadcrumb.split(" > ").map((crumb, idx, arr) => (
-          <React.Fragment key={idx}>
-            <span className={idx === arr.length - 1 ? styles.crumbActive : styles.crumbItem}>
-              {crumb}
-            </span>
-            {idx < arr.length - 1 && <span className={styles.crumbSep}>›</span>}
-          </React.Fragment>
-        ))}
-      </div>
-
-      {/* Editor Body */}
       <div className={styles.editorBody}>
-        {/* Line numbers gutter */}
         {showLineNumbers && (
-          <div className={styles.gutter}>
+          <div className={styles.gutter} aria-hidden="true">
             {tokenizedLines.map((_, idx) => (
               <span key={idx} className={styles.gutterNumber}>
                 {idx + 1}
@@ -538,7 +457,6 @@ export function CodeEditor({
           </div>
         )}
 
-        {/* Code Content */}
         <div className={styles.codeContent}>
           {tokenizedLines.map((lineTokens, lineIdx) => (
             <div key={lineIdx} className={styles.codeLine}>
@@ -555,40 +473,6 @@ export function CodeEditor({
           ))}
         </div>
       </div>
-
-      {/* VS Code Status Bar */}
-      {showStatusBar && (
-        <div className={styles.statusBar}>
-          <div className={styles.statusLeft}>
-            <span className={styles.branchItem}>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <line x1="6" y1="3" x2="6" y2="15" />
-                <circle cx="18" cy="6" r="3" />
-                <circle cx="6" cy="18" r="3" />
-                <path d="M18 9a9 9 0 0 1-9 9" />
-              </svg>
-              main*
-            </span>
-            <span className={styles.statusItem} title="No errors">
-              ⊗ 0  ⚠ 0
-            </span>
-          </div>
-
-          <div className={styles.statusRight}>
-            <span className={styles.statusItem}>
-              Ln {lineCount}, Col 1
-            </span>
-            <span className={styles.statusItem}>Spaces: 2</span>
-            <span className={styles.statusItem}>UTF-8</span>
-            <span className={styles.statusItem}>
-              {language === "bash" ? "Shell Script" : "TypeScript JSX"}
-            </span>
-            <span className={styles.statusItem} title="Prettier Formatted" style={{ color: "#4ec9b0" }}>
-              ✓ Prettier
-            </span>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

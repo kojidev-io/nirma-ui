@@ -9,14 +9,14 @@
 .label {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.25rem;
 }
 
 .required {
-  color: #ef4444;
+  color: var(--ui-danger);
 }
 
 .selectGroup {
@@ -29,10 +29,10 @@
 .select {
   width: 100%;
   font-family: inherit;
-  color: var(--text-primary, #f8fafc);
-  background-color: var(--control-bg, #142024);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  background-color: var(--control-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xs);
   outline: none;
   cursor: pointer;
   appearance: none;
@@ -42,19 +42,19 @@
 }
 
 .select option {
-  background-color: var(--bg-surface, #10171a);
-  color: var(--text-primary, #f1f5f9);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
 }
 
 .select:focus {
-  border-color: var(--ui-primary, #059669);
-  box-shadow: 0 0 0 3px var(--ui-primary-ring, rgba(16, 185, 129, 0.25));
+  border-color: var(--ui-primary);
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
 }
 
 .select:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: color-mix(in srgb, var(--text-primary) 2%, transparent);
 }
 
 /* Sizes */
@@ -81,7 +81,7 @@
   right: 0.85rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
   pointer-events: none;
   display: flex;
   align-items: center;
@@ -90,20 +90,20 @@
 
 .errorText {
   font-size: 0.8125rem;
-  color: #ef4444;
+  color: var(--ui-danger);
   margin-top: 0.15rem;
 }
 
 .helperText {
   font-size: 0.8125rem;
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
   margin-top: 0.15rem;
 }
 
 .hasError .select {
-  border-color: #ef4444 !important;
+  border-color: var(--ui-danger) !important;
 }
 
 .hasError .select:focus {
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 25%, transparent) !important;
 }

@@ -1,13 +1,13 @@
 .calendarContainer {
   display: inline-flex;
   flex-direction: column;
-  background-color: var(--bg-surface, #111a1e);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 0.875rem;
   user-select: none;
   font-family: inherit;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-2);
   width: 280px;
   box-sizing: border-box;
 }
@@ -30,15 +30,15 @@
   border-radius: var(--radius-sm);
   background: transparent;
   border: 1px solid transparent;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .navBtn:hover:not(:disabled) {
-  background-color: var(--ui-secondary, rgba(16, 185, 129, 0.1));
-  color: var(--text-primary, #f8fafc);
-  border-color: var(--border-color, rgba(255, 255, 255, 0.1));
+  background-color: var(--ui-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
 }
 
 .navBtn:disabled {
@@ -49,7 +49,7 @@
 .monthYearBtn {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -62,8 +62,8 @@
 }
 
 .monthYearBtn:hover {
-  background-color: var(--ui-secondary, rgba(16, 185, 129, 0.1));
-  color: var(--ui-primary-text, #34d399);
+  background-color: var(--ui-secondary);
+  color: var(--ui-primary-text);
 }
 
 .chevronIcon {
@@ -88,10 +88,8 @@
 .weekdayHeader {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
   padding: 0.25rem 0;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 /* Days grid */
@@ -113,15 +111,15 @@
   background: transparent;
   border: none;
   border-radius: var(--radius-sm);
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
   cursor: pointer;
   transition: background-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
   padding: 0;
 }
 
 .dayCell:hover:not(:disabled):not(.selected):not(.rangeBoundary) {
-  background-color: var(--ui-secondary, rgba(16, 185, 129, 0.15));
-  color: var(--ui-primary-text, #34d399);
+  background-color: var(--ui-secondary);
+  color: var(--ui-primary-text);
 }
 
 .dayCell:disabled {
@@ -132,7 +130,7 @@
 
 /* Outside current month */
 .outsideMonth {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
   opacity: 0.45;
 }
 
@@ -142,8 +140,8 @@
 
 /* Today indicator */
 .isToday:not(.selected):not(.rangeBoundary) {
-  font-weight: 700;
-  color: var(--ui-primary-text, #34d399);
+  font-weight: var(--weight-bold);
+  color: var(--ui-primary-text);
 }
 
 .isToday:not(.selected):not(.rangeBoundary)::after {
@@ -153,16 +151,16 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background-color: var(--ui-primary, #059669);
+  background-color: var(--ui-primary);
 }
 
 /* Selected Day (Single mode or range boundary) */
 .selected,
 .rangeBoundary {
-  background-color: var(--ui-primary, #059669) !important;
-  color: var(--ui-primary-fg, #ffffff) !important;
+  background-color: var(--ui-primary) !important;
+  color: var(--ui-primary-fg) !important;
   font-weight: 600;
-  box-shadow: 0 2px 8px var(--ui-primary-shadow, rgba(5, 150, 105, 0.35));
+  box-shadow: none;
 }
 
 .rangeStart {
@@ -176,14 +174,14 @@
 }
 
 .rangeBetween {
-  background-color: var(--ui-primary-subtle, rgba(5, 150, 105, 0.15));
-  color: var(--ui-primary-text, #34d399);
+  background-color: var(--ui-primary-subtle);
+  color: var(--ui-primary-text);
   border-radius: 0;
 }
 
 .rangeHoverPreview {
-  background-color: var(--ui-primary-subtle, rgba(5, 150, 105, 0.12));
-  color: var(--ui-primary-text, #34d399);
+  background-color: var(--ui-primary-subtle);
+  color: var(--ui-primary-text);
   border-radius: 0;
 }
 
@@ -206,22 +204,22 @@
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   background: transparent;
-  color: var(--text-primary, #f8fafc);
+  color: var(--text-primary);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .viewSelectorCell:hover:not(:disabled) {
-  background-color: var(--ui-secondary, rgba(16, 185, 129, 0.12));
-  color: var(--ui-primary-text, #34d399);
-  border-color: var(--ui-secondary-border, rgba(52, 211, 153, 0.2));
+  background-color: var(--ui-secondary);
+  color: var(--ui-primary-text);
+  border-color: var(--ui-secondary-border);
 }
 
 .viewSelectorCellActive {
-  background-color: var(--ui-primary, #059669) !important;
-  color: var(--ui-primary-fg, #ffffff) !important;
+  background-color: var(--ui-primary) !important;
+  color: var(--ui-primary-fg) !important;
   font-weight: 600;
-  box-shadow: 0 2px 8px var(--ui-primary-shadow, rgba(5, 150, 105, 0.35));
+  box-shadow: none;
 }
 
 /* Footer */
@@ -231,7 +229,7 @@
   justify-content: space-between;
   margin-top: 0.75rem;
   padding-top: 0.5rem;
-  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-top: 1px solid var(--border-color);
 }
 
 .todayBtn,
@@ -247,18 +245,18 @@
 }
 
 .todayBtn {
-  color: var(--ui-primary-text, #34d399);
+  color: var(--ui-primary-text);
 }
 
 .todayBtn:hover {
-  background-color: var(--ui-primary-subtle, rgba(5, 150, 105, 0.12));
+  background-color: var(--ui-primary-subtle);
 }
 
 .clearBtn {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
 }
 
 .clearBtn:hover {
-  color: var(--text-primary, #f8fafc);
-  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
 }

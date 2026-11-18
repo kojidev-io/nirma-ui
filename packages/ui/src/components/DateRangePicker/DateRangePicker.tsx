@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, type SyntheticEvent } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./DateRangePicker.module.css";
 import { Calendar, formatDateStr, parseDateStr } from "../Calendar";
@@ -27,6 +27,28 @@ export interface DateRangePickerProps {
   maxDate?: string;
   /** Hari pertama dalam seminggu: 0 = Minggu, 1 = Senin */
   firstDayOfWeek?: 0 | 1;
+  /** Fungsi kustom untuk menonaktifkan tanggal tertentu */
+  isDateDisabled?: (date: string) => boolean;
+  /** Teks saat tanggal mulai belum dipilih */
+  startPlaceholder?: string;
+  /** Teks saat tanggal selesai belum dipilih */
+  endPlaceholder?: string;
+  /** Teks bantuan panduan */
+  helperText?: string;
+  /** Pesan error validasi */
+  error?: string;
+  /** Ukuran trigger */
+  size?: "sm" | "md" | "lg";
+  /** Tampilkan tombol pintasan cepat */
+  showPresets?: boolean;
+  /** Tandai field wajib diisi */
+  required?: boolean;
+  /** Tampilkan tombol hapus (x) saat ada nilai */
+  isClearable?: boolean;
+  /** Format tampilan kustom untuk setiap tanggal */
+  formatDisplay?: (dateStr: string) => string;
+  /** ID elemen */
+  id?: string;
 }
 
 const MONTH_SHORT = [
@@ -61,6 +83,17 @@ export function DateRangePicker({
   minDate,
   maxDate,
   firstDayOfWeek,
+  isDateDisabled,
+  startPlaceholder = "Mulai",
+  endPlaceholder = "Selesai",
+  helperText,
+  error,
+  size = "md",
+  showPresets = true,
+  required = false,
+  isClearable = true,
+  formatDisplay = formatShortDate,
+  id,
 }: DateRangePickerProps) {
   const [value, setValue] = useControllable<DateRange>(valueProp, defaultValue, onChange);
   const { startDate, endDate } = value;
@@ -111,6 +144,12 @@ export function DateRangePicker({
     });
   };
 
+  const handleClear = (e: SyntheticEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    setValue({ startDate: "", endDate: "" });
+  };
+
   const handleThisMonth = () => {
     if (disabled) return;
     const now = new Date();
@@ -135,9 +174,15 @@ export function DateRangePicker({
   return (
     <div
       ref={containerRef}
-      className={`${styles.wrapper} ${isOpen ? styles.isOpen : ""} ${className || ""}`}
+      id={id}
+      className={`${styles.wrapper} ${styles[size]} ${isOpen ? styles.isOpen : ""} ${error ? styles.hasError : ""} ${className || ""}`}
     >
-      {label && <label className={styles.label} onClick={handleToggle}>{label}</label>}
+      {label && (
+        <label className={styles.label} onClick={handleToggle}>
+          {label}
+          {required && <span className={styles.required}>*</span>}
+        </label>
+      )}
 
       <div className={styles.rangeCard}>
         <button
@@ -147,16 +192,17 @@ export function DateRangePicker({
           disabled={disabled}
           aria-haspopup="dialog"
           aria-expanded={isOpen}
+          aria-invalid={Boolean(error)}
         >
           <div className={styles.datesSpan}>
             <span className={startDate ? styles.datePill : styles.datePlaceholder}>
-              {startDate ? formatShortDate(startDate) : "Mulai"}
+              {startDate ? formatDisplay(startDate) : startPlaceholder}
             </span>
 
             <span className={styles.arrowSep}>→</span>
 
             <span className={endDate ? styles.datePill : styles.datePlaceholder}>
-              {endDate ? formatShortDate(endDate) : "Selesai"}
+              {endDate ? formatDisplay(endDate) : endPlaceholder}
             </span>
           </div>
 
@@ -164,6 +210,24 @@ export function DateRangePicker({
             {diffDays > 0 && (
               <span className={styles.durationBadge}>
                 {diffDays} hari
+              </span>
+            )}
+            {isClearable && Boolean(startDate || endDate) && !disabled && (
+              <span
+                role="button"
+                tabIndex={0}
+                className={styles.clearBtn}
+                title="Hapus rentang"
+                aria-label="Hapus rentang"
+                onClick={handleClear}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") handleClear(e);
+                }}
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
               </span>
             )}
             <span className={`${styles.chevronSlot} ${isOpen ? styles.chevronRotated : ""}`}>
@@ -182,6 +246,7 @@ export function DateRangePicker({
               minDate={minDate}
               maxDate={maxDate}
               firstDayOfWeek={firstDayOfWeek}
+              isDateDisabled={isDateDisabled}
               rangeValue={{ startDate, endDate }}
               onRangeChange={(range) => {
                 setValue(range);
@@ -199,7 +264,7 @@ export function DateRangePicker({
           </div>
         )}
 
-        {!disabled && (
+        {showPresets && !disabled && (
           <div className={styles.presetsRow}>
             <button
               type="button"
@@ -232,6 +297,14 @@ export function DateRangePicker({
           </div>
         )}
       </div>
+
+      {error ? (
+        <span className={styles.errorText} role="alert">
+          {error}
+        </span>
+      ) : helperText ? (
+        <span className={styles.helperText}>{helperText}</span>
+      ) : null}
     </div>
   );
 }

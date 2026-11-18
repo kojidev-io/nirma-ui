@@ -1,0 +1,107 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  font-family: inherit;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.value {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.input {
+  --slider-track: var(--space-2);
+  --slider-thumb: var(--space-5);
+  width: 100%;
+  height: var(--slider-thumb);
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.sm {
+  --slider-track: var(--space-1);
+  --slider-thumb: var(--space-4);
+}
+
+.lg {
+  --slider-track: var(--space-3);
+  --slider-thumb: var(--space-6);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input::-webkit-slider-runnable-track {
+  height: var(--slider-track);
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    to right,
+    var(--ui-primary) var(--slider-percent),
+    var(--bg-subtle) var(--slider-percent)
+  );
+}
+
+.input::-moz-range-track {
+  height: var(--slider-track);
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+}
+
+.input::-moz-range-progress {
+  height: var(--slider-track);
+  border-radius: var(--radius-full);
+  background: var(--ui-primary);
+}
+
+.input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--slider-thumb);
+  height: var(--slider-thumb);
+  margin-top: calc((var(--slider-track) - var(--slider-thumb)) / 2);
+  border-radius: 50%;
+  border: 2px solid var(--ui-primary);
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-1);
+  transition: box-shadow 0.15s ease;
+}
+
+.input::-moz-range-thumb {
+  width: var(--slider-thumb);
+  height: var(--slider-thumb);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--ui-primary);
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-1);
+}
+
+.input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--ui-primary-ring);
+}
+
+.input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px var(--ui-primary-ring);
+}
+
+.disabled {
+  opacity: 0.5;
+}
+
+.disabled .input {
+  cursor: not-allowed;
+}

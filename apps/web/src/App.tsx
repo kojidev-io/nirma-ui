@@ -32,13 +32,110 @@ import {
   DateRangePicker,
   TimePicker,
   DateTimePicker,
+  Table,
+  createColumnHelper,
 } from "@pradnyakuswara/ui";
+import {
+  AlertPage,
+  ModalPage,
+  ProgressPage,
+  SpinnerPage,
+  TabsPage,
+  TooltipPage,
+} from "./pages/ExtraPages";
+import {
+  BreadcrumbPage,
+  ComboboxPage,
+  DrawerPage,
+  DropdownMenuPage,
+  PaginationPage,
+  PopoverPage,
+  SeparatorPage,
+  SkeletonPage,
+  SliderPage,
+  ToastPage,
+} from "./pages/MorePages";
+import {
+  EmptyStatePage,
+  FileUploadPage,
+  NumberInputPage,
+  OTPInputPage,
+  RatingPage,
+  SegmentedControlPage,
+  StepperPage,
+  TagInputPage,
+} from "./pages/InputPages";
+import { ColorsPage, ShapePage, SpacingPage, TypographyPage } from "./pages/TokenPages";
 import { CodeEditor } from "./components/CodeEditor";
 import { PropsTable } from "./components/PropsTable";
 import { FormDemo } from "./components/FormDemo";
 
+interface DemoUser {
+  id: number;
+  name: string;
+  email: string;
+  role: "Admin" | "Editor" | "Viewer";
+  status: "active" | "pending" | "suspended";
+  joined: string;
+}
+
+const DEMO_USERS: DemoUser[] = [
+  ["Aditya Pratama", "aditya@contoh.id", "Admin", "active", "2024-01-12"],
+  ["Bunga Lestari", "bunga@contoh.id", "Editor", "active", "2024-02-03"],
+  ["Cahyo Nugroho", "cahyo@contoh.id", "Viewer", "pending", "2024-02-19"],
+  ["Dewi Anggraini", "dewi@contoh.id", "Editor", "active", "2024-03-08"],
+  ["Eko Saputra", "eko@contoh.id", "Viewer", "suspended", "2024-03-21"],
+  ["Fitri Handayani", "fitri@contoh.id", "Admin", "active", "2024-04-02"],
+  ["Gilang Ramadhan", "gilang@contoh.id", "Viewer", "active", "2024-04-17"],
+  ["Hana Safitri", "hana@contoh.id", "Editor", "pending", "2024-05-05"],
+  ["Indra Wijaya", "indra@contoh.id", "Viewer", "active", "2024-05-28"],
+  ["Juwita Rahma", "juwita@contoh.id", "Editor", "active", "2024-06-14"],
+  ["Kevin Mahendra", "kevin@contoh.id", "Viewer", "suspended", "2024-07-01"],
+  ["Larasati Putri", "laras@contoh.id", "Admin", "active", "2024-07-19"],
+  ["Mario Setiawan", "mario@contoh.id", "Viewer", "pending", "2024-08-09"],
+  ["Nadia Kusuma", "nadia@contoh.id", "Editor", "active", "2024-08-30"],
+  ["Oka Wirawan", "oka@contoh.id", "Viewer", "active", "2024-09-15"],
+  ["Putu Sudarma", "putu@contoh.id", "Editor", "active", "2024-10-04"],
+].map(([name, email, role, status, joined], i) => ({
+  id: i + 1,
+  name,
+  email,
+  role,
+  status,
+  joined,
+})) as DemoUser[];
+
+const userCol = createColumnHelper<DemoUser>();
+const STATUS_VARIANT = { active: "success", pending: "warning", suspended: "danger" } as const;
+const DEMO_COLUMNS = [
+  userCol.accessor("name", {
+    header: "Nama",
+    cell: (info) => (
+      <span style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem" }}>
+        <Avatar name={info.getValue()} size="xs" />
+        {info.getValue()}
+      </span>
+    ),
+  }),
+  userCol.accessor("email", { header: "Email" }),
+  userCol.accessor("role", { header: "Peran" }),
+  userCol.accessor("status", {
+    header: "Status",
+    cell: (info) => (
+      <Badge variant={STATUS_VARIANT[info.getValue()]} size="sm" dot>
+        {info.getValue()}
+      </Badge>
+    ),
+  }),
+  userCol.accessor("joined", { header: "Bergabung" }),
+];
+
 type NavTab =
   | "installation"
+  | "tokens-colors"
+  | "tokens-type"
+  | "tokens-space"
+  | "tokens-shape"
   // Form & Inputs
   | "input"
   | "textarea"
@@ -62,6 +159,31 @@ type NavTab =
   | "avatar"
   | "chatbubble"
   | "kbd"
+  | "table"
+  | "spinner"
+  | "progress"
+  | "alert"
+  | "tabs"
+  | "modal"
+  | "tooltip"
+  | "breadcrumb"
+  | "pagination"
+  | "drawer"
+  | "popover"
+  | "dropdown"
+  | "toast"
+  | "slider"
+  | "separator"
+  | "combobox"
+  | "skeleton"
+  | "numberinput"
+  | "otpinput"
+  | "rating"
+  | "segmented"
+  | "taginput"
+  | "fileupload"
+  | "stepper"
+  | "emptystate"
   | "accordion"
   | "collapse"
   // Roadmap
@@ -74,7 +196,7 @@ type NavTab =
   | "list";
 
 type Theme = "dark" | "light";
-type FontTheme = "genesis" | "inter" | "system";
+type FontTheme = "host" | "system";
 
 interface ComponentCategory {
   category: string;
@@ -192,6 +314,220 @@ function NavIcon({ id }: { id: NavTab }) {
           <line x1="3" y1="9" x2="21" y2="9" />
         </svg>
       );
+    case "breadcrumb":
+      return (
+        <svg {...props}>
+          <polyline points="9 6 15 12 9 18" />
+          <line x1="3" y1="12" x2="5" y2="12" />
+          <line x1="19" y1="12" x2="21" y2="12" />
+        </svg>
+      );
+    case "pagination":
+      return (
+        <svg {...props}>
+          <rect x="3" y="8" width="5" height="8" rx="1" />
+          <rect x="10" y="8" width="5" height="8" rx="1" />
+          <rect x="17" y="8" width="4" height="8" rx="1" />
+        </svg>
+      );
+    case "drawer":
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <line x1="15" y1="4" x2="15" y2="20" />
+        </svg>
+      );
+    case "popover":
+      return (
+        <svg {...props}>
+          <rect x="4" y="9" width="16" height="11" rx="2" />
+          <path d="M9 9 12 5l3 4" />
+        </svg>
+      );
+    case "dropdown":
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="6" rx="1" />
+          <polyline points="9 15 12 18 15 15" />
+        </svg>
+      );
+    case "toast":
+      return (
+        <svg {...props}>
+          <rect x="3" y="14" width="18" height="6" rx="2" />
+          <line x1="7" y1="17" x2="14" y2="17" />
+        </svg>
+      );
+    case "slider":
+      return (
+        <svg {...props}>
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <circle cx="9" cy="12" r="3" />
+        </svg>
+      );
+    case "separator":
+      return (
+        <svg {...props}>
+          <line x1="3" y1="12" x2="21" y2="12" />
+        </svg>
+      );
+    case "numberinput":
+      return (
+        <svg {...props}>
+          <rect x="3" y="6" width="18" height="12" rx="2" />
+          <line x1="7" y1="12" x2="9" y2="12" />
+          <line x1="15" y1="12" x2="17" y2="12" />
+          <line x1="16" y1="11" x2="16" y2="13" />
+        </svg>
+      );
+    case "otpinput":
+      return (
+        <svg {...props}>
+          <rect x="2" y="7" width="5" height="10" rx="1" />
+          <rect x="9.5" y="7" width="5" height="10" rx="1" />
+          <rect x="17" y="7" width="5" height="10" rx="1" />
+        </svg>
+      );
+    case "rating":
+      return (
+        <svg {...props}>
+          <polygon points="12 3 14.8 8.8 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.8" />
+        </svg>
+      );
+    case "segmented":
+      return (
+        <svg {...props}>
+          <rect x="2" y="7" width="20" height="10" rx="3" />
+          <rect x="4" y="9" width="8" height="6" rx="2" />
+        </svg>
+      );
+    case "taginput":
+      return (
+        <svg {...props}>
+          <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" />
+          <circle cx="7.5" cy="7.5" r="1" />
+        </svg>
+      );
+    case "fileupload":
+      return (
+        <svg {...props}>
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+      );
+    case "stepper":
+      return (
+        <svg {...props}>
+          <circle cx="5" cy="12" r="2" />
+          <circle cx="19" cy="12" r="2" />
+          <line x1="7" y1="12" x2="17" y2="12" />
+        </svg>
+      );
+    case "emptystate":
+      return (
+        <svg {...props}>
+          <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+          <path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z" />
+        </svg>
+      );
+    case "tokens-colors":
+      return (
+        <svg {...props}>
+          <circle cx="8" cy="9" r="5" />
+          <circle cx="16" cy="9" r="5" />
+          <circle cx="12" cy="15" r="5" />
+        </svg>
+      );
+    case "tokens-type":
+      return (
+        <svg {...props}>
+          <polyline points="4 7 4 4 20 4 20 7" />
+          <line x1="9" y1="20" x2="15" y2="20" />
+          <line x1="12" y1="4" x2="12" y2="20" />
+        </svg>
+      );
+    case "tokens-space":
+      return (
+        <svg {...props}>
+          <path d="M21 8V5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v3" />
+          <path d="M21 16v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3" />
+          <line x1="12" y1="8" x2="12" y2="16" />
+        </svg>
+      );
+    case "tokens-shape":
+      return (
+        <svg {...props}>
+          <path d="M4 20V10a6 6 0 0 1 6-6h10" />
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+        </svg>
+      );
+    case "combobox":
+      return (
+        <svg {...props}>
+          <rect x="3" y="6" width="18" height="12" rx="2" />
+          <polyline points="15 11 17 13 19 11" />
+          <line x1="7" y1="12" x2="12" y2="12" />
+        </svg>
+      );
+    case "skeleton":
+      return (
+        <svg {...props}>
+          <circle cx="7" cy="8" r="2.5" />
+          <line x1="13" y1="7" x2="21" y2="7" />
+          <line x1="13" y1="11" x2="19" y2="11" />
+          <rect x="3" y="15" width="18" height="5" rx="1" />
+        </svg>
+      );
+    case "spinner":
+      return (
+        <svg {...props}>
+          <path d="M21 12a9 9 0 1 1-6.2-8.56" />
+        </svg>
+      );
+    case "progress":
+      return (
+        <svg {...props}>
+          <rect x="3" y="10" width="18" height="4" rx="2" />
+          <line x1="3" y1="12" x2="13" y2="12" />
+        </svg>
+      );
+    case "alert":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="9" />
+          <line x1="12" y1="8" x2="12" y2="13" />
+          <line x1="12" y1="16" x2="12" y2="16" />
+        </svg>
+      );
+    case "tabs":
+      return (
+        <svg {...props}>
+          <path d="M3 9V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>
+      );
+    case "modal":
+      return (
+        <svg {...props}>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <line x1="3" y1="9" x2="21" y2="9" />
+        </svg>
+      );
+    case "tooltip":
+      return (
+        <svg {...props}>
+          <path d="M4 5h16v10H13l-3 3v-3H4z" />
+        </svg>
+      );
+    case "table":
+      return (
+        <svg {...props}>
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <line x1="3" y1="15" x2="21" y2="15" />
+          <line x1="10" y1="4" x2="10" y2="20" />
+        </svg>
+      );
     case "avatar":
       return (
         <svg {...props}>
@@ -238,7 +574,7 @@ export default function App() {
     return (localStorage.getItem("theme") as Theme) || "light";
   });
   const [fontTheme, setFontTheme] = useState<FontTheme>(() => {
-    return (localStorage.getItem("font_theme") as FontTheme) || "genesis";
+    return (localStorage.getItem("font_theme") === "system" ? "system" : "host") as FontTheme;
   });
   const [activeTab, setActiveTab] = useState<NavTab>("button");
   const [searchQuery, setSearchQuery] = useState("");
@@ -284,6 +620,19 @@ export default function App() {
   const [btnDisabled, setBtnDisabled] = useState(false);
   const [btnText, setBtnText] = useState("Button");
 
+  // Table
+  const [tblSize, setTblSize] = useState<"sm" | "md" | "lg">("md");
+  const [tblStriped, setTblStriped] = useState(false);
+  const [tblHoverable, setTblHoverable] = useState(true);
+  const [tblBordered, setTblBordered] = useState(false);
+  const [tblSelectable, setTblSelectable] = useState(true);
+  const [tblSearchable, setTblSearchable] = useState(true);
+  const [tblPagination, setTblPagination] = useState(true);
+  const [tblSticky, setTblSticky] = useState(false);
+  const [tblLoading, setTblLoading] = useState(false);
+  const [tblEmpty, setTblEmpty] = useState(false);
+  const [tblSelected, setTblSelected] = useState<DemoUser[]>([]);
+
   // Badge
   const [badgeVariant, setBadgeVariant] = useState<"default" | "primary" | "secondary" | "success" | "warning" | "danger" | "outline">("primary");
   const [badgeSize, setBadgeSize] = useState<"sm" | "md" | "lg">("md");
@@ -308,7 +657,7 @@ export default function App() {
   const [inputDisabled, setInputDisabled] = useState(false);
 
   // Textarea
-  const [textareaVal, setTextareaVal] = useState("Design system dibangun dengan modularitas tinggi, token jade yang tenang, dan tanpa lock-in dependensi berat.");
+  const [textareaVal, setTextareaVal] = useState("Design system dibangun dengan modularitas tinggi, token brand yang konsisten, dan tanpa lock-in dependensi berat.");
   const [textareaSize, setTextareaSize] = useState<"sm" | "md" | "lg">("md");
   const [textareaShowCount, setTextareaShowCount] = useState(true);
 
@@ -403,6 +752,14 @@ export default function App() {
         { id: "switch", name: "Switch / Toggle", status: "ready" },
         { id: "checkbox", name: "Checkbox", status: "ready" },
         { id: "radio", name: "Radio Button", status: "ready" },
+        { id: "combobox", name: "Combobox", status: "ready" },
+        { id: "numberinput", name: "Number Input", status: "ready" },
+        { id: "otpinput", name: "OTP Input", status: "ready" },
+        { id: "taginput", name: "Tag Input", status: "ready" },
+        { id: "fileupload", name: "File Upload", status: "ready" },
+        { id: "segmented", name: "Segmented Control", status: "ready" },
+        { id: "rating", name: "Rating", status: "ready" },
+        { id: "slider", name: "Slider", status: "ready" },
         { id: "form", name: "Form (Demo)", status: "ready" },
       ],
     },
@@ -423,16 +780,38 @@ export default function App() {
         { id: "button", name: "Button", status: "ready" },
         { id: "badge", name: "Badge", status: "ready" },
         { id: "card", name: "Card", status: "ready" },
+        { id: "separator", name: "Separator", status: "ready" },
       ],
     },
     {
       category: "Data Display & Feedback",
       items: [
+        { id: "table", name: "Table", status: "ready" },
+        { id: "emptystate", name: "Empty State", status: "ready" },
+        { id: "spinner", name: "Spinner", status: "ready" },
+        { id: "skeleton", name: "Skeleton", status: "ready" },
+        { id: "progress", name: "Progress", status: "ready" },
+        { id: "alert", name: "Alert", status: "ready" },
+        { id: "toast", name: "Toast", status: "ready" },
         { id: "avatar", name: "Avatar", status: "ready" },
         { id: "chatbubble", name: "Chat bubble", status: "ready" },
         { id: "kbd", name: "Kbd", status: "ready" },
         { id: "accordion", name: "Accordion", status: "ready" },
         { id: "collapse", name: "Collapse", status: "ready" },
+      ],
+    },
+    {
+      category: "Navigation & Overlay",
+      items: [
+        { id: "tabs", name: "Tabs", status: "ready" },
+        { id: "stepper", name: "Stepper", status: "ready" },
+        { id: "breadcrumb", name: "Breadcrumb", status: "ready" },
+        { id: "pagination", name: "Pagination", status: "ready" },
+        { id: "dropdown", name: "Dropdown Menu", status: "ready" },
+        { id: "modal", name: "Modal", status: "ready" },
+        { id: "drawer", name: "Drawer", status: "ready" },
+        { id: "popover", name: "Popover", status: "ready" },
+        { id: "tooltip", name: "Tooltip", status: "ready" },
       ],
     },
     {
@@ -545,6 +924,27 @@ export default function App() {
                 <span className="nav-label">Getting Started</span>
               </button>
             </li>
+            {(
+              [
+                ["tokens-colors", "Colors"],
+                ["tokens-type", "Typography"],
+                ["tokens-space", "Spacing & layout"],
+                ["tokens-shape", "Radius & elevation"],
+              ] as const
+            ).map(([id, label]) => (
+              <li key={id}>
+                <button
+                  className={`nav-item-btn ${activeTab === id ? "active" : ""}`}
+                  onClick={() => setActiveTab(id)}
+                  title={isSidebarCollapsed ? label : undefined}
+                >
+                  <span className="nav-icon">
+                    <NavIcon id={id} />
+                  </span>
+                  <span className="nav-label">{label}</span>
+                </button>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -566,7 +966,7 @@ export default function App() {
                       onClick={() => setActiveTab(item.id)}
                       title={
                         isSidebarCollapsed
-                          ? `${item.name} (${item.status === "ready" ? "Ready" : "Coming Soon"})`
+                          ? `${item.name}${item.status === "soon" ? " (Coming Soon)" : ""}`
                           : undefined
                       }
                     >
@@ -574,9 +974,7 @@ export default function App() {
                         <NavIcon id={item.id} />
                       </span>
                       <span className="nav-label">{item.name}</span>
-                      <span className={`pill-status ${item.status === "ready" ? "pill-ready" : "pill-soon"}`}>
-                        {item.status === "ready" ? "Ready" : "Soon"}
-                      </span>
+                      {item.status === "soon" && <span className="pill-status pill-soon">Soon</span>}
                     </button>
                   </li>
                 ))}
@@ -661,8 +1059,7 @@ export default function App() {
                 onChange={(e) => setFontTheme(e.target.value as FontTheme)}
                 aria-label="Pilih Font Tipografi"
               >
-                <option value="genesis">Genesis (General Sans + DM Sans)</option>
-                <option value="inter">Inter (SaaS Standard / Linear)</option>
+                <option value="host">Host Grotesk + IBM Plex Mono</option>
                 <option value="system">System UI</option>
               </select>
             </div>
@@ -686,6 +1083,11 @@ export default function App() {
             </div>
           </div>
         )}
+
+        {activeTab === "tokens-colors" && <ColorsPage />}
+        {activeTab === "tokens-type" && <TypographyPage />}
+        {activeTab === "tokens-space" && <SpacingPage />}
+        {activeTab === "tokens-shape" && <ShapePage />}
 
         {/* ================= DOCS ================= */}
         {activeTab === "installation" && (
@@ -1476,7 +1878,7 @@ export default function App() {
                       maxDate={maxDateLimit}
                       isClearable={dateClearable}
                       formatDisplay={dateCustomFormat ? longDate : undefined}
-                      helperText="Klik input untuk membuka kalender kustom tema deep jade."
+                      helperText="Klik input untuk membuka kalender kustom."
                       required
                     />
                   </div>
@@ -1763,7 +2165,7 @@ export default function App() {
             <header className="page-header">
               <h1 className="page-title">Calendar</h1>
               <p className="page-desc">
-                Komponen kalender mandiri (inline) dengan mode single & range, seleksi cepat bulan/tahun, dan styling Deep Jade yang elegan.
+                Komponen kalender mandiri (inline) dengan mode single & range, seleksi cepat bulan/tahun, dan styling token Skrewww yang elegan.
               </p>
             </header>
 
@@ -1973,6 +2375,147 @@ export default function App() {
             </div>
 
             <PropsTable tab="button" />
+          </div>
+        )}
+
+        {activeTab === "spinner" && <SpinnerPage />}
+        {activeTab === "progress" && <ProgressPage />}
+        {activeTab === "alert" && <AlertPage />}
+        {activeTab === "tabs" && <TabsPage />}
+        {activeTab === "modal" && <ModalPage />}
+        {activeTab === "tooltip" && <TooltipPage />}
+        {activeTab === "breadcrumb" && <BreadcrumbPage />}
+        {activeTab === "pagination" && <PaginationPage />}
+        {activeTab === "drawer" && <DrawerPage />}
+        {activeTab === "popover" && <PopoverPage />}
+        {activeTab === "dropdown" && <DropdownMenuPage />}
+        {activeTab === "toast" && <ToastPage />}
+        {activeTab === "slider" && <SliderPage />}
+        {activeTab === "separator" && <SeparatorPage />}
+        {activeTab === "combobox" && <ComboboxPage />}
+        {activeTab === "skeleton" && <SkeletonPage />}
+        {activeTab === "numberinput" && <NumberInputPage />}
+        {activeTab === "otpinput" && <OTPInputPage />}
+        {activeTab === "rating" && <RatingPage />}
+        {activeTab === "segmented" && <SegmentedControlPage />}
+        {activeTab === "taginput" && <TagInputPage />}
+        {activeTab === "fileupload" && <FileUploadPage />}
+        {activeTab === "stepper" && <StepperPage />}
+        {activeTab === "emptystate" && <EmptyStatePage />}
+
+        {/* ================= TABLE ================= */}
+        {activeTab === "table" && (
+          <div>
+            <div className="breadcrumb">Components / Data Display / Table</div>
+            <header className="page-header">
+              <h1 className="page-title">Table</h1>
+              <p className="page-desc">
+                Tabel data berbasis TanStack Table: sorting, pencarian, pagination, dan pemilihan baris. Kolom
+                didefinisikan dengan <code>ColumnDef</code> TanStack, jadi semua fitur kolom (accessor, cell, header
+                kustom) tersedia.
+              </p>
+            </header>
+
+            <div className="section-block">
+              <h2 className="section-heading">Interactive Playground</h2>
+              <div className="preview-box">
+                <div className="playground-toolbar">
+                  <div className="tool-group">
+                    <label>Size:</label>
+                    <select className="select-control" value={tblSize} onChange={(e) => setTblSize(e.target.value as any)}>
+                      <option value="sm">sm</option>
+                      <option value="md">md</option>
+                      <option value="lg">lg</option>
+                    </select>
+                  </div>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblSelectable} onChange={(e) => setTblSelectable(e.target.checked)} />
+                    selectable
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblSearchable} onChange={(e) => setTblSearchable(e.target.checked)} />
+                    searchable
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblPagination} onChange={(e) => setTblPagination(e.target.checked)} />
+                    pagination
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblStriped} onChange={(e) => setTblStriped(e.target.checked)} />
+                    striped
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblHoverable} onChange={(e) => setTblHoverable(e.target.checked)} />
+                    hoverable
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblBordered} onChange={(e) => setTblBordered(e.target.checked)} />
+                    bordered
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblSticky} onChange={(e) => setTblSticky(e.target.checked)} />
+                    stickyHeader
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblLoading} onChange={(e) => setTblLoading(e.target.checked)} />
+                    isLoading
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblEmpty} onChange={(e) => setTblEmpty(e.target.checked)} />
+                    data kosong
+                  </label>
+                </div>
+
+                <div className="preview-canvas" style={{ display: "block" }}>
+                  <Table
+                    data={tblEmpty ? [] : DEMO_USERS}
+                    columns={DEMO_COLUMNS}
+                    size={tblSize}
+                    selectable={tblSelectable}
+                    searchable={tblSearchable}
+                    pagination={tblPagination}
+                    pageSize={5}
+                    pageSizeOptions={[5, 10, 20]}
+                    striped={tblStriped}
+                    hoverable={tblHoverable}
+                    bordered={tblBordered}
+                    stickyHeader={tblSticky}
+                    isLoading={tblLoading}
+                    getRowId={(row) => String(row.id)}
+                    onSelectionChange={setTblSelected}
+                    caption="Daftar pengguna"
+                  />
+                  {tblSelectable && (
+                    <p style={{ marginTop: "0.75rem", fontSize: "0.8125rem", opacity: 0.7 }}>
+                      Terpilih: {tblSelected.length ? tblSelected.map((u) => u.name).join(", ") : "—"}
+                    </p>
+                  )}
+                </div>
+
+                <CodeEditor
+                  code={`import { Table, createColumnHelper } from "@pradnyakuswara/ui";
+
+type User = { id: number; name: string; email: string; role: string };
+
+const col = createColumnHelper<User>();
+const columns = [
+  col.accessor("name", { header: "Nama" }),
+  col.accessor("email", { header: "Email" }),
+  col.accessor("role", { header: "Peran" }),
+];
+
+<Table
+  data={users}
+  columns={columns}
+  size="${tblSize}"${tblSelectable ? "\n  selectable" : ""}${tblSearchable ? "\n  searchable" : ""}${tblPagination ? "\n  pagination\n  pageSize={5}\n  pageSizeOptions={[5, 10, 20]}" : ""}${tblStriped ? "\n  striped" : ""}${!tblHoverable ? "\n  hoverable={false}" : ""}${tblBordered ? "\n  bordered" : ""}${tblSticky ? "\n  stickyHeader" : ""}${tblLoading ? "\n  isLoading" : ""}
+  getRowId={(row) => String(row.id)}
+/>`}
+                  language="tsx"
+                />
+              </div>
+            </div>
+
+            <PropsTable tab="table" />
           </div>
         )}
 
@@ -2554,7 +3097,7 @@ export default function App() {
               </div>
               <h3 style={{ fontSize: "1.1rem", color: "var(--text-primary)", marginBottom: "0.4rem" }}>Scheduled in Roadmap</h3>
               <p style={{ color: "var(--text-muted)", maxWidth: "420px", margin: "0 auto", fontSize: "0.85rem" }}>
-                Komponen <code>{activeTab}</code> sedang dipersiapkan sesuai spesifikasi arsitektur Genesis Design System.
+                Komponen <code>{activeTab}</code> sedang dipersiapkan sesuai spesifikasi design token Skrewww.
               </p>
             </div>
           </div>

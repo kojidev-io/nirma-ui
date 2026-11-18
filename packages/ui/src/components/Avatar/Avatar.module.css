@@ -5,11 +5,11 @@
   justify-content: center;
   flex-shrink: 0;
   user-select: none;
-  background-color: var(--control-bg, #121a1e);
-  color: var(--text-secondary, #cbd5e1);
+  background-color: var(--control-bg);
+  color: var(--text-secondary);
   font-family: inherit;
   font-weight: 600;
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color);
   overflow: visible;
 }
 
@@ -88,23 +88,23 @@
   min-width: 8px;
   min-height: 8px;
   border-radius: var(--radius-full);
-  border: 2px solid var(--bg-surface, #090d0f);
+  border: 2px solid var(--bg-surface);
 }
 
 .status_online {
-  background-color: #10b981;
+  background-color: var(--ui-success);
 }
 
 .status_busy {
-  background-color: #ef4444;
+  background-color: var(--ui-danger);
 }
 
 .status_away {
-  background-color: #f59e0b;
+  background-color: var(--primitive-color-warning-500);
 }
 
 .status_offline {
-  background-color: #64748b;
+  background-color: var(--text-muted);
 }
 
 /* Group Stack */
@@ -114,7 +114,7 @@
 }
 
 .groupItem {
-  border: 2px solid var(--bg-surface, #090d0f);
+  border: 2px solid var(--bg-surface);
   margin-left: -8px;
   transition: border-color 0.15s ease;
 }
@@ -128,8 +128,8 @@
 }
 
 .overflowBadge {
-  border: 2px solid var(--bg-surface, #090d0f);
+  border: 2px solid var(--bg-surface);
   margin-left: -8px;
-  background-color: var(--control-bg, #121a1e);
-  color: var(--text-primary, #f8fafc);
+  background-color: var(--control-bg);
+  color: var(--text-primary);
 }

@@ -1,0 +1,95 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.trigger {
+  display: inline-flex;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border, var(--border-color));
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-card-hover);
+  font-family: inherit;
+  animation: pop 0.12s ease;
+}
+
+.start {
+  left: 0;
+}
+
+.end {
+  right: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
+  font-size: var(--text-small);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover:not(:disabled),
+.item:focus-visible {
+  outline: none;
+  background-color: var(--control-hover);
+}
+
+.item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.danger {
+  color: var(--ui-danger);
+}
+
+.danger:hover:not(:disabled),
+.danger:focus-visible {
+  background-color: var(--ui-danger-subtle);
+}
+
+.icon {
+  display: inline-flex;
+  color: var(--text-secondary);
+}
+
+.danger .icon {
+  color: inherit;
+}
+
+.separator {
+  height: 1px;
+  margin: var(--space-1) 0;
+  background-color: var(--border-subtle);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+}
