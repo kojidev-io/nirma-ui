@@ -3,3 +3,7 @@ packages:
   - "packages/*"
 allowBuilds:
   esbuild: false
+registries:
+  https://registry.npmjs.org/:
+    scopes:
+      - "@pradnyakuswara"
