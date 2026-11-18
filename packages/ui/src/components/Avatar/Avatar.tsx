@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import styles from "./Avatar.module.css";
+import { useMessages } from "../../i18n";
 
 export interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
   src?: string;
@@ -28,6 +29,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
     },
     ref
   ) => {
+    const msg = useMessages();
     const [hasError, setHasError] = useState(false);
 
     // Compute fallback initials if alt is given and no custom fallback
@@ -69,7 +71,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
         {status && (
           <span
             className={[styles.statusBadge, styles[`status_${status}`]].join(" ")}
-            aria-label={`Status: ${status}`}
+            aria-label={msg.statusLabel(status)}
           />
         )}
       </div>

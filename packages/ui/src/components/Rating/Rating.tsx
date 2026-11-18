@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./Rating.module.css";
+import { useMessages } from "../../i18n";
 
 export interface RatingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> {
   /** Nilai saat ini, 0 = belum dinilai (terkontrol) */
@@ -31,9 +32,11 @@ const Star = ({ filled }: { filled: boolean }) => (
 
 export const Rating = React.forwardRef<HTMLDivElement, RatingProps>(
   (
-    { value: valueProp, defaultValue = 0, onValueChange, max = 5, size = "md", readOnly = false, disabled = false, allowClear = true, className, "aria-label": ariaLabel = "Penilaian", ...props },
+    { value: valueProp, defaultValue = 0, onValueChange, max = 5, size = "md", readOnly = false, disabled = false, allowClear = true, className, "aria-label": ariaLabelProp, ...props },
     ref
   ) => {
+    const msg = useMessages();
+    const ariaLabel = ariaLabelProp ?? msg.rating;
     const [value, setValue] = useControllable<number>(valueProp, defaultValue, onValueChange);
     const [hover, setHover] = useState(0);
     const groupRef = useRef<HTMLDivElement | null>(null);
@@ -42,7 +45,7 @@ export const Rating = React.forwardRef<HTMLDivElement, RatingProps>(
 
     if (readOnly) {
       return (
-        <div ref={ref} role="img" aria-label={`${ariaLabel}: ${value} dari ${max}`} className={cls} {...props}>
+        <div ref={ref} role="img" aria-label={`${ariaLabel}: ${msg.nOfM(value, max)}`} className={cls} {...props}>
           {Array.from({ length: max }, (_, i) => (
             <span key={i} className={`${styles.star} ${i < value ? styles.on : ""}`}>
               <Star filled={i < value} />
@@ -96,7 +99,7 @@ export const Rating = React.forwardRef<HTMLDivElement, RatingProps>(
               type="button"
               role="radio"
               aria-checked={value === n}
-              aria-label={`${n} dari ${max}`}
+              aria-label={msg.nOfM(n, max)}
               tabIndex={value === n || (value === 0 && n === 1) ? 0 : -1}
               disabled={disabled}
               className={`${styles.star} ${styles.button} ${n <= shown ? styles.on : ""}`}

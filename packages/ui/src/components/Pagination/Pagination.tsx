@@ -1,6 +1,7 @@
 import React from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./Pagination.module.css";
+import { useMessages } from "../../i18n";
 
 export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>, "onChange" | "defaultValue"> {
   /** Jumlah total halaman */
@@ -40,6 +41,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
     { totalPages, page: pageProp, defaultPage = 1, onPageChange, siblingCount = 1, size = "md", disabled = false, className, ...props },
     ref
   ) => {
+    const msg = useMessages();
     const [page, setPage] = useControllable<number>(pageProp, defaultPage, onPageChange);
     const total = Math.max(1, totalPages);
     const current = Math.min(Math.max(page, 1), total);
@@ -49,8 +51,8 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
     };
 
     return (
-      <nav ref={ref} aria-label="Pagination" className={[styles.nav, styles[size], className].filter(Boolean).join(" ")} {...props}>
-        <button type="button" className={styles.btn} disabled={disabled || current === 1} onClick={() => go(current - 1)} aria-label="Halaman sebelumnya">
+      <nav ref={ref} aria-label={msg.pagination} className={[styles.nav, styles[size], className].filter(Boolean).join(" ")} {...props}>
+        <button type="button" className={styles.btn} disabled={disabled || current === 1} onClick={() => go(current - 1)} aria-label={msg.previousPage}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="15 18 9 12 15 6" />
           </svg>
@@ -67,7 +69,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               type="button"
               className={`${styles.btn} ${slot === current ? styles.active : ""}`}
               disabled={disabled}
-              aria-label={`Halaman ${slot}`}
+              aria-label={msg.pageN(slot)}
               aria-current={slot === current ? "page" : undefined}
               onClick={() => go(slot)}
             >
@@ -76,7 +78,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
           )
         )}
 
-        <button type="button" className={styles.btn} disabled={disabled || current === total} onClick={() => go(current + 1)} aria-label="Halaman berikutnya">
+        <button type="button" className={styles.btn} disabled={disabled || current === total} onClick={() => go(current + 1)} aria-label={msg.nextPage}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="9 18 15 12 9 6" />
           </svg>

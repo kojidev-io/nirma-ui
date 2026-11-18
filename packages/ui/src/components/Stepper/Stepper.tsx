@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./Stepper.module.css";
+import { useMessages } from "../../i18n";
 
 export interface StepperStep {
   /** Judul langkah */
@@ -20,10 +21,12 @@ export interface StepperProps extends Omit<React.HTMLAttributes<HTMLOListElement
 }
 
 export const Stepper = React.forwardRef<HTMLOListElement, StepperProps>(
-  ({ steps, currentStep, orientation = "horizontal", onStepClick, className, ...props }, ref) => (
+  ({ steps, currentStep, orientation = "horizontal", onStepClick, className, ...props }, ref) => {
+    const msg = useMessages();
+    return (
     <ol
       ref={ref}
-      aria-label="Langkah"
+      aria-label={msg.steps}
       className={[styles.root, styles[orientation], className].filter(Boolean).join(" ")}
       {...props}
     >
@@ -65,7 +68,8 @@ export const Stepper = React.forwardRef<HTMLOListElement, StepperProps>(
         );
       })}
     </ol>
-  )
+  );
+  }
 );
 
 Stepper.displayName = "Stepper";

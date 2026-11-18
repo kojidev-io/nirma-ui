@@ -1,5 +1,6 @@
 import React, { createContext, useContext } from "react";
 import styles from "./Sidebar.module.css";
+import { useMessages } from "../../i18n";
 
 const Ctx = createContext({ collapsed: false });
 
@@ -15,7 +16,9 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
-  ({ collapsed = false, header, footer, width = 248, className, style, children, ...props }, ref) => (
+  ({ collapsed = false, header, footer, width = 248, className, style, children, ...props }, ref) => {
+    const msg = useMessages();
+    return (
     <Ctx.Provider value={{ collapsed }}>
       <aside
         ref={ref}
@@ -24,11 +27,12 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
         {...props}
       >
         {header && <div className={styles.header}>{header}</div>}
-        <nav aria-label="Sidebar" className={styles.nav}>{children}</nav>
+        <nav aria-label={msg.sidebar} className={styles.nav}>{children}</nav>
         {footer && <div className={styles.footer}>{footer}</div>}
       </aside>
     </Ctx.Provider>
-  )
+  );
+  }
 );
 Sidebar.displayName = "Sidebar";
 

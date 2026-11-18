@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import styles from "./Navbar.module.css";
+import { useMessages } from "../../i18n";
 
 export interface NavbarProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
   /** Logo / nama produk di kiri */
@@ -16,6 +17,7 @@ export interface NavbarProps extends Omit<React.HTMLAttributes<HTMLElement>, "ch
 
 export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
   ({ brand, children, actions, sticky = false, bordered = true, className, ...props }, ref) => {
+    const msg = useMessages();
     const [open, setOpen] = useState(false);
     return (
       <header
@@ -25,14 +27,14 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
       >
         <div className={styles.bar}>
           {brand && <div className={styles.brand}>{brand}</div>}
-          <nav aria-label="Navigasi utama" className={`${styles.nav} ${open ? styles.open : ""}`}>
+          <nav aria-label={msg.mainNavigation} className={`${styles.nav} ${open ? styles.open : ""}`}>
             {children}
           </nav>
           {actions && <div className={styles.actions}>{actions}</div>}
           <button
             type="button"
             className={styles.burger}
-            aria-label={open ? "Tutup menu" : "Buka menu"}
+            aria-label={open ? msg.closeMenu : msg.openMenu}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
           >

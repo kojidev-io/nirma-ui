@@ -5,6 +5,7 @@ import {
   Combobox,
   Drawer,
   DropdownMenu,
+  type DropdownMenuItem,
   Pagination,
   Popover,
   Separator,
@@ -14,39 +15,41 @@ import {
   useToast,
 } from "@pradnyakuswara/ui";
 import { Check, Page, Select } from "./ExtraPages";
+import { useT } from "../i18n";
 
 type Size = "sm" | "md" | "lg";
 
 // ---------------------------------------------------------------- Separator
 export function SeparatorPage() {
+  const t = useT();
   const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
   const [label, setLabel] = useState(true);
   return (
     <Page
-      crumb="Layout"
+      crumb={t("Layout")}
       title="Separator"
-      desc="Garis pemisah tipis antar bagian konten, horizontal atau vertikal, dengan label opsional."
+      desc={t("Garis pemisah tipis antar bagian konten, horizontal atau vertikal, dengan label opsional.")}
       tab="separator"
       toolbar={
         <>
-          <Select label="Orientation" value={orientation} options={["horizontal", "vertical"] as const} onChange={setOrientation} />
+          <Select label={t("Orientation")} value={orientation} options={["horizontal", "vertical"] as const} onChange={setOrientation} />
           <Check label="label" checked={label} onChange={setLabel} />
         </>
       }
       canvas={
         orientation === "horizontal" ? (
           <div style={{ width: "100%", maxWidth: 420 }}>
-            <p style={{ margin: "0 0 12px" }}>Masuk dengan email</p>
-            <Separator label={label ? "atau" : undefined} />
-            <p style={{ margin: "12px 0 0" }}>Lanjutkan dengan akun Google</p>
+            <p style={{ margin: "0 0 12px" }}>{t("Masuk dengan email")}</p>
+            <Separator label={label ? t("atau") : undefined} />
+            <p style={{ margin: "12px 0 0" }}>{t("Lanjutkan dengan akun Google")}</p>
           </div>
         ) : (
           <div style={{ display: "flex", alignItems: "center", gap: 16, height: 32 }}>
-            <span>Beranda</span>
+            <span>{t("Beranda")}</span>
             <Separator orientation="vertical" />
-            <span>Produk</span>
+            <span>{t("Produk")}</span>
             <Separator orientation="vertical" />
-            <span>Kontak</span>
+            <span>{t("Kontak")}</span>
           </div>
         )
       }
@@ -61,20 +64,21 @@ export function SeparatorPage() {
 
 // ---------------------------------------------------------------- Breadcrumb
 export function BreadcrumbPage() {
+  const t = useT();
   const [separator, setSeparator] = useState("/");
   return (
     <Page
-      crumb="Navigation"
+      crumb={t("Navigation")}
       title="Breadcrumb"
-      desc="Jejak navigasi hierarkis. Item terakhir otomatis menjadi halaman saat ini (aria-current)."
+      desc={t("Jejak navigasi hierarkis. Item terakhir otomatis menjadi halaman saat ini (aria-current).")}
       tab="breadcrumb"
-      toolbar={<Select label="Separator" value={separator} options={["/", "›", "→", "•"] as const} onChange={setSeparator} />}
+      toolbar={<Select label={t("Separator")} value={separator} options={["/", "›", "→", "•"] as const} onChange={setSeparator} />}
       canvas={
         <Breadcrumb
           separator={separator}
           items={[
-            { label: "Beranda", href: "#" },
-            { label: "Komponen", href: "#" },
+            { label: t("Beranda"), href: "#" },
+            { label: t("Komponen"), href: "#" },
             { label: "Breadcrumb" },
           ]}
         />
@@ -93,6 +97,7 @@ export function BreadcrumbPage() {
 
 // ---------------------------------------------------------------- Pagination
 export function PaginationPage() {
+  const t = useT();
   const [page, setPage] = useState(5);
   const [total, setTotal] = useState(20);
   const [sibling, setSibling] = useState(1);
@@ -100,13 +105,13 @@ export function PaginationPage() {
   const [disabled, setDisabled] = useState(false);
   return (
     <Page
-      crumb="Navigation"
+      crumb={t("Navigation")}
       title="Pagination"
-      desc="Navigasi antar halaman dengan elipsis otomatis untuk jumlah halaman yang besar."
+      desc={t("Navigasi antar halaman dengan elipsis otomatis untuk jumlah halaman yang besar.")}
       tab="pagination"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>totalPages:</label>
             <input type="number" className="select-control" min={1} max={200} value={total} onChange={(e) => setTotal(Math.max(1, Number(e.target.value)))} style={{ width: 80 }} />
@@ -133,6 +138,7 @@ export function PaginationPage() {
 
 // ---------------------------------------------------------------- Slider
 export function SliderPage() {
+  const t = useT();
   const [value, setValue] = useState(40);
   const [size, setSize] = useState<Size>("md");
   const [step, setStep] = useState(1);
@@ -140,13 +146,13 @@ export function SliderPage() {
   const [disabled, setDisabled] = useState(false);
   return (
     <Page
-      crumb="Form & Inputs"
+      crumb="Forms & Inputs"
       title="Slider"
-      desc="Pemilih nilai numerik dalam rentang. Dibangun di atas input range native sehingga keyboard dan screen reader bekerja bawaan."
+      desc={t("Pemilih nilai numerik dalam rentang. Dibangun di atas input range native sehingga keyboard dan screen reader bekerja bawaan.")}
       tab="slider"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>step:</label>
             <input type="number" className="select-control" min={1} max={50} value={step} onChange={(e) => setStep(Math.max(1, Number(e.target.value)))} style={{ width: 64 }} />
@@ -157,7 +163,7 @@ export function SliderPage() {
       }
       canvas={
         <div style={{ width: "100%", maxWidth: 420 }}>
-          <Slider label="Volume" value={value} onValueChange={setValue} step={step} size={size} showValue={showValue} disabled={disabled} />
+          <Slider label={t("Volume")} value={value} onValueChange={setValue} step={step} size={size} showValue={showValue} disabled={disabled} />
         </div>
       }
       code={`<Slider
@@ -172,45 +178,44 @@ export function SliderPage() {
 
 // ---------------------------------------------------------------- Drawer
 export function DrawerPage() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [side, setSide] = useState<"left" | "right" | "top" | "bottom">("right");
   const [size, setSize] = useState<Size>("md");
   const [overlay, setOverlay] = useState(true);
   return (
     <Page
-      crumb="Overlay"
+      crumb={t("Overlay")}
       title="Drawer"
-      desc="Panel yang meluncur dari tepi layar, untuk detail, filter, atau formulir tanpa meninggalkan halaman. Berbagi perilaku fokus dengan Modal."
+      desc={t("Panel yang meluncur dari tepi layar, untuk detail, filter, atau formulir tanpa meninggalkan halaman. Berbagi perilaku fokus dengan Modal.")}
       tab="drawer"
       toolbar={
         <>
-          <Select label="Side" value={side} options={["left", "right", "top", "bottom"] as const} onChange={setSide} />
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Side")} value={side} options={["left", "right", "top", "bottom"] as const} onChange={setSide} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <Check label="closeOnOverlayClick" checked={overlay} onChange={setOverlay} />
         </>
       }
       canvas={
         <>
-          <Button onClick={() => setOpen(true)}>Buka drawer</Button>
+          <Button onClick={() => setOpen(true)}>{t("Buka drawer")}</Button>
           <Drawer
             open={open}
             onClose={() => setOpen(false)}
             side={side}
             size={size}
             closeOnOverlayClick={overlay}
-            title="Filter produk"
-            description="Persempit hasil pencarian."
+            title={t("Filter produk")}
+            description={t("Persempit hasil pencarian.")}
             footer={
               <>
                 <Button variant="outline" onClick={() => setOpen(false)}>
-                  Reset
-                </Button>
-                <Button onClick={() => setOpen(false)}>Terapkan</Button>
+                  {t("Reset")}</Button>
+                <Button onClick={() => setOpen(false)}>{t("Terapkan")}</Button>
               </>
             }
           >
-            Pilih kategori, rentang harga, dan ketersediaan stok.
-          </Drawer>
+            {t("Pilih kategori, rentang harga, dan ketersediaan stok.")}</Drawer>
         </>
       }
       code={`<Drawer
@@ -229,27 +234,28 @@ export function DrawerPage() {
 
 // ---------------------------------------------------------------- Popover
 export function PopoverPage() {
+  const t = useT();
   const [placement, setPlacement] = useState<"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end">("bottom-start");
   return (
     <Page
-      crumb="Overlay"
+      crumb={t("Overlay")}
       title="Popover"
-      desc="Panel kecil yang terbuka saat pemicu diklik, menampilkan konten interaktif. Tutup dengan klik di luar atau Esc."
+      desc={t("Panel kecil yang terbuka saat pemicu diklik, menampilkan konten interaktif. Tutup dengan klik di luar atau Esc.")}
       tab="popover"
-      toolbar={<Select label="Placement" value={placement} options={["bottom-start", "bottom", "bottom-end", "top-start", "top", "top-end"] as const} onChange={setPlacement} />}
+      toolbar={<Select label={t("Placement")} value={placement} options={["bottom-start", "bottom", "bottom-end", "top-start", "top", "top-end"] as const} onChange={setPlacement} />}
       canvas={
         <div style={{ padding: "4rem 6rem" }}>
           <Popover
             placement={placement}
             content={
               <div style={{ display: "grid", gap: 8 }}>
-                <strong>Bagikan proyek</strong>
-                <span style={{ opacity: 0.7 }}>Siapa pun dengan tautan bisa melihat.</span>
-                <Button size="sm">Salin tautan</Button>
+                <strong>{t("Bagikan proyek")}</strong>
+                <span style={{ opacity: 0.7 }}>{t("Siapa pun dengan tautan bisa melihat.")}</span>
+                <Button size="sm">{t("Salin tautan")}</Button>
               </div>
             }
           >
-            <Button variant="outline">Bagikan</Button>
+            <Button variant="outline">{t("Bagikan")}</Button>
           </Popover>
         </div>
       }
@@ -265,38 +271,78 @@ export function PopoverPage() {
 
 // ---------------------------------------------------------------- DropdownMenu
 export function DropdownMenuPage() {
+  const t = useT();
   const [align, setAlign] = useState<"start" | "end">("start");
   const [last, setLast] = useState("—");
+  const [nested, setNested] = useState(true);
+  const pick = (label: string) => () => setLast(label);
+  const items: DropdownMenuItem[] = nested
+    ? [
+        { label: t("Ubah nama"), onSelect: pick(t("Ubah nama")) },
+        {
+          label: t("Bagikan"),
+          children: [
+            { label: t("Email"), onSelect: pick(t("Email")) },
+            { label: t("Salin tautan"), onSelect: pick(t("Salin tautan")) },
+            {
+              label: t("Lainnya"),
+              children: [
+                { label: "Slack", onSelect: pick("Slack") },
+                { label: "Teams", onSelect: pick("Teams") },
+              ],
+            },
+          ],
+        },
+        { label: t("Pindahkan ke"), children: [{ label: t("Proyek"), onSelect: pick(t("Proyek")) }, { label: t("Arsip"), onSelect: pick(t("Arsip")) }] },
+        { separator: true },
+        { label: t("Hapus"), danger: true, onSelect: pick(t("Hapus")) },
+      ]
+    : [
+        { label: t("Ubah nama"), onSelect: pick(t("Ubah nama")) },
+        { label: t("Duplikat"), onSelect: pick(t("Duplikat")) },
+        { label: t("Arsipkan"), disabled: true },
+        { separator: true },
+        { label: t("Hapus"), danger: true, onSelect: pick(t("Hapus")) },
+      ];
   return (
     <Page
-      crumb="Overlay"
+      crumb={t("Overlay")}
       title="Dropdown Menu"
-      desc="Menu aksi dari sebuah tombol. Navigasi dengan panah atas/bawah, Home, End, Enter untuk memilih, dan Esc untuk menutup."
+      desc={t("Menu aksi dari sebuah tombol, mendukung submenu bertingkat. Navigasi dengan panah, Enter untuk memilih, panah kanan/kiri untuk submenu, dan Esc untuk menutup.")}
       tab="dropdown"
-      toolbar={<Select label="Align" value={align} options={["start", "end"] as const} onChange={setAlign} />}
+      toolbar={
+        <>
+          <Select label={t("Align")} value={align} options={["start", "end"] as const} onChange={setAlign} />
+          <Check label={t("submenu (bertingkat)")} checked={nested} onChange={setNested} />
+        </>
+      }
       canvas={
         <div style={{ display: "flex", alignItems: "center", gap: 16, minHeight: 200, width: "100%", justifyContent: align === "end" ? "flex-end" : "flex-start" }}>
           <DropdownMenu
             align={align}
-            items={[
-              { label: "Ubah nama", onSelect: () => setLast("Ubah nama") },
-              { label: "Duplikat", onSelect: () => setLast("Duplikat") },
-              { label: "Arsipkan", disabled: true },
-              { separator: true },
-              { label: "Hapus", danger: true, onSelect: () => setLast("Hapus") },
-            ]}
+            items={items}
           >
-            <Button variant="outline">Aksi</Button>
+            <Button variant="outline">{t("Aksi")}</Button>
           </DropdownMenu>
-          <span style={{ opacity: 0.7, fontSize: 13 }}>Dipilih: {last}</span>
+          <span style={{ opacity: 0.7, fontSize: 13 }}>{t("Dipilih:")}{" "}{last}</span>
         </div>
       }
       code={`<DropdownMenu
   align="${align}"
-  items={[
+  items={[${nested ? `
+    { label: "Ubah nama", onSelect: rename },
+    {
+      label: "Bagikan",
+      children: [
+        { label: "Email", onSelect: shareEmail },
+        { label: "Salin tautan", onSelect: copyLink },
+        { label: "Lainnya", children: [{ label: "Slack", onSelect: shareSlack }] },
+      ],
+    },
+    { label: "Pindahkan ke", children: [{ label: "Proyek" }, { label: "Arsip" }] },` : `
     { label: "Ubah nama", onSelect: rename },
     { label: "Duplikat", onSelect: duplicate },
-    { label: "Arsipkan", disabled: true },
+    { label: "Arsipkan", disabled: true },`}
     { separator: true },
     { label: "Hapus", danger: true, onSelect: remove },
   ]}
@@ -309,6 +355,7 @@ export function DropdownMenuPage() {
 
 // ---------------------------------------------------------------- Toast
 function ToastDemo({ variant, duration }: { variant: "default" | "success" | "warning" | "danger"; duration: number }) {
+  const t = useT();
   const { toast } = useToast();
   return (
     <Button
@@ -316,33 +363,33 @@ function ToastDemo({ variant, duration }: { variant: "default" | "success" | "wa
         toast({
           variant,
           duration,
-          title: "Perubahan tersimpan",
-          description: "Pengaturan profil kamu sudah diperbarui.",
+          title: t("Perubahan tersimpan"),
+          description: t("Pengaturan profil kamu sudah diperbarui."),
         })
       }
     >
-      Tampilkan toast
-    </Button>
+      {t("Tampilkan toast")}</Button>
   );
 }
 
 export function ToastPage() {
+  const t = useT();
   const [variant, setVariant] = useState<"default" | "success" | "warning" | "danger">("success");
   const [duration, setDuration] = useState(4000);
   const [position, setPosition] = useState<"top-right" | "top-left" | "bottom-right" | "bottom-left">("bottom-right");
   return (
     <ToastProvider position={position}>
       <Page
-        crumb="Feedback"
+        crumb={t("Feedback")}
         title="Toast"
-        desc="Notifikasi singkat yang muncul sementara. Pasang ToastProvider sekali di root aplikasi, lalu panggil toast() dari hook useToast()."
+        desc={t("Notifikasi singkat yang muncul sementara. Pasang ToastProvider sekali di root aplikasi, lalu panggil toast() dari hook useToast().")}
         tab="toast"
         toolbar={
           <>
-            <Select label="Variant" value={variant} options={["default", "success", "warning", "danger"] as const} onChange={setVariant} />
-            <Select label="Position" value={position} options={["top-right", "top-left", "bottom-right", "bottom-left"] as const} onChange={setPosition} />
+            <Select label={t("Variant")} value={variant} options={["default", "success", "warning", "danger"] as const} onChange={setVariant} />
+            <Select label={t("Position")} value={position} options={["top-right", "top-left", "bottom-right", "bottom-left"] as const} onChange={setPosition} />
             <div className="tool-group">
-              <label>duration (ms):</label>
+              <label>{t("duration (ms):")}</label>
               <input type="number" className="select-control" min={0} step={500} value={duration} onChange={(e) => setDuration(Number(e.target.value))} style={{ width: 88 }} />
             </div>
           </>
@@ -380,47 +427,52 @@ const FRAMEWORKS = [
 ];
 
 export function ComboboxPage() {
+  const t = useT();
   const [value, setValue] = useState("react");
+  const [values, setValues] = useState<string[]>(["react", "vue"]);
+  const [multiple, setMultiple] = useState(false);
+  const [searchable, setSearchable] = useState(true);
   const [size, setSize] = useState<Size>("md");
   const [clearable, setClearable] = useState(true);
   const [hasError, setHasError] = useState(false);
   const [disabled, setDisabled] = useState(false);
   return (
     <Page
-      crumb="Form & Inputs"
+      crumb="Forms & Inputs"
       title="Combobox"
-      desc="Select dengan pencarian: ketik untuk menyaring opsi, navigasi dengan panah, pilih dengan Enter. Mengikuti pola ARIA combobox."
+      desc={t("Select kustom dengan pencarian, banyak pilihan (chip), atau tanpa pencarian. Navigasi dengan panah, pilih dengan Enter. Mengikuti pola ARIA combobox.")}
       tab="combobox"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Check label="multiple" checked={multiple} onChange={setMultiple} />
+          <Check label="searchable" checked={searchable} onChange={setSearchable} />
           <Check label="isClearable" checked={clearable} onChange={setClearable} />
           <Check label="error" checked={hasError} onChange={setHasError} />
           <Check label="disabled" checked={disabled} onChange={setDisabled} />
         </>
       }
       canvas={
-        <div style={{ width: "100%", maxWidth: 360, minHeight: 280 }}>
+        <div style={{ width: "100%", maxWidth: 360, minHeight: 320 }}>
           <Combobox
-            label="Framework"
+            label={t("Framework")}
             options={FRAMEWORKS}
-            value={value}
-            onValueChange={setValue}
+            {...(multiple ? { multiple: true as const, values, onValuesChange: setValues } : { value, onValueChange: setValue })}
+            searchable={searchable}
             size={size}
             isClearable={clearable}
             disabled={disabled}
-            error={hasError ? "Pilih salah satu framework" : undefined}
-            helperText="Ketik untuk mencari"
-            placeholder="Cari framework..."
+            error={hasError ? t("Pilih salah satu framework") : undefined}
+            helperText={multiple ? t("Pilih beberapa framework") : searchable ? t("Ketik untuk mencari") : t("Klik untuk memilih")}
+            placeholder={t("Cari framework...")}
           />
         </div>
       }
       code={`<Combobox
   label="Framework"
   options={options}
-  value={value}
-  onValueChange={setValue}
-  size="${size}"${clearable ? "" : "\n  isClearable={false}"}${disabled ? "\n  disabled" : ""}${hasError ? '\n  error="Pilih salah satu framework"' : ""}
+${multiple ? "  multiple\n  values={values}\n  onValuesChange={setValues}" : "  value={value}\n  onValueChange={setValue}"}
+  size="${size}"${searchable ? "" : "\n  searchable={false}"}${clearable ? "" : "\n  isClearable={false}"}${disabled ? "\n  disabled" : ""}${hasError ? '\n  error="Pilih salah satu framework"' : ""}
 />`}
     />
   );
@@ -428,18 +480,19 @@ export function ComboboxPage() {
 
 // ---------------------------------------------------------------- Skeleton
 export function SkeletonPage() {
+  const t = useT();
   const [animated, setAnimated] = useState(true);
   const [lines, setLines] = useState(3);
   return (
     <Page
-      crumb="Feedback"
+      crumb={t("Feedback")}
       title="Skeleton"
-      desc="Placeholder abu-abu yang menjaga tata letak saat konten sedang dimuat. Disembunyikan dari screen reader (aria-hidden)."
+      desc={t("Placeholder abu-abu yang menjaga tata letak saat konten sedang dimuat. Disembunyikan dari screen reader (aria-hidden).")}
       tab="skeleton"
       toolbar={
         <>
           <div className="tool-group">
-            <label>lines:</label>
+            <label>{t("lines:")}</label>
             <input type="number" className="select-control" min={1} max={8} value={lines} onChange={(e) => setLines(Math.max(1, Number(e.target.value)))} style={{ width: 64 }} />
           </div>
           <Check label="animated" checked={animated} onChange={setAnimated} />

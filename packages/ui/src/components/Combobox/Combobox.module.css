@@ -174,3 +174,108 @@
 .hasError .input:focus {
   box-shadow: 0 0 0 3px var(--ui-danger-ring);
 }
+
+.readonly {
+  cursor: pointer;
+  caret-color: transparent;
+}
+
+/* Mode multiple: chip + input dalam satu kontrol */
+.control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--control-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: text;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.controlOpen,
+.control:focus-within {
+  border-color: var(--ui-primary);
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
+}
+
+.controlDisabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.control_sm {
+  min-height: var(--space-8);
+  padding: 2px var(--space-12) 2px var(--space-2);
+  font-size: var(--text-small);
+}
+
+.control_md {
+  min-height: var(--space-10);
+  padding: var(--space-1) var(--space-12) var(--space-1) var(--space-2);
+  font-size: var(--text-small);
+}
+
+.control_lg {
+  min-height: var(--space-12);
+  padding: var(--space-1) var(--space-12) var(--space-1) var(--space-3);
+  font-size: var(--text-body);
+}
+
+.inlineInput {
+  flex: 1 1 80px;
+  min-width: 60px;
+  padding: var(--space-1);
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: var(--text-primary);
+}
+
+.inlineInput::placeholder {
+  color: var(--text-muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 2px var(--space-1) 2px var(--space-2);
+  border-radius: var(--radius-xs);
+  background-color: var(--ui-primary-subtle);
+  color: var(--ui-primary-text);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+}
+
+.chipLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chipRemove:hover:not(:disabled) {
+  background-color: var(--control-hover);
+}
+
+.hasError .control {
+  border-color: var(--ui-danger);
+}

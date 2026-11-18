@@ -39,9 +39,9 @@ describe("FilterChip", () => {
     const onClear = vi.fn();
     const onChange = vi.fn();
     const { rerender } = render(<FilterChip label="A" onClear={onClear} onChange={onChange} />);
-    expect(screen.queryByLabelText("Remove filter")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Hapus filter")).not.toBeInTheDocument();
     rerender(<FilterChip label="A" active onClear={onClear} onChange={onChange} />);
-    await userEvent.click(screen.getByLabelText("Remove filter"));
+    await userEvent.click(screen.getByLabelText("Hapus filter"));
     expect(onClear).toHaveBeenCalledTimes(1);
     expect(onChange).not.toHaveBeenCalled();
   });

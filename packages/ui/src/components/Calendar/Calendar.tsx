@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./Calendar.module.css";
+import { useMessages } from "../../i18n";
 
 export interface DateRangeValue {
   startDate: string;
@@ -40,38 +41,6 @@ export interface CalendarProps {
   className?: string;
 }
 
-const MONTH_NAMES = [
-  "Januari",
-  "Februari",
-  "Maret",
-  "April",
-  "Mei",
-  "Juni",
-  "Juli",
-  "Agustus",
-  "September",
-  "Oktober",
-  "November",
-  "Desember",
-];
-
-const MONTH_SHORT = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "Mei",
-  "Jun",
-  "Jul",
-  "Ags",
-  "Sep",
-  "Okt",
-  "Nov",
-  "Des",
-];
-
-const WEEKDAYS = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
-
 function pad2(num: number): string {
   return String(num).padStart(2, "0");
 }
@@ -108,6 +77,7 @@ export function Calendar({
   onClear,
   className,
 }: CalendarProps) {
+  const msg = useMessages();
   const [value, setValue] = useControllable<string>(valueProp, defaultValue, onChange);
   const [rangeValue, setRangeValue] = useControllable<DateRangeValue>(rangeValueProp, defaultRangeValue, onRangeChange);
 
@@ -273,7 +243,7 @@ export function Calendar({
           type="button"
           className={styles.navBtn}
           onClick={handlePrevMonth}
-          aria-label="Bulan sebelumnya"
+          aria-label={msg.previousMonth}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <polyline points="15 18 9 12 15 6" />
@@ -286,7 +256,7 @@ export function Calendar({
           onClick={toggleViewMode}
         >
           <span>
-            {viewMode === "days" && `${MONTH_NAMES[viewMonth]} ${viewYear}`}
+            {viewMode === "days" && msg.formatMonthYear(viewMonth, viewYear)}
             {viewMode === "months" && `${viewYear}`}
             {viewMode === "years" && `${yearPageStart} - ${yearPageStart + 11}`}
           </span>
@@ -301,7 +271,7 @@ export function Calendar({
           type="button"
           className={styles.navBtn}
           onClick={handleNextMonth}
-          aria-label="Bulan berikutnya"
+          aria-label={msg.nextMonth}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <polyline points="9 18 15 12 9 6" />
@@ -313,7 +283,7 @@ export function Calendar({
       {viewMode === "days" && (
         <>
           <div className={styles.weekdaysGrid}>
-            {[...WEEKDAYS.slice(firstDayOfWeek), ...WEEKDAYS.slice(0, firstDayOfWeek)].map((wd) => (
+            {[...msg.weekdays.slice(firstDayOfWeek), ...msg.weekdays.slice(0, firstDayOfWeek)].map((wd) => (
               <span key={wd} className={styles.weekdayHeader}>
                 {wd}
               </span>
@@ -381,7 +351,7 @@ export function Calendar({
       {/* Months Quick Select View */}
       {viewMode === "months" && (
         <div className={styles.monthPickerGrid}>
-          {MONTH_SHORT.map((mName, idx) => (
+          {msg.monthShort.map((mName, idx) => (
             <button
               key={mName}
               type="button"
@@ -419,7 +389,7 @@ export function Calendar({
               className={styles.todayBtn}
               onClick={handleTodayClick}
             >
-              Hari Ini
+              {msg.today}
             </button>
           )}
 
@@ -429,7 +399,7 @@ export function Calendar({
               className={styles.clearBtn}
               onClick={onClear}
             >
-              Reset
+              {msg.reset}
             </button>
           )}
         </div>

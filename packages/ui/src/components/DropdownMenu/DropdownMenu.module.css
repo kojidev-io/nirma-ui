@@ -93,3 +93,27 @@
     animation: none;
   }
 }
+
+.subWrap {
+  position: relative;
+}
+
+.itemLabel {
+  flex: 1;
+}
+
+.caret {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+.itemOpen {
+  background-color: var(--control-hover);
+}
+
+/* Submenu terbuka ke kanan dari item induk */
+.submenu {
+  top: calc(-1 * var(--space-1));
+  left: calc(100% + 2px);
+  right: auto;
+}

@@ -211,3 +211,112 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+
+/* Kolom utilitas (checkbox / expander) */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.expander {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-xs, 4px);
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.expander:hover {
+  background-color: var(--control-hover);
+  color: var(--text-primary);
+}
+
+.expander:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
+}
+
+.expander svg {
+  transition: transform 0.15s ease;
+}
+
+.expanderOpen svg {
+  transform: rotate(90deg);
+}
+
+.subRow .subCell {
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Kolom pertama menempel */
+.stickyCol {
+  position: sticky;
+  z-index: 1;
+  background-color: var(--card-bg);
+}
+
+.th.stickyCol {
+  z-index: 3;
+  background-color: var(--bg-subtle);
+}
+
+.stickyEdge {
+  box-shadow: 1px 0 0 var(--border-color);
+}
+
+/* Ubah lebar kolom */
+.resizable .th {
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resizable .td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.resizer::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  right: 3px;
+  width: 2px;
+  border-radius: 1px;
+  background-color: var(--border-color);
+}
+
+.resizer:hover::after,
+.resizer:focus-visible::after,
+.resizing::after {
+  background-color: var(--ui-primary);
+}
+
+.resizer:focus-visible {
+  outline: none;
+}

@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./TimePicker.module.css";
 import { TimeView } from "./TimeView";
+import { useMessages } from "../../i18n";
 
 export interface TimePickerProps {
   /** Label teks untuk pemilih waktu */
@@ -45,7 +46,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>(
       value: valueProp,
       defaultValue = "",
       onChange,
-      placeholder = "Pilih waktu...",
+      placeholder: placeholderProp,
       helperText,
       error,
       size = "md",
@@ -60,6 +61,8 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>(
     },
     ref
   ) => {
+    const msg = useMessages();
+    const placeholder = placeholderProp ?? msg.timePlaceholder;
     const [value, setValue] = useControllable<string>(valueProp, defaultValue, onChange);
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -180,8 +183,8 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>(
                 type="button"
                 className={styles.clearBtn}
                 onClick={handleClear}
-                title="Hapus waktu"
-                aria-label="Hapus waktu"
+                title={msg.clearTime}
+                aria-label={msg.clearTime}
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <line x1="18" y1="6" x2="6" y2="18" />
@@ -222,7 +225,7 @@ export const TimePicker = React.forwardRef<HTMLDivElement, TimePickerProps>(
               className={styles.presetBtn}
               onClick={() => handlePreset("now")}
             >
-              Sekarang
+              {msg.now}
             </button>
             <button
               type="button"

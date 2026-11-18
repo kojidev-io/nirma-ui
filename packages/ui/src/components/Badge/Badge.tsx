@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./Badge.module.css";
+import { useMessages } from "../../i18n";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** Gaya visual badge */
@@ -31,6 +32,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
     },
     ref
   ) => {
+    const msg = useMessages();
     const classNames = [
       styles.badge,
       styles[variant],
@@ -51,7 +53,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         {icon}
         {children}
         {onRemove && (
-          <button type="button" className={styles.remove} onClick={onRemove} aria-label="Hapus">
+          <button type="button" className={styles.remove} onClick={onRemove} aria-label={msg.remove}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
           </button>
         )}

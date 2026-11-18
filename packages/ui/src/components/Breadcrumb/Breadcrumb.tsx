@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./Breadcrumb.module.css";
+import { useMessages } from "../../i18n";
 
 export interface BreadcrumbItemData {
   /** Teks item */
@@ -18,8 +19,10 @@ export interface BreadcrumbProps extends Omit<React.HTMLAttributes<HTMLElement>,
 }
 
 export const Breadcrumb = React.forwardRef<HTMLElement, BreadcrumbProps>(
-  ({ items, separator = "/", className, ...props }, ref) => (
-    <nav ref={ref} aria-label="Breadcrumb" className={[styles.nav, className].filter(Boolean).join(" ")} {...props}>
+  ({ items, separator = "/", className, ...props }, ref) => {
+    const msg = useMessages();
+    return (
+    <nav ref={ref} aria-label={msg.breadcrumb} className={[styles.nav, className].filter(Boolean).join(" ")} {...props}>
       <ol className={styles.list}>
         {items.map((item, i) => {
           const isLast = i === items.length - 1;
@@ -50,7 +53,8 @@ export const Breadcrumb = React.forwardRef<HTMLElement, BreadcrumbProps>(
         })}
       </ol>
     </nav>
-  )
+  );
+  }
 );
 
 Breadcrumb.displayName = "Breadcrumb";

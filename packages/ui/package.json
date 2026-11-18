@@ -1,6 +1,6 @@
 {
   "name": "@pradnyakuswara/ui",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "React UI component library with a design-token based design system.",
   "keywords": [
     "react",

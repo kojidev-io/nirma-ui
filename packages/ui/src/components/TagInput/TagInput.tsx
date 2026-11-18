@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./TagInput.module.css";
+import { useMessages } from "../../i18n";
 
 export interface TagInputProps {
   /** Daftar tag (terkontrol) */
@@ -42,7 +43,7 @@ export function TagInput({
   defaultValue = [],
   onValueChange,
   label,
-  placeholder = "Ketik lalu tekan Enter",
+  placeholder: placeholderProp,
   helperText,
   error,
   size = "md",
@@ -55,6 +56,8 @@ export function TagInput({
   id,
   className,
 }: TagInputProps) {
+  const msg = useMessages();
+  const placeholder = placeholderProp ?? msg.tagPlaceholder;
   const [tags, setTags] = useControllable<string[]>(valueProp, defaultValue, onValueChange);
   const [draft, setDraft] = useState("");
   const [rejected, setRejected] = useState(false);
@@ -95,7 +98,7 @@ export function TagInput({
         {tags.map((tag, i) => (
           <span key={`${tag}-${i}`} className={styles.tag}>
             {tag}
-            <button type="button" className={styles.remove} disabled={disabled} aria-label={`Hapus ${tag}`} tabIndex={-1} onClick={(e) => { e.stopPropagation(); remove(i); }}>
+            <button type="button" className={styles.remove} disabled={disabled} aria-label={msg.removeItem(tag)} tabIndex={-1} onClick={(e) => { e.stopPropagation(); remove(i); }}>
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
                 <path d="M18 6 6 18M6 6l12 12" />
               </svg>
@@ -140,7 +143,7 @@ export function TagInput({
         <span className={styles.helperText}>
           {helperText}
           {helperText && maxTags ? " · " : ""}
-          {maxTags ? `${tags.length}/${maxTags} tag` : ""}
+          {maxTags ? msg.tagCount(tags.length, maxTags) : ""}
         </span>
       ) : null}
     </div>

@@ -1,6 +1,7 @@
 import React from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./FilterChip.module.css";
+import { useMessages } from "../../i18n";
 
 export interface FilterChipProps {
   /** Label teks chip */
@@ -45,6 +46,7 @@ export const FilterChip = React.forwardRef<HTMLButtonElement, FilterChipProps>(
     },
     ref
   ) => {
+    const msg = useMessages();
     const [active, setActive] = useControllable<boolean>(activeProp, defaultActive, onChange);
 
     const chipClasses = [
@@ -84,8 +86,8 @@ export const FilterChip = React.forwardRef<HTMLButtonElement, FilterChipProps>(
               e.stopPropagation();
               onClear(e);
             }}
-            aria-label="Remove filter"
-            title="Remove filter"
+            aria-label={msg.removeFilter}
+            title={msg.removeFilter}
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="18" y1="6" x2="6" y2="18" />

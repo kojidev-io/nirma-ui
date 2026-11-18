@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./DatePicker.module.css";
 import { Calendar, formatDateStr, parseDateStr } from "../Calendar";
+import { useMessages } from "../../i18n";
 
 export interface DatePickerProps {
   /** Label teks untuk pemilih tanggal */
@@ -44,28 +45,6 @@ export interface DatePickerProps {
   id?: string;
 }
 
-const DEFAULT_MONTH_NAMES = [
-  "Januari",
-  "Februari",
-  "Maret",
-  "April",
-  "Mei",
-  "Juni",
-  "Juli",
-  "Agustus",
-  "September",
-  "Oktober",
-  "November",
-  "Desember",
-];
-
-function defaultFormat(dateStr: string): string {
-  if (!dateStr) return "";
-  const d = parseDateStr(dateStr);
-  if (!d) return dateStr;
-  return `${d.getDate()} ${DEFAULT_MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
-}
-
 export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
   (
     {
@@ -73,7 +52,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
       value: valueProp,
       defaultValue = "",
       onChange,
-      placeholder = "Pilih tanggal...",
+      placeholder: placeholderProp,
       helperText,
       error,
       size = "md",
@@ -85,12 +64,20 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
       disabled = false,
       required = false,
       isClearable = true,
-      formatDisplay = defaultFormat,
+      formatDisplay: formatDisplayProp,
       className,
       id,
     },
     ref
   ) => {
+    const msg = useMessages();
+    const placeholder = placeholderProp ?? msg.datePlaceholder;
+    const formatDisplay =
+      formatDisplayProp ??
+      ((str: string) => {
+        const d = parseDateStr(str);
+        return d ? msg.formatDateLong(d.getDate(), d.getMonth(), d.getFullYear()) : str;
+      });
     const [value, setValue] = useControllable<string>(valueProp, defaultValue, onChange);
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -202,8 +189,8 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
                 type="button"
                 className={styles.clearBtn}
                 onClick={handleClear}
-                title="Hapus tanggal"
-                aria-label="Hapus tanggal"
+                title={msg.clearDate}
+                aria-label={msg.clearDate}
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <line x1="18" y1="6" x2="6" y2="18" />
@@ -249,28 +236,28 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
               className={styles.presetBtn}
               onClick={() => handlePreset(0)}
             >
-              Hari ini
+              {msg.today}
             </button>
             <button
               type="button"
               className={styles.presetBtn}
               onClick={() => handlePreset(1)}
             >
-              Besok
+              {msg.tomorrow}
             </button>
             <button
               type="button"
               className={styles.presetBtn}
               onClick={() => handlePreset(7)}
             >
-              +7 Hari
+              {msg.plus7Days}
             </button>
             <button
               type="button"
               className={styles.presetBtn}
               onClick={() => handlePreset(30)}
             >
-              +30 Hari
+              {msg.plus30Days}
             </button>
           </div>
         )}

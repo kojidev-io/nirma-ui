@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import styles from "./CodeEditor.module.css";
+import { useT } from "../../i18n";
+import { translateCode } from "../../i18n/translateCode";
 
 export interface CodeEditorProps {
   code: string;
@@ -416,16 +418,18 @@ export function CodeEditor({
   showLineNumbers = true,
   className = "",
 }: CodeEditorProps) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
 
-  const tokenizedLines = tokenizeCode(code, language);
+  const shownCode = useMemo(() => translateCode(code, t), [code, t]);
+  const tokenizedLines = tokenizeCode(shownCode, language);
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(shownCode);
     } catch {
       const ta = document.createElement("textarea");
-      ta.value = code;
+      ta.value = shownCode;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
@@ -440,10 +444,10 @@ export function CodeEditor({
       <button
         className={`${styles.copyButton} ${copied ? styles.copied : ""}`}
         onClick={handleCopy}
-        title="Copy code"
-        aria-label="Copy code"
+        title={t("Copy code")}
+        aria-label={t("Copy code")}
       >
-        {copied ? "Copied" : "Copy"}
+        {copied ? t("Copied") : t("Copy")}
       </button>
 
       <div className={styles.editorBody}>

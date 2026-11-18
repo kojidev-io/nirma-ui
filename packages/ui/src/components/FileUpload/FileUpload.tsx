@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from "react";
 import styles from "./FileUpload.module.css";
+import { useMessages } from "../../i18n";
 
 export interface FileRejection {
   file: File;
@@ -63,12 +64,14 @@ export function FileUpload({
   maxFiles,
   disabled = false,
   label,
-  title = "Tarik berkas ke sini, atau klik untuk memilih",
+  title: titleProp,
   description,
   error,
   name,
   className,
 }: FileUploadProps) {
+  const msg = useMessages();
+  const title = titleProp ?? msg.fileUploadTitle;
   const [files, setFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
   const [rejections, setRejections] = useState<FileRejection[]>([]);
@@ -101,7 +104,7 @@ export function FileUpload({
   };
 
   const reasonText = (r: FileRejection) =>
-    r.reason === "type" ? "tipe tidak didukung" : r.reason === "size" ? `melebihi ${formatSize(maxSize ?? 0)}` : `maksimum ${maxFiles} berkas`;
+    r.reason === "type" ? msg.rejectType : r.reason === "size" ? msg.rejectSize(formatSize(maxSize ?? 0)) : msg.rejectMax(maxFiles ?? 0);
 
   const open = () => !disabled && inputRef.current?.click();
 
@@ -184,7 +187,7 @@ export function FileUpload({
             <li key={`${f.name}-${i}`} className={styles.item}>
               <span className={styles.fileName}>{f.name}</span>
               <span className={styles.fileSize}>{formatSize(f.size)}</span>
-              <button type="button" className={styles.remove} aria-label={`Hapus ${f.name}`} onClick={() => removeAt(i)}>
+              <button type="button" className={styles.remove} aria-label={msg.removeItem(f.name)} onClick={() => removeAt(i)}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                   <path d="M18 6 6 18M6 6l12 12" />
                 </svg>

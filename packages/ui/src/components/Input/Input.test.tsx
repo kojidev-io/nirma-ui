@@ -52,18 +52,18 @@ describe("Input", () => {
 
   it("isClearable: tombol hapus muncul hanya saat ada nilai dan tidak disabled", async () => {
     const { rerender } = render(<Input aria-label="n" isClearable />);
-    expect(screen.queryByRole("button", { name: "Clear input" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Hapus isi" })).not.toBeInTheDocument();
     await userEvent.type(screen.getByRole("textbox"), "x");
-    expect(screen.getByRole("button", { name: "Clear input" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hapus isi" })).toBeInTheDocument();
     rerender(<Input aria-label="n" isClearable disabled />);
-    expect(screen.queryByRole("button", { name: "Clear input" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Hapus isi" })).not.toBeInTheDocument();
   });
 
   it("tombol hapus (uncontrolled) mengosongkan nilai, memicu onChange, dan memfokuskan input", async () => {
     const onChange = vi.fn();
     const onClear = vi.fn();
     render(<Input aria-label="n" isClearable defaultValue="abc" onChange={onChange} onClear={onClear} />);
-    await userEvent.click(screen.getByRole("button", { name: "Clear input" }));
+    await userEvent.click(screen.getByRole("button", { name: "Hapus isi" }));
     expect(screen.getByRole("textbox")).toHaveValue("");
     expect(onClear).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalled();
@@ -73,7 +73,7 @@ describe("Input", () => {
   it("tombol hapus (controlled) memanggil onValueChange dengan string kosong", async () => {
     const onValueChange = vi.fn();
     render(<Input aria-label="n" isClearable value="abc" onValueChange={onValueChange} onChange={() => {}} />);
-    await userEvent.click(screen.getByRole("button", { name: "Clear input" }));
+    await userEvent.click(screen.getByRole("button", { name: "Hapus isi" }));
     expect(onValueChange).toHaveBeenCalledWith("");
   });
 

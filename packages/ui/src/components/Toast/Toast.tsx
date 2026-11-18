@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Toast.module.css";
+import { useMessages } from "../../i18n";
 
 export interface ToastOptions {
   /** Judul tebal toast */
@@ -53,6 +54,7 @@ function ToastView({ item, defaultDuration, onDismiss }: { item: ToastItem; defa
     return () => clearTimeout(t);
   }, [duration, paused, item.id, onDismiss]);
 
+  const msg = useMessages();
   const variant = item.variant ?? "default";
   return (
     <div
@@ -65,7 +67,7 @@ function ToastView({ item, defaultDuration, onDismiss }: { item: ToastItem; defa
         {item.title && <div className={styles.title}>{item.title}</div>}
         {item.description && <div className={styles.description}>{item.description}</div>}
       </div>
-      <button type="button" className={styles.close} onClick={() => onDismiss(item.id)} aria-label="Tutup notifikasi">
+      <button type="button" className={styles.close} onClick={() => onDismiss(item.id)} aria-label={msg.closeNotification}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <path d="M18 6 6 18M6 6l12 12" />
         </svg>
@@ -75,6 +77,7 @@ function ToastView({ item, defaultDuration, onDismiss }: { item: ToastItem; defa
 }
 
 export function ToastProvider({ children, position = "bottom-right", duration = 4000, maxToasts = 5 }: ToastProviderProps) {
+  const msg = useMessages();
   const [items, setItems] = useState<ToastItem[]>([]);
   const nextId = useRef(1);
 
@@ -95,7 +98,7 @@ export function ToastProvider({ children, position = "bottom-right", duration = 
       {children}
       {typeof document !== "undefined" &&
         createPortal(
-          <div className={`${styles.viewport} ${styles[position]}`} role="region" aria-label="Notifikasi" aria-live="polite">
+          <div className={`${styles.viewport} ${styles[position]}`} role="region" aria-label={msg.notifications} aria-live="polite">
             {items.map((item) => (
               <ToastView key={item.id} item={item} defaultDuration={duration} onDismiss={dismiss} />
             ))}

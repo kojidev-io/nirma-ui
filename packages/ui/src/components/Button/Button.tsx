@@ -3,7 +3,7 @@ import styles from "./Button.module.css";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Gaya varian tombol */
-  variant?: "primary" | "secondary" | "outline" | "ghost";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
   /** Ukuran tombol */
   size?: "sm" | "md" | "lg";
   /** Tampilkan loading spinner */

@@ -9,6 +9,7 @@ import {
   Switch,
   Textarea,
 } from "@pradnyakuswara/ui";
+import { useT, type TFunction } from "../i18n";
 
 type Mode = "controlled" | "uncontrolled";
 
@@ -40,23 +41,24 @@ const REGIONS = [
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function validate(v: FormState) {
+function validate(v: FormState, t: TFunction) {
   const errors: Partial<Record<keyof FormState, string>> = {};
-  if (!v.name.trim()) errors.name = "Nama wajib diisi.";
-  if (!EMAIL_RE.test(v.email)) errors.email = "Format email tidak valid.";
-  if (!v.region) errors.region = "Pilih wilayah server.";
-  if (!v.terms) errors.terms = "Anda harus menyetujui syarat penggunaan.";
+  if (!v.name.trim()) errors.name = t("Nama wajib diisi.");
+  if (!EMAIL_RE.test(v.email)) errors.email = t("Format email tidak valid.");
+  if (!v.region) errors.region = t("Pilih wilayah server.");
+  if (!v.terms) errors.terms = t("Anda harus menyetujui syarat penggunaan.");
   return errors;
 }
 
 export function FormDemo() {
+  const t = useT();
   const [mode, setMode] = useState<Mode>("controlled");
   const [values, setValues] = useState<FormState>(INITIAL);
   const [touched, setTouched] = useState(false);
   const [result, setResult] = useState<string>("");
   const [resetKey, setResetKey] = useState(0);
 
-  const errors = touched ? validate(values) : {};
+  const errors = touched ? validate(values, t) : {};
   const set = <K extends keyof FormState>(key: K, v: FormState[K]) =>
     setValues((prev) => ({ ...prev, [key]: v }));
 
@@ -79,7 +81,7 @@ export function FormDemo() {
     e.preventDefault();
     if (mode === "controlled") {
       setTouched(true);
-      const errs = validate(values);
+      const errs = validate(values, t);
       if (Object.keys(errs).length > 0) {
         setResult("");
         return;
@@ -98,14 +100,14 @@ export function FormDemo() {
     <div className="preview-box">
       <div className="playground-toolbar">
         <div className="tool-group">
-          <label>Mode:</label>
+          <label>{t("Mode:")}</label>
           <select
             className="select-control"
             value={mode}
             onChange={(e) => switchMode(e.target.value as Mode)}
           >
-            <option value="controlled">controlled (value + onChange)</option>
-            <option value="uncontrolled">uncontrolled (defaultValue + FormData)</option>
+            <option value="controlled">{t("controlled (value + onChange)")}</option>
+            <option value="uncontrolled">{t("uncontrolled (defaultValue + FormData)")}</option>
           </select>
         </div>
       </div>
@@ -120,7 +122,7 @@ export function FormDemo() {
         >
           <Input
             name="name"
-            label="Nama Lengkap"
+            label={t("Nama Lengkap")}
             placeholder="Pradnya Kuswara"
             required
             isClearable
@@ -133,21 +135,21 @@ export function FormDemo() {
           <Input
             name="email"
             type="email"
-            label="Email"
-            placeholder="nama@perusahaan.com"
+            label={t("Email")}
+            placeholder={t("nama@perusahaan.com")}
             required
             {...(controlled
               ? { value: values.email, onValueChange: (v: string) => set("email", v) }
               : { defaultValue: "" })}
             error={errors.email}
-            helperText="Dipakai untuk notifikasi deployment."
+            helperText={t("Dipakai untuk notifikasi deployment.")}
           />
 
           <Select
             name="region"
-            label="Wilayah Server"
-            placeholder="Pilih wilayah..."
-            options={REGIONS}
+            label={t("Wilayah Server")}
+            placeholder={t("Pilih wilayah...")}
+            options={REGIONS.map((r) => ({ ...r, label: t(r.label) }))}
             required
             {...(controlled
               ? { value: values.region, onValueChange: (v: string) => set("region", v) }
@@ -156,26 +158,26 @@ export function FormDemo() {
           />
 
           <div>
-            <div className="form-demo-label">Paket</div>
+            <div className="form-demo-label">{t("Paket")}</div>
             <RadioGroup
               name="plan"
-              aria-label="Paket langganan"
+              aria-label={t("Paket langganan")}
               required
               orientation="horizontal"
               {...(controlled
                 ? { value: values.plan, onChange: (v: string) => set("plan", v) }
                 : { defaultValue: "pro" })}
             >
-              <Radio value="free" label="Free" />
+              <Radio value="free" label={t("Free")} />
               <Radio value="pro" label="Pro" />
-              <Radio value="team" label="Team" />
+              <Radio value="team" label={t("Team")} />
             </RadioGroup>
           </div>
 
           <Textarea
             name="bio"
-            label="Tentang Anda"
-            placeholder="Ceritakan singkat peran Anda..."
+            label={t("Tentang Anda")}
+            placeholder={t("Ceritakan singkat peran Anda...")}
             rows={3}
             maxLength={160}
             showCount
@@ -187,8 +189,8 @@ export function FormDemo() {
           <Switch
             name="newsletter"
             value="yes"
-            label="Terima newsletter"
-            description="Ringkasan rilis dan tips desain sistem tiap bulan."
+            label={t("Terima newsletter")}
+            description={t("Ringkasan rilis dan tips desain sistem tiap bulan.")}
             {...(controlled
               ? { checked: values.newsletter, onChange: (v: boolean) => set("newsletter", v) }
               : { defaultChecked: true })}
@@ -198,7 +200,7 @@ export function FormDemo() {
             <Checkbox
               name="terms"
               value="accepted"
-              label="Saya menyetujui syarat penggunaan"
+              label={t("Saya menyetujui syarat penggunaan")}
               required
               {...(controlled
                 ? { checked: values.terms, onCheckedChange: (v: boolean) => set("terms", v) }
@@ -213,25 +215,22 @@ export function FormDemo() {
 
           <div style={{ display: "flex", gap: "0.75rem" }}>
             <Button type="submit" variant="primary">
-              Kirim
-            </Button>
+              {t("Kirim")}</Button>
             <Button type="button" variant="secondary" onClick={reset}>
-              Reset
-            </Button>
+              {t("Reset")}</Button>
           </div>
         </form>
 
         <div className="form-demo-output">
           <div className="form-demo-label">
-            {controlled ? "State saat ini (live)" : "Hasil FormData (saat submit)"}
+            {controlled ? t("State saat ini (live)") : t("Hasil FormData (saat submit)")}
           </div>
-          <pre>{controlled ? JSON.stringify(values, null, 2) : result || "// Belum ada data. Isi form lalu klik Kirim."}</pre>
+          <pre>{controlled ? JSON.stringify(values, null, 2) : result || t("// Belum ada data. Isi form lalu klik Kirim.")}</pre>
           {controlled && (
             <>
               <div className="form-demo-label" style={{ marginTop: "1rem" }}>
-                Hasil submit
-              </div>
-              <pre>{result || "// Belum dikirim, atau masih ada error validasi."}</pre>
+                {t("Hasil submit")}</div>
+              <pre>{result || t("// Belum dikirim, atau masih ada error validasi.")}</pre>
             </>
           )}
         </div>

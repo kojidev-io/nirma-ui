@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./Input.module.css";
+import { useMessages } from "../../i18n";
 
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   /** Label teks untuk input */
@@ -48,6 +49,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     },
     ref
   ) => {
+    const msg = useMessages();
     const autoId = React.useId();
     const fieldId = id ?? autoId;
     const messageId = `${fieldId}-message`;
@@ -121,7 +123,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
                   type="button"
                   className={styles.clearBtn}
                   onClick={handleClear}
-                  aria-label="Clear input"
+                  aria-label={msg.clearInput}
                   tabIndex={-1}
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

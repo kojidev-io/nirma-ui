@@ -1,10 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+import { readFileSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
+
+// Versi yang tampil di sidebar mengikuti versi @pradnyakuswara/ui (yang dirilis ke npm lewat changesets).
+const uiPkg = JSON.parse(readFileSync(new URL("../../packages/ui/package.json", import.meta.url), "utf8")) as { version: string };
 
 export default defineConfig({
   plugins: [react()],
+  define: {
+    __UI_VERSION__: JSON.stringify(uiPkg.version)
+  },
   resolve: {
     alias: {
       "@pradnyakuswara/ui": fileURLToPath(new URL("../../packages/ui/src/index.ts", import.meta.url))

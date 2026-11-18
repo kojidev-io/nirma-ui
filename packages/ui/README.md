@@ -28,6 +28,23 @@ export default function App() {
 }
 ```
 
+## Internationalization (i18n)
+
+Default component text (aria-labels, placeholders, month and weekday names, "Today", etc.) is available in
+Indonesian (`id`, the default), English (`en`), and Japanese (`ja`). Wrap your app in `I18nProvider`:
+
+```tsx
+import { I18nProvider } from "@pradnyakuswara/ui";
+
+<I18nProvider locale="ja">
+  <App />
+</I18nProvider>;
+```
+
+Override individual strings with the `messages` prop, e.g. `<I18nProvider locale="en" messages={{ close: "Dismiss" }}>`.
+Props such as `placeholder` or `emptyMessage` still take precedence over the provider. Use `useMessages()` / `useLocale()`
+to read the active strings in your own components.
+
 ## Development
 
 ```bash
