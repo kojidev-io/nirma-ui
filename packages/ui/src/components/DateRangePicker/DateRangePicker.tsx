@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, type SyntheticEvent } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./DateRangePicker.module.css";
 import { Calendar, formatDateStr, parseDateStr } from "../Calendar";
+import { useMessages } from "../../i18n";
 
 export interface DateRange {
   startDate: string;
@@ -51,28 +52,6 @@ export interface DateRangePickerProps {
   id?: string;
 }
 
-const MONTH_SHORT = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "Mei",
-  "Jun",
-  "Jul",
-  "Ags",
-  "Sep",
-  "Okt",
-  "Nov",
-  "Des",
-];
-
-function formatShortDate(str?: string): string {
-  if (!str) return "";
-  const d = parseDateStr(str);
-  if (!d) return str;
-  return `${d.getDate()} ${MONTH_SHORT[d.getMonth()]} ${d.getFullYear()}`;
-}
-
 export function DateRangePicker({
   label,
   value: valueProp,
@@ -84,17 +63,26 @@ export function DateRangePicker({
   maxDate,
   firstDayOfWeek,
   isDateDisabled,
-  startPlaceholder = "Mulai",
-  endPlaceholder = "Selesai",
+  startPlaceholder: startPlaceholderProp,
+  endPlaceholder: endPlaceholderProp,
   helperText,
   error,
   size = "md",
   showPresets = true,
   required = false,
   isClearable = true,
-  formatDisplay = formatShortDate,
+  formatDisplay: formatDisplayProp,
   id,
 }: DateRangePickerProps) {
+  const msg = useMessages();
+  const startPlaceholder = startPlaceholderProp ?? msg.startPlaceholder;
+  const endPlaceholder = endPlaceholderProp ?? msg.endPlaceholder;
+  const formatDisplay =
+    formatDisplayProp ??
+    ((str: string) => {
+      const d = parseDateStr(str);
+      return d ? msg.formatDate(d.getDate(), d.getMonth(), d.getFullYear()) : str;
+    });
   const [value, setValue] = useControllable<DateRange>(valueProp, defaultValue, onChange);
   const { startDate, endDate } = value;
   const [isOpen, setIsOpen] = useState(false);
@@ -217,8 +205,8 @@ export function DateRangePicker({
                 role="button"
                 tabIndex={0}
                 className={styles.clearBtn}
-                title="Hapus rentang"
-                aria-label="Hapus rentang"
+                title={msg.clearRange}
+                aria-label={msg.clearRange}
                 onClick={handleClear}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") handleClear(e);
@@ -271,28 +259,28 @@ export function DateRangePicker({
               className={styles.presetBtn}
               onClick={() => handlePreset(7)}
             >
-              7 Hari Terakhir
+              {msg.last7Days}
             </button>
             <button
               type="button"
               className={styles.presetBtn}
               onClick={() => handlePreset(30)}
             >
-              30 Hari Terakhir
+              {msg.last30Days}
             </button>
             <button
               type="button"
               className={styles.presetBtn}
               onClick={() => handlePreset(90)}
             >
-              90 Hari
+              {msg.last90Days}
             </button>
             <button
               type="button"
               className={styles.presetBtn}
               onClick={handleThisMonth}
             >
-              Bulan Ini
+              {msg.thisMonth}
             </button>
           </div>
         )}

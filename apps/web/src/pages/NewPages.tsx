@@ -17,31 +17,32 @@ import {
   type TreeNode,
 } from "@pradnyakuswara/ui";
 import { Check, Page, Select } from "./ExtraPages";
+import { useT } from "../i18n";
 
 type Size = "sm" | "md" | "lg";
 
 // ---------------------------------------------------------------- Link
 export function LinkPage() {
+  const t = useT();
   const [underline, setUnderline] = useState<"always" | "hover" | "none">("hover");
   const [variant, setVariant] = useState<"primary" | "muted">("primary");
   const [external, setExternal] = useState(false);
   return (
     <Page
-      crumb="Actions & Layout"
+      crumb={t("Actions & Layout")}
       title="Link"
-      desc="Tautan teks dengan fokus yang jelas, opsi garis bawah, dan penanda tautan eksternal."
+      desc={t("Tautan teks dengan fokus yang jelas, opsi garis bawah, dan penanda tautan eksternal.")}
       tab="link"
       toolbar={
         <>
-          <Select label="Underline" value={underline} options={["always", "hover", "none"] as const} onChange={setUnderline} />
-          <Select label="Variant" value={variant} options={["primary", "muted"] as const} onChange={setVariant} />
+          <Select label={t("Underline")} value={underline} options={["always", "hover", "none"] as const} onChange={setUnderline} />
+          <Select label={t("Variant")} value={variant} options={["primary", "muted"] as const} onChange={setVariant} />
           <Check label="external" checked={external} onChange={setExternal} />
         </>
       }
       canvas={
         <Link href="https://example.com" underline={underline} variant={variant} external={external}>
-          Baca dokumentasi lengkap
-        </Link>
+          {t("Baca dokumentasi lengkap")}</Link>
       }
       code={`<Link href="https://example.com" underline="${underline}" variant="${variant}"${external ? " external" : ""}>
   Baca dokumentasi lengkap
@@ -52,27 +53,27 @@ export function LinkPage() {
 
 // ---------------------------------------------------------------- Toggle
 export function TogglePage() {
+  const t = useT();
   const [size, setSize] = useState<Size>("md");
   const [variant, setVariant] = useState<"default" | "outline">("outline");
   const [type, setType] = useState<"single" | "multiple">("multiple");
   return (
     <Page
-      crumb="Form & Inputs"
+      crumb="Forms & Inputs"
       title="Toggle"
-      desc="Tombol dengan status tekan (on/off), tunggal atau berkelompok untuk pilihan satu atau banyak."
+      desc={t("Tombol dengan status tekan (on/off), tunggal atau berkelompok untuk pilihan satu atau banyak.")}
       tab="toggle"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
-          <Select label="Variant" value={variant} options={["default", "outline"] as const} onChange={setVariant} />
-          <Select label="Group type" value={type} options={["single", "multiple"] as const} onChange={setType} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Variant")} value={variant} options={["default", "outline"] as const} onChange={setVariant} />
+          <Select label={t("Group type")} value={type} options={["single", "multiple"] as const} onChange={setType} />
         </>
       }
       canvas={
         <>
           <Toggle size={size} variant={variant} defaultPressed>
-            Bold
-          </Toggle>
+            {t("Bold")}</Toggle>
           <ToggleGroup key={type} type={type} size={size} variant={variant} defaultValue={["italic"]}>
             <ToggleGroupItem value="bold">B</ToggleGroupItem>
             <ToggleGroupItem value="italic">I</ToggleGroupItem>
@@ -93,21 +94,22 @@ export function TogglePage() {
 
 // ---------------------------------------------------------------- CopyButton
 export function CopyButtonPage() {
+  const t = useT();
   const [size, setSize] = useState<Size>("md");
   const [withLabel, setWithLabel] = useState(true);
   return (
     <Page
-      crumb="Actions & Layout"
+      crumb={t("Actions & Layout")}
       title="Copy Button"
-      desc="Salin teks ke clipboard dengan umpan balik 'tersalin' yang otomatis kembali normal."
+      desc={t("Salin teks ke clipboard dengan umpan balik 'tersalin' yang otomatis kembali normal.")}
       tab="copybutton"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <Check label="label" checked={withLabel} onChange={setWithLabel} />
         </>
       }
-      canvas={<CopyButton value="pnpm add @pradnyakuswara/ui" size={size} label={withLabel ? "Salin perintah" : undefined} />}
+      canvas={<CopyButton value="pnpm add @pradnyakuswara/ui" size={size} label={withLabel ? t("Salin perintah") : undefined} />}
       code={`<CopyButton value="pnpm add @pradnyakuswara/ui" size="${size}"${withLabel ? ' label="Salin perintah"' : ""} />`}
     />
   );
@@ -115,30 +117,31 @@ export function CopyButtonPage() {
 
 // ---------------------------------------------------------------- Stat
 export function StatPage() {
+  const t = useT();
   const [trend, setTrend] = useState<"up" | "down" | "neutral">("up");
   const [withHelper, setWithHelper] = useState(true);
   const [withIcon, setWithIcon] = useState(true);
   const change = trend === "up" ? "+12,5%" : trend === "down" ? "-3,2%" : "0%";
   return (
     <Page
-      crumb="Data Display"
+      crumb={t("Data Display")}
       title="Stat"
-      desc="Kartu metrik ringkas: nilai utama, perubahan, dan konteks pembanding."
+      desc={t("Kartu metrik ringkas: nilai utama, perubahan, dan konteks pembanding.")}
       tab="stat"
       toolbar={
         <>
-          <Select label="Trend" value={trend} options={["up", "down", "neutral"] as const} onChange={setTrend} />
+          <Select label={t("Trend")} value={trend} options={["up", "down", "neutral"] as const} onChange={setTrend} />
           <Check label="helper" checked={withHelper} onChange={setWithHelper} />
           <Check label="icon" checked={withIcon} onChange={setWithIcon} />
         </>
       }
       canvas={
         <Stat
-          label="Pendapatan bulan ini"
+          label={t("Pendapatan bulan ini")}
           value="Rp 48,2 jt"
           change={change}
           trend={trend}
-          helper={withHelper ? "dibanding bulan lalu" : undefined}
+          helper={withHelper ? t("dibanding bulan lalu") : undefined}
           icon={
             withIcon ? (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -160,13 +163,14 @@ export function StatPage() {
 
 // ---------------------------------------------------------------- Timeline
 export function TimelinePage() {
+  const t = useT();
   const [withTime, setWithTime] = useState(true);
   const [withDesc, setWithDesc] = useState(true);
   return (
     <Page
-      crumb="Data Display"
+      crumb={t("Data Display")}
       title="Timeline"
-      desc="Urutan kejadian vertikal dengan penanda berwarna untuk riwayat, log, atau status pesanan."
+      desc={t("Urutan kejadian vertikal dengan penanda berwarna untuk riwayat, log, atau status pesanan.")}
       tab="timeline"
       toolbar={
         <>
@@ -177,10 +181,10 @@ export function TimelinePage() {
       canvas={
         <Timeline
           items={[
-            { title: "Pesanan dibuat", time: withTime ? "09:12" : undefined, description: withDesc ? "Pembayaran terkonfirmasi." : undefined, status: "success" },
-            { title: "Sedang dikemas", time: withTime ? "10:40" : undefined, description: withDesc ? "Gudang Surabaya menyiapkan paketmu." : undefined, status: "primary" },
-            { title: "Menunggu kurir", time: withTime ? "Perkiraan 13:00" : undefined, status: "warning" },
-            { title: "Diterima", time: withTime ? "—" : undefined },
+            { title: t("Pesanan dibuat"), time: withTime ? "09:12" : undefined, description: withDesc ? t("Pembayaran terkonfirmasi.") : undefined, status: "success" },
+            { title: t("Sedang dikemas"), time: withTime ? "10:40" : undefined, description: withDesc ? t("Gudang Surabaya menyiapkan paketmu.") : undefined, status: "primary" },
+            { title: t("Menunggu kurir"), time: withTime ? t("Perkiraan 13:00") : undefined, status: "warning" },
+            { title: t("Diterima"), time: withTime ? "—" : undefined },
           ]}
         />
       }
@@ -198,25 +202,26 @@ export function TimelinePage() {
 
 // ---------------------------------------------------------------- List
 export function ListPage() {
+  const t = useT();
   const [size, setSize] = useState<Size>("md");
   const [bordered, setBordered] = useState(true);
   const [divided, setDivided] = useState(true);
   const [interactive, setInteractive] = useState(true);
   const [active, setActive] = useState("budi");
   const people = [
-    { id: "ayu", name: "Ayu Lestari", role: "Desainer", status: "Aktif" },
-    { id: "budi", name: "Budi Santoso", role: "Engineer", status: "Cuti" },
-    { id: "citra", name: "Citra Dewi", role: "Product Manager", status: "Aktif" },
+    { id: "ayu", name: "Ayu Lestari", role: t("Desainer"), status: t("Aktif") },
+    { id: "budi", name: "Budi Santoso", role: t("Engineer"), status: t("Cuti") },
+    { id: "citra", name: "Citra Dewi", role: t("Product Manager"), status: t("Aktif") },
   ];
   return (
     <Page
-      crumb="Data Display"
+      crumb={t("Data Display")}
       title="List"
-      desc="Daftar baris dengan elemen kiri/kanan; bisa dibuat interaktif dengan dukungan keyboard."
+      desc={t("Daftar baris dengan elemen kiri/kanan; bisa dibuat interaktif dengan dukungan keyboard.")}
       tab="list"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <Check label="bordered" checked={bordered} onChange={setBordered} />
           <Check label="divided" checked={divided} onChange={setDivided} />
           <Check label="interactive" checked={interactive} onChange={setInteractive} />
@@ -264,6 +269,7 @@ const FILE_ICON = (
 );
 
 export function TreePage() {
+  const t = useT();
   const [withIcons, setWithIcons] = useState(true);
   const [selected, setSelected] = useState<string | null>("button");
   const data = useMemo<TreeNode[]>(() => {
@@ -288,26 +294,26 @@ export function TreePage() {
         ],
       },
       { id: "package", label: "package.json", icon: d },
-      { id: "readme", label: "README.md (nonaktif)", icon: d, disabled: true },
+      { id: "readme", label: t("README.md (nonaktif)"), icon: d, disabled: true },
     ];
   }, [withIcons]);
   return (
     <Page
-      crumb="Data Display"
+      crumb={t("Data Display")}
       title="Tree"
-      desc="Hierarki yang bisa dibuka-tutup dengan navigasi keyboard penuh (panah, Home, End, Enter)."
+      desc={t("Hierarki yang bisa dibuka-tutup dengan navigasi keyboard penuh (panah, Home, End, Enter).")}
       tab="tree"
       toolbar={<Check label="icons" checked={withIcons} onChange={setWithIcons} />}
       canvas={
         <div style={{ width: "100%", maxWidth: 320 }}>
           <Tree
-            aria-label="Struktur berkas"
+            aria-label={t("Struktur berkas")}
             data={data}
             defaultExpanded={["src", "components"]}
             selected={selected}
             onSelect={(id) => setSelected(id)}
           />
-          <p style={{ margin: "0.75rem 0 0", fontSize: "0.8125rem", color: "var(--text-muted)" }}>Dipilih: {selected ?? "—"}</p>
+          <p style={{ margin: "0.75rem 0 0", fontSize: "0.8125rem", color: "var(--text-muted)" }}>{t("Dipilih:")}{" "}{selected ?? "—"}</p>
         </div>
       }
       code={`<Tree
@@ -328,19 +334,20 @@ export function TreePage() {
 
 // ---------------------------------------------------------------- Countdown
 export function CountdownPage() {
+  const t = useT();
   const [size, setSize] = useState<Size>("md");
   const [showDays, setShowDays] = useState(true);
   const [done, setDone] = useState(false);
   const [target, setTarget] = useState(() => Date.now() + 2 * 86400_000 + 5 * 3600_000 + 30 * 60_000);
   return (
     <Page
-      crumb="Data Display"
+      crumb={t("Data Display")}
       title="Countdown"
-      desc="Hitung mundur menuju waktu target, diperbarui tiap detik dengan callback saat selesai."
+      desc={t("Hitung mundur menuju waktu target, diperbarui tiap detik dengan callback saat selesai.")}
       tab="countdown"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <Check label="days" checked={showDays} onChange={setShowDays} />
           <Button
             size="sm"
@@ -350,14 +357,13 @@ export function CountdownPage() {
               setTarget(Date.now() + 8_000);
             }}
           >
-            Uji 8 detik
-          </Button>
+            {t("Uji 8 detik")}</Button>
         </>
       }
       canvas={
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", alignItems: "flex-start" }}>
           <Countdown to={target} size={size} showDays={showDays} onComplete={() => setDone(true)} />
-          {done && <Badge variant="success" dot>Selesai!</Badge>}
+          {done && <Badge variant="success" dot>{t("Selesai!")}</Badge>}
         </div>
       }
       code={`<Countdown
@@ -371,20 +377,21 @@ export function CountdownPage() {
 
 // ---------------------------------------------------------------- Carousel
 export function CarouselPage() {
+  const t = useT();
   const [autoPlay, setAutoPlay] = useState(false);
   const [loop, setLoop] = useState(true);
   const [arrows, setArrows] = useState(true);
   const [dots, setDots] = useState(true);
   const slides = [
-    { t: "Token desain", d: "Warna, tipografi, dan spasi dari satu sumber." },
-    { t: "Aksesibel", d: "Fokus jelas dan dukungan keyboard di semua komponen." },
-    { t: "Mode gelap", d: "Seluruh komponen mengikuti tema otomatis." },
+    { t: t("Token desain"), d: t("Warna, tipografi, dan spasi dari satu sumber.") },
+    { t: t("Aksesibel"), d: t("Fokus jelas dan dukungan keyboard di semua komponen.") },
+    { t: t("Mode gelap"), d: t("Seluruh komponen mengikuti tema otomatis.") },
   ];
   return (
     <Page
-      crumb="Data Display"
+      crumb={t("Data Display")}
       title="Carousel"
-      desc="Geser antar slide dengan tombol, titik, keyboard, atau swipe; mendukung putar otomatis."
+      desc={t("Geser antar slide dengan tombol, titik, keyboard, atau swipe; mendukung putar otomatis.")}
       tab="carousel"
       toolbar={
         <>

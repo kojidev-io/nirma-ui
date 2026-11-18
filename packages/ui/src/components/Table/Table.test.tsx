@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Table, createColumnHelper } from "./Table";
 
@@ -102,7 +102,7 @@ describe("Table", () => {
       render(<Table data={data} columns={columns} searchable />);
       await userEvent.type(screen.getByRole("searchbox"), "ayu");
       expect(names()).toEqual(["Ayu"]);
-      await userEvent.click(screen.getByRole("button", { name: "Clear input" }));
+      await userEvent.click(screen.getByRole("button", { name: "Hapus isi" }));
       expect(names()).toEqual(["Citra", "Ayu", "Budi"]);
     });
 
@@ -210,6 +210,56 @@ describe("Table", () => {
       render(<Table data={many} columns={columns} />);
       expect(screen.getAllByRole("row")).toHaveLength(1 + 25);
       expect(screen.queryByRole("button", { name: "Berikutnya" })).not.toBeInTheDocument();
+    });
+  });
+
+  describe("lanjutan", () => {
+    it("renderSubRow: tombol expand menampilkan dan menyembunyikan konten baris", async () => {
+      render(<Table data={data} columns={columns} getRowId={(r) => r.id} renderSubRow={(r) => <p>Detail {r.name}</p>} />);
+      expect(screen.queryByText("Detail Citra")).not.toBeInTheDocument();
+      const [first] = screen.getAllByRole("button", { name: "Buka detail baris" });
+      await userEvent.click(first);
+      expect(screen.getByText("Detail Citra")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Tutup detail baris" })).toHaveAttribute("aria-expanded", "true");
+      await userEvent.click(screen.getByRole("button", { name: "Tutup detail baris" }));
+      expect(screen.queryByText("Detail Citra")).not.toBeInTheDocument();
+    });
+
+    it("resizableColumns: pegangan bisa diatur dengan panah kanan/kiri", async () => {
+      render(<Table data={data} columns={columns} resizableColumns />);
+      const [handle] = screen.getAllByRole("separator", { name: "Ubah lebar kolom" });
+      expect(handle).toHaveAttribute("aria-valuenow", "160");
+      handle.focus();
+      await userEvent.keyboard("{ArrowRight}");
+      expect(handle).toHaveAttribute("aria-valuenow", "172");
+      await userEvent.keyboard("{ArrowLeft}{ArrowLeft}");
+      expect(handle).toHaveAttribute("aria-valuenow", "148");
+    });
+
+    it("stickyFirstColumn: sel kolom pertama bertanda sticky", () => {
+      render(<Table data={data} columns={columns} stickyFirstColumn />);
+      const firstCell = screen.getByText("Citra").closest("td")!;
+      expect(firstCell.className).toMatch(/stickyCol/);
+      expect(screen.getByText("30").closest("td")!.className).not.toMatch(/stickyCol/);
+    });
+
+    it("virtualize: hanya merender baris yang terlihat", () => {
+      const many = Array.from({ length: 500 }, (_, i) => ({ id: String(i), name: `Orang ${i}`, age: i }));
+      const { container } = render(<Table data={many} columns={columns} virtualize height={200} rowHeight={40} />);
+      const rendered = container.querySelectorAll("tbody tr:not([aria-hidden])").length;
+      expect(rendered).toBeGreaterThan(0);
+      expect(rendered).toBeLessThan(30);
+      expect(screen.getByText("Orang 0")).toBeInTheDocument();
+      expect(screen.queryByText("Orang 400")).not.toBeInTheDocument();
+    });
+
+    it("virtualize: scroll menggeser jendela baris", () => {
+      const many = Array.from({ length: 500 }, (_, i) => ({ id: String(i), name: `Orang ${i}`, age: i }));
+      const { container } = render(<Table data={many} columns={columns} virtualize height={200} rowHeight={40} />);
+      const scroller = container.querySelector("div[class*='scroll']") as HTMLElement;
+      fireEvent.scroll(scroller, { target: { scrollTop: 4000 } });
+      expect(screen.getByText("Orang 100")).toBeInTheDocument();
+      expect(screen.queryByText("Orang 0")).not.toBeInTheDocument();
     });
   });
 });

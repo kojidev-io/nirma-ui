@@ -15,16 +15,16 @@ describe("Textarea", () => {
   it("showCount menghitung karakter (uncontrolled) dengan dan tanpa maxLength", async () => {
     const { rerender } = render(<Textarea aria-label="t" showCount />);
     await userEvent.type(screen.getByRole("textbox"), "abc");
-    expect(screen.getByText("3 chars")).toBeInTheDocument();
+    expect(screen.getByText("3 karakter")).toBeInTheDocument();
     rerender(<Textarea aria-label="t" showCount maxLength={10} />);
     expect(screen.getByText("3 / 10")).toBeInTheDocument();
   });
 
   it("showCount mengikuti panjang defaultValue dan value terkontrol", () => {
     const { rerender } = render(<Textarea aria-label="t" showCount defaultValue="halo" />);
-    expect(screen.getByText("4 chars")).toBeInTheDocument();
+    expect(screen.getByText("4 karakter")).toBeInTheDocument();
     rerender(<Textarea aria-label="t" showCount value="xy" onChange={() => {}} />);
-    expect(screen.getByText("2 chars")).toBeInTheDocument();
+    expect(screen.getByText("2 karakter")).toBeInTheDocument();
   });
 
   it("maxLength dibatasi oleh browser pada elemen", () => {

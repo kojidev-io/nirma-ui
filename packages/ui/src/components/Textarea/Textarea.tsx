@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./Textarea.module.css";
+import { useMessages } from "../../i18n";
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   /** Label teks */
@@ -64,6 +65,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     React.useLayoutEffect(fit, [value, autoResize]);
     React.useEffect(fit, []);
 
+    const msg = useMessages();
     const [innerLength, setInnerLength] = React.useState(String(defaultValue ?? "").length);
     const currentLength = typeof value === "string" ? value.length : innerLength;
     const isAtLimit = maxLength ? currentLength >= maxLength : false;
@@ -121,7 +123,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
                 className={`${styles.charCount} ${isAtLimit ? styles.charCountMax : ""}`}
               >
                 {currentLength}
-                {maxLength ? ` / ${maxLength}` : " chars"}
+                {maxLength ? ` / ${maxLength}` : ` ${msg.chars}`}
               </span>
             )}
           </div>

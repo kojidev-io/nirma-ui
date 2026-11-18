@@ -154,4 +154,50 @@ describe("Combobox", () => {
     const { container } = render(<Combobox options={options} defaultValue="dps" name="kota" />);
     expect(container.querySelector('input[type="hidden"][name="kota"]')).toHaveValue("dps");
   });
+
+  describe("multiple", () => {
+    it("memilih beberapa opsi, daftar tetap terbuka, tampil sebagai chip", async () => {
+      const onValuesChange = vi.fn();
+      render(<Combobox multiple options={options} onValuesChange={onValuesChange} />);
+      await userEvent.click(input());
+      await userEvent.click(screen.getByRole("option", { name: "Jakarta" }));
+      await userEvent.click(screen.getByRole("option", { name: "Surabaya" }));
+      expect(onValuesChange).toHaveBeenLastCalledWith(["jkt", "sby"]);
+      expect(screen.getByRole("listbox")).toBeInTheDocument();
+      expect(screen.getByRole("listbox")).toHaveAttribute("aria-multiselectable", "true");
+      expect(screen.getByRole("button", { name: "Hapus Jakarta" })).toBeInTheDocument();
+    });
+
+    it("klik opsi terpilih membatalkan; tombol chip dan Backspace menghapus", async () => {
+      render(<Combobox multiple options={options} defaultValues={["jkt", "sby", "dps"]} />);
+      await userEvent.click(screen.getByRole("button", { name: "Hapus Jakarta" }));
+      expect(screen.queryByRole("button", { name: "Hapus Jakarta" })).not.toBeInTheDocument();
+      await userEvent.click(input());
+      await userEvent.keyboard("{Backspace}");
+      expect(screen.queryByRole("button", { name: "Hapus Denpasar" })).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole("option", { name: "Surabaya" }));
+      expect(screen.queryByRole("button", { name: "Hapus Surabaya" })).not.toBeInTheDocument();
+    });
+
+    it("maxSelected menonaktifkan opsi lain", async () => {
+      render(<Combobox multiple maxSelected={1} options={options} defaultValues={["jkt"]} />);
+      await userEvent.click(input());
+      expect(screen.getByRole("option", { name: "Surabaya" })).toHaveAttribute("aria-disabled", "true");
+    });
+
+    it("name membuat satu input hidden per nilai", () => {
+      const { container } = render(<Combobox multiple options={options} defaultValues={["jkt", "dps"]} name="kota" />);
+      expect(container.querySelectorAll('input[type="hidden"][name="kota"]')).toHaveLength(2);
+    });
+  });
+
+  it("searchable={false}: input readonly, mengetik tidak memfilter, tetap bisa memilih", async () => {
+    render(<Combobox searchable={false} options={options} />);
+    expect(input()).toHaveAttribute("readonly");
+    await userEvent.click(input());
+    await userEvent.keyboard("sur");
+    expect(opts()).toHaveLength(4);
+    await userEvent.click(screen.getByRole("option", { name: "Denpasar" }));
+    expect(input()).toHaveValue("Denpasar");
+  });
 });

@@ -13,6 +13,7 @@ import {
 } from "@pradnyakuswara/ui";
 import { CodeEditor } from "../components/CodeEditor";
 import { PropsTable } from "../components/PropsTable";
+import { useT } from "../i18n";
 
 type Size = "sm" | "md" | "lg";
 
@@ -35,16 +36,17 @@ export function Page({
   code: string;
   extra?: ReactNode;
 }) {
+  const t = useT();
   return (
     <div>
-      <div className="breadcrumb">Components / {crumb} / {title}</div>
+      <div className="breadcrumb">{t("Components /")}{" "}{t(crumb)} / {title}</div>
       <header className="page-header">
         <h1 className="page-title">{title}</h1>
         <p className="page-desc">{desc}</p>
       </header>
 
       <div className="section-block">
-        <h2 className="section-heading">Interactive Playground</h2>
+        <h2 className="section-heading">{t("Interactive Playground")}</h2>
         <div className="preview-box">
           {toolbar && <div className="playground-toolbar">{toolbar}</div>}
           <div className="preview-canvas" style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
@@ -96,14 +98,15 @@ export function Check({ label, checked, onChange }: { label: string; checked: bo
 
 // ---------------------------------------------------------------- Spinner
 export function SpinnerPage() {
+  const t = useT();
   const [size, setSize] = useState<Size>("md");
   return (
     <Page
-      crumb="Feedback"
+      crumb={t("Feedback")}
       title="Spinner"
-      desc="Indikator memuat untuk aksi atau area yang sedang menunggu data."
+      desc={t("Indikator memuat untuk aksi atau area yang sedang menunggu data.")}
       tab="spinner"
-      toolbar={<Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />}
+      toolbar={<Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />}
       canvas={<Spinner size={size} />}
       code={`<Spinner size="${size}" label="Memuat data" />`}
     />
@@ -112,6 +115,7 @@ export function SpinnerPage() {
 
 // ---------------------------------------------------------------- Progress
 export function ProgressPage() {
+  const t = useT();
   const [value, setValue] = useState(60);
   const [size, setSize] = useState<Size>("md");
   const [variant, setVariant] = useState<"primary" | "success" | "warning" | "danger">("primary");
@@ -119,16 +123,16 @@ export function ProgressPage() {
   const [showValue, setShowValue] = useState(true);
   return (
     <Page
-      crumb="Feedback"
+      crumb={t("Feedback")}
       title="Progress"
-      desc="Bar kemajuan untuk proses berdurasi, dengan mode indeterminate saat durasi tidak diketahui."
+      desc={t("Bar kemajuan untuk proses berdurasi, dengan mode indeterminate saat durasi tidak diketahui.")}
       tab="progress"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
-          <Select label="Variant" value={variant} options={["primary", "success", "warning", "danger"] as const} onChange={setVariant} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Variant")} value={variant} options={["primary", "success", "warning", "danger"] as const} onChange={setVariant} />
           <div className="tool-group">
-            <label>Value:</label>
+            <label>{t("Value:")}</label>
             <input type="range" min={0} max={100} value={value} disabled={indeterminate} onChange={(e) => setValue(Number(e.target.value))} />
           </div>
           <Check label="indeterminate" checked={indeterminate} onChange={setIndeterminate} />
@@ -138,7 +142,7 @@ export function ProgressPage() {
       canvas={
         <div style={{ width: "100%", maxWidth: 420 }}>
           <Progress
-            label="Mengunggah berkas"
+            label={t("Mengunggah berkas")}
             value={indeterminate ? undefined : value}
             size={size}
             variant={variant}
@@ -157,6 +161,7 @@ export function ProgressPage() {
 
 // ---------------------------------------------------------------- Alert
 export function AlertPage() {
+  const t = useT();
   const [variant, setVariant] = useState<"info" | "success" | "warning" | "danger">("info");
   const [withTitle, setWithTitle] = useState(true);
   const [closable, setClosable] = useState(true);
@@ -164,13 +169,13 @@ export function AlertPage() {
   const [closed, setClosed] = useState(false);
   return (
     <Page
-      crumb="Feedback"
+      crumb={t("Feedback")}
       title="Alert"
-      desc="Pesan kontekstual untuk informasi, keberhasilan, peringatan, atau error yang tetap tampil di halaman."
+      desc={t("Pesan kontekstual untuk informasi, keberhasilan, peringatan, atau error yang tetap tampil di halaman.")}
       tab="alert"
       toolbar={
         <>
-          <Select label="Variant" value={variant} options={["info", "success", "warning", "danger"] as const} onChange={setVariant} />
+          <Select label={t("Variant")} value={variant} options={["info", "success", "warning", "danger"] as const} onChange={setVariant} />
           <Check label="title" checked={withTitle} onChange={setWithTitle} />
           <Check label="icon" checked={icon} onChange={setIcon} />
           <Check label="onClose" checked={closable} onChange={(v) => { setClosable(v); setClosed(false); }} />
@@ -179,18 +184,16 @@ export function AlertPage() {
       canvas={
         closed ? (
           <Button variant="secondary" size="sm" onClick={() => setClosed(false)}>
-            Tampilkan lagi
-          </Button>
+            {t("Tampilkan lagi")}</Button>
         ) : (
           <div style={{ width: "100%", maxWidth: 520 }}>
             <Alert
               variant={variant}
-              title={withTitle ? "Perubahan tersimpan" : undefined}
+              title={withTitle ? t("Perubahan tersimpan") : undefined}
               icon={icon ? undefined : false}
               onClose={closable ? () => setClosed(true) : undefined}
             >
-              Pengaturan profil kamu sudah diperbarui dan berlaku di semua perangkat.
-            </Alert>
+              {t("Pengaturan profil kamu sudah diperbarui dan berlaku di semua perangkat.")}</Alert>
           </div>
         )
       }
@@ -205,28 +208,28 @@ export function AlertPage() {
 
 // ---------------------------------------------------------------- Tabs
 export function TabsPage() {
+  const t = useT();
   const [variant, setVariant] = useState<"underline" | "pill">("underline");
   return (
     <Page
-      crumb="Navigation"
+      crumb={t("Navigation")}
       title="Tabs"
-      desc="Pindah antar panel konten dalam satu halaman. Mendukung navigasi keyboard (panah kiri/kanan, Home, End)."
+      desc={t("Pindah antar panel konten dalam satu halaman. Mendukung navigasi keyboard (panah kiri/kanan, Home, End).")}
       tab="tabs"
-      toolbar={<Select label="Variant" value={variant} options={["underline", "pill"] as const} onChange={setVariant} />}
+      toolbar={<Select label={t("Variant")} value={variant} options={["underline", "pill"] as const} onChange={setVariant} />}
       canvas={
         <div style={{ width: "100%" }}>
           <Tabs defaultValue="akun" variant={variant}>
-            <TabsList aria-label="Pengaturan">
-              <TabsTrigger value="akun">Akun</TabsTrigger>
-              <TabsTrigger value="keamanan">Keamanan</TabsTrigger>
-              <TabsTrigger value="notifikasi">Notifikasi</TabsTrigger>
+            <TabsList aria-label={t("Pengaturan")}>
+              <TabsTrigger value="akun">{t("Akun")}</TabsTrigger>
+              <TabsTrigger value="keamanan">{t("Keamanan")}</TabsTrigger>
+              <TabsTrigger value="notifikasi">{t("Notifikasi")}</TabsTrigger>
               <TabsTrigger value="tagihan" disabled>
-                Tagihan
-              </TabsTrigger>
+                {t("Tagihan")}</TabsTrigger>
             </TabsList>
-            <TabsContent value="akun">Kelola nama, email, dan foto profil kamu.</TabsContent>
-            <TabsContent value="keamanan">Atur kata sandi dan verifikasi dua langkah.</TabsContent>
-            <TabsContent value="notifikasi">Pilih notifikasi apa yang ingin kamu terima.</TabsContent>
+            <TabsContent value="akun">{t("Kelola nama, email, dan foto profil kamu.")}</TabsContent>
+            <TabsContent value="keamanan">{t("Atur kata sandi dan verifikasi dua langkah.")}</TabsContent>
+            <TabsContent value="notifikasi">{t("Pilih notifikasi apa yang ingin kamu terima.")}</TabsContent>
           </Tabs>
         </div>
       }
@@ -245,6 +248,7 @@ export function TabsPage() {
 
 // ---------------------------------------------------------------- Modal
 export function ModalPage() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [size, setSize] = useState<Size>("md");
   const [overlay, setOverlay] = useState(true);
@@ -252,13 +256,13 @@ export function ModalPage() {
   const [closeBtn, setCloseBtn] = useState(true);
   return (
     <Page
-      crumb="Overlay"
+      crumb={t("Overlay")}
       title="Modal"
-      desc="Dialog modal dengan focus trap, kunci scroll halaman, dan pengembalian fokus ke pemicu saat ditutup."
+      desc={t("Dialog modal dengan focus trap, kunci scroll halaman, dan pengembalian fokus ke pemicu saat ditutup.")}
       tab="modal"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <Check label="closeOnOverlayClick" checked={overlay} onChange={setOverlay} />
           <Check label="closeOnEsc" checked={esc} onChange={setEsc} />
           <Check label="showCloseButton" checked={closeBtn} onChange={setCloseBtn} />
@@ -266,12 +270,12 @@ export function ModalPage() {
       }
       canvas={
         <>
-          <Button onClick={() => setOpen(true)}>Buka modal</Button>
+          <Button onClick={() => setOpen(true)}>{t("Buka modal")}</Button>
           <Modal
             open={open}
             onClose={() => setOpen(false)}
-            title="Hapus proyek?"
-            description="Tindakan ini tidak bisa dibatalkan."
+            title={t("Hapus proyek?")}
+            description={t("Tindakan ini tidak bisa dibatalkan.")}
             size={size}
             closeOnOverlayClick={overlay}
             closeOnEsc={esc}
@@ -279,14 +283,12 @@ export function ModalPage() {
             footer={
               <>
                 <Button variant="outline" onClick={() => setOpen(false)}>
-                  Batal
-                </Button>
-                <Button onClick={() => setOpen(false)}>Hapus</Button>
+                  {t("Batal")}</Button>
+                <Button onClick={() => setOpen(false)}>{t("Hapus")}</Button>
               </>
             }
           >
-            Semua berkas dan riwayat versi di dalam proyek ini akan dihapus permanen.
-          </Modal>
+            {t("Semua berkas dan riwayat versi di dalam proyek ini akan dihapus permanen.")}</Modal>
         </>
       }
       code={`const [open, setOpen] = useState(false);
@@ -314,20 +316,21 @@ export function ModalPage() {
 
 // ---------------------------------------------------------------- Tooltip
 export function TooltipPage() {
+  const t = useT();
   const [placement, setPlacement] = useState<"top" | "bottom" | "left" | "right">("top");
   const [delay, setDelay] = useState(150);
   const [disabled, setDisabled] = useState(false);
   return (
     <Page
-      crumb="Overlay"
+      crumb={t("Overlay")}
       title="Tooltip"
-      desc="Petunjuk singkat saat elemen di-hover atau difokus lewat keyboard. Esc menutup tooltip."
+      desc={t("Petunjuk singkat saat elemen di-hover atau difokus lewat keyboard. Esc menutup tooltip.")}
       tab="tooltip"
       toolbar={
         <>
-          <Select label="Placement" value={placement} options={["top", "bottom", "left", "right"] as const} onChange={setPlacement} />
+          <Select label={t("Placement")} value={placement} options={["top", "bottom", "left", "right"] as const} onChange={setPlacement} />
           <div className="tool-group">
-            <label>Delay (ms):</label>
+            <label>{t("Delay (ms):")}</label>
             <input
               type="number"
               className="select-control"
@@ -343,8 +346,8 @@ export function TooltipPage() {
       }
       canvas={
         <div style={{ padding: "2rem 4rem" }}>
-          <Tooltip content="Simpan perubahan" placement={placement} delay={delay} disabled={disabled}>
-            <Button variant="outline">Simpan</Button>
+          <Tooltip content={t("Simpan perubahan")} placement={placement} delay={delay} disabled={disabled}>
+            <Button variant="outline">{t("Simpan")}</Button>
           </Tooltip>
         </div>
       }

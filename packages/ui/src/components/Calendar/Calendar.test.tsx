@@ -137,14 +137,14 @@ describe("Calendar (single)", () => {
   it("tombol Hari Ini memilih tanggal sekarang dan kembali ke bulan ini", async () => {
     const onChange = vi.fn();
     render(<Calendar defaultValue="2023-07-04" onChange={onChange} />);
-    await userEvent.click(screen.getByRole("button", { name: "Hari Ini" }));
+    await userEvent.click(screen.getByRole("button", { name: "Hari ini" }));
     expect(onChange).toHaveBeenCalledWith("2024-02-15");
     expect(header()).toHaveTextContent("Februari 2024");
   });
 
   it("showTodayButton=false menyembunyikan tombol", () => {
     render(<Calendar showTodayButton={false} />);
-    expect(screen.queryByRole("button", { name: "Hari Ini" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Hari ini" })).not.toBeInTheDocument();
   });
 
   it("tombol Reset hanya muncul bila showClearButton dan onClear diberikan", async () => {
@@ -248,7 +248,7 @@ describe("Calendar (range)", () => {
   it("tombol Hari Ini pada mode range hanya memindahkan tampilan, tidak mengubah rentang", async () => {
     const onRangeChange = vi.fn();
     render(<Calendar mode="range" defaultRangeValue={{ startDate: "2023-07-04", endDate: "" }} onRangeChange={onRangeChange} />);
-    await userEvent.click(screen.getByRole("button", { name: "Hari Ini" }));
+    await userEvent.click(screen.getByRole("button", { name: "Hari ini" }));
     expect(header()).toHaveTextContent("Februari 2024");
     expect(onRangeChange).not.toHaveBeenCalled();
   });

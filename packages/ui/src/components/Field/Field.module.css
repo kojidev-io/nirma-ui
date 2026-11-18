@@ -1,0 +1,93 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  font-family: inherit;
+}
+
+.horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.horizontal .head {
+  flex: 0 0 200px;
+}
+
+.horizontal .control {
+  flex: 1;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.label,
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.required {
+  color: var(--ui-danger);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.error {
+  font-size: var(--text-caption);
+  color: var(--ui-danger);
+}
+
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.fieldsetBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bordered {
+  padding: var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.bordered .legend {
+  padding: 0 var(--space-2);
+}
+
+@media (max-width: 560px) {
+  .horizontal {
+    flex-direction: column;
+  }
+
+  .horizontal .head {
+    flex: none;
+  }
+}

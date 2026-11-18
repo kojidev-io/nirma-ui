@@ -65,6 +65,17 @@
   background: var(--ui-primary-active);
 }
 
+.danger {
+  background: var(--ui-danger);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--shadow-button);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--ui-danger-hover);
+}
+
 .secondary {
   background: var(--ui-secondary);
   color: var(--ui-secondary-fg, var(--text-primary, var(--bg-subtle)));

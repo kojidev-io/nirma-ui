@@ -1,6 +1,7 @@
 import { useId, useRef } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./OTPInput.module.css";
+import { useMessages } from "../../i18n";
 
 export interface OTPInputProps {
   /** Jumlah kotak */
@@ -58,6 +59,7 @@ export function OTPInput({
   const latest = useRef(valueProp ?? defaultValue);
   const labelId = useId();
 
+  const msg = useMessages();
   const sanitize = (s: string) => (type === "numeric" ? s.replace(/\D/g, "") : s.replace(/[^a-zA-Z0-9]/g, ""));
   latest.current = value;
   const chars = Array.from({ length }, (_, i) => value[i] ?? "");
@@ -93,7 +95,7 @@ export function OTPInput({
             autoFocus={autoFocus && i === 0}
             maxLength={1}
             disabled={disabled}
-            aria-label={`Karakter ${i + 1} dari ${length}`}
+            aria-label={msg.characterOf(i + 1, length)}
             aria-invalid={Boolean(error)}
             value={ch}
             onFocus={(e) => {

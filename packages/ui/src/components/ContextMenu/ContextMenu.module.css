@@ -1,0 +1,9 @@
+.area {
+  display: block;
+}
+
+.floating {
+  position: fixed;
+  top: 0;
+  left: 0;
+}

@@ -2,6 +2,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useOverlay } from "../../hooks/useOverlay";
 import styles from "./Command.module.css";
+import { useMessages } from "../../i18n";
 
 export interface CommandItem {
   id: string;
@@ -37,12 +38,15 @@ export function CommandPalette({
   open,
   onOpenChange,
   items,
-  placeholder = "Ketik perintah atau cari…",
-  emptyText = "Tidak ada hasil.",
+  placeholder: placeholderProp,
+  emptyText: emptyTextProp,
   hotkey = "k",
   closeOnSelect = true,
   className,
 }: CommandPaletteProps) {
+  const msg = useMessages();
+  const placeholder = placeholderProp ?? msg.commandPlaceholder;
+  const emptyText = emptyTextProp ?? msg.noResults;
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
@@ -129,7 +133,7 @@ export function CommandPalette({
         if (e.target === e.currentTarget) onOpenChange(false);
       }}
     >
-      <div ref={panelRef} role="dialog" aria-modal="true" aria-label="Palet perintah" tabIndex={-1} className={[styles.panel, className].filter(Boolean).join(" ")}>
+      <div ref={panelRef} role="dialog" aria-modal="true" aria-label={msg.commandPalette} tabIndex={-1} className={[styles.panel, className].filter(Boolean).join(" ")}>
         <div className={styles.search}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />

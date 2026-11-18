@@ -3,6 +3,7 @@ import { useControllable } from "../../hooks/useControllable";
 import styles from "./DateTimePicker.module.css";
 import { Calendar, formatDateStr, parseDateStr } from "../Calendar";
 import { TimeView } from "../TimePicker/TimeView";
+import { useMessages } from "../../i18n";
 
 export interface DateTimePickerProps {
   /** Label teks untuk pemilih tanggal & waktu */
@@ -47,21 +48,6 @@ export interface DateTimePickerProps {
   id?: string;
 }
 
-const MONTH_SHORT = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "Mei",
-  "Jun",
-  "Jul",
-  "Ags",
-  "Sep",
-  "Okt",
-  "Nov",
-  "Des",
-];
-
 function splitDateTime(val?: string): { date: string; time: string } {
   if (!val) {
     const now = new Date();
@@ -78,14 +64,6 @@ function splitDateTime(val?: string): { date: string; time: string } {
   };
 }
 
-function defaultFormatDateTime(val: string): string {
-  if (!val) return "";
-  const { date, time } = splitDateTime(val);
-  const d = parseDateStr(date);
-  if (!d) return val;
-  return `${d.getDate()} ${MONTH_SHORT[d.getMonth()]} ${d.getFullYear()}, ${time}`;
-}
-
 export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerProps>(
   (
     {
@@ -93,7 +71,7 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
       value: valueProp,
       defaultValue = "",
       onChange,
-      placeholder = "Pilih tanggal & waktu...",
+      placeholder: placeholderProp,
       helperText,
       error,
       size = "md",
@@ -106,12 +84,22 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
       disabled = false,
       required = false,
       isClearable = true,
-      formatDisplay = defaultFormatDateTime,
+      formatDisplay: formatDisplayProp,
       className,
       id,
     },
     ref
   ) => {
+    const msg = useMessages();
+    const placeholder = placeholderProp ?? msg.dateTimePlaceholder;
+    const defaultFormatDateTime = (val: string): string => {
+      if (!val) return "";
+      const { date, time } = splitDateTime(val);
+      const d = parseDateStr(date);
+      if (!d) return val;
+      return `${msg.formatDate(d.getDate(), d.getMonth(), d.getFullYear())}, ${time}`;
+    };
+    const formatDisplay = formatDisplayProp ?? defaultFormatDateTime;
     const [value, setValue] = useControllable<string>(valueProp, defaultValue, onChange);
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -272,8 +260,8 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
                 type="button"
                 className={styles.clearBtn}
                 onClick={handleClear}
-                title="Hapus tanggal & waktu"
-                aria-label="Hapus tanggal & waktu"
+                title={msg.clearDateTime}
+                aria-label={msg.clearDateTime}
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <line x1="18" y1="6" x2="6" y2="18" />
@@ -319,9 +307,9 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
               {/* Popover Footer */}
               <div className={styles.popoverFooter}>
                 <div className={styles.selectedSummary}>
-                  <span>Pilihan:</span>
+                  <span>{msg.selection}</span>
                   <span className={styles.summaryBadge}>
-                    {tempDate ? defaultFormatDateTime(`${tempDate} ${tempTime}`) : "Belum ditentukan"}
+                    {tempDate ? defaultFormatDateTime(`${tempDate} ${tempTime}`) : msg.notSet}
                   </span>
                 </div>
 
@@ -331,14 +319,14 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
                     className={styles.cancelBtn}
                     onClick={handleCancel}
                   >
-                    Batal
+                    {msg.cancel}
                   </button>
                   <button
                     type="button"
                     className={styles.applyBtn}
                     onClick={handleApply}
                   >
-                    Terapkan
+                    {msg.apply}
                   </button>
                 </div>
               </div>
@@ -354,35 +342,35 @@ export const DateTimePicker = React.forwardRef<HTMLDivElement, DateTimePickerPro
               className={styles.presetBtn}
               onClick={() => handlePreset("now")}
             >
-              Sekarang
+              {msg.now}
             </button>
             <button
               type="button"
               className={styles.presetBtn}
               onClick={() => handlePreset("today-9")}
             >
-              Hari ini 09:00
+              {msg.todayAt("09:00")}
             </button>
             <button
               type="button"
               className={styles.presetBtn}
               onClick={() => handlePreset("today-17")}
             >
-              Hari ini 17:00
+              {msg.todayAt("17:00")}
             </button>
             <button
               type="button"
               className={styles.presetBtn}
               onClick={() => handlePreset("tomorrow-9")}
             >
-              Besok 09:00
+              {msg.tomorrowAt("09:00")}
             </button>
             <button
               type="button"
               className={styles.presetBtn}
               onClick={() => handlePreset("plus-24h")}
             >
-              +24 Jam
+              {msg.plus24Hours}
             </button>
           </div>
         )}

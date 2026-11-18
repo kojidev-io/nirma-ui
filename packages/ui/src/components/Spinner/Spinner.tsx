@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./Spinner.module.css";
+import { useMessages } from "../../i18n";
 
 export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** Ukuran spinner */
@@ -9,11 +10,13 @@ export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 export const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(
-  ({ size = "md", label = "Memuat", className, ...props }, ref) => (
+  ({ size = "md", label, className, ...props }, ref) => {
+    const msg = useMessages();
+    return (
     <span
       ref={ref}
       role="status"
-      aria-label={label}
+      aria-label={label ?? msg.loading}
       className={[styles.spinner, styles[size], className].filter(Boolean).join(" ")}
       {...props}
     >
@@ -22,7 +25,8 @@ export const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(
         <path className={styles.arc} d="M21 12a9 9 0 0 0-9-9" strokeWidth="3" strokeLinecap="round" />
       </svg>
     </span>
-  )
+  );
+  }
 );
 
 Spinner.displayName = "Spinner";

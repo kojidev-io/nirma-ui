@@ -11,11 +11,13 @@ import {
   TagInput,
 } from "@pradnyakuswara/ui";
 import { Check, Page, Select } from "./ExtraPages";
+import { useT } from "../i18n";
 
 type Size = "sm" | "md" | "lg";
 
 // ---------------------------------------------------------------- NumberInput
 export function NumberInputPage() {
+  const t = useT();
   const [value, setValue] = useState<number | null>(2);
   const [size, setSize] = useState<Size>("md");
   const [step, setStep] = useState(1);
@@ -26,13 +28,13 @@ export function NumberInputPage() {
   const [disabled, setDisabled] = useState(false);
   return (
     <Page
-      crumb="Form & Inputs"
+      crumb="Forms & Inputs"
       title="Number Input"
-      desc="Input angka dengan tombol − / +, batas min–max, dan langkah. Panah atas/bawah mengubah nilai, nilai dikoreksi saat fokus hilang."
+      desc={t("Input angka dengan tombol − / +, batas min–max, dan langkah. Panah atas/bawah mengubah nilai, nilai dikoreksi saat fokus hilang.")}
       tab="numberinput"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>min:</label>
             <input type="number" className="select-control" value={min} onChange={(e) => setMin(Number(e.target.value))} style={{ width: 64 }} />
@@ -53,7 +55,7 @@ export function NumberInputPage() {
       canvas={
         <div style={{ width: "100%", maxWidth: 240 }}>
           <NumberInput
-            label="Jumlah"
+            label={t("Jumlah")}
             value={value}
             onValueChange={setValue}
             min={min}
@@ -62,8 +64,8 @@ export function NumberInputPage() {
             size={size}
             showControls={controls}
             disabled={disabled}
-            error={hasError ? "Jumlah tidak valid" : undefined}
-            helperText={`Antara ${min} dan ${max}`}
+            error={hasError ? t("Jumlah tidak valid") : undefined}
+            helperText={t("Antara {min} dan {max}", { min, max })}
           />
         </div>
       }
@@ -81,6 +83,7 @@ export function NumberInputPage() {
 
 // ---------------------------------------------------------------- OTPInput
 export function OTPInputPage() {
+  const t = useT();
   const [value, setValue] = useState("");
   const [length, setLength] = useState(6);
   const [type, setType] = useState<"numeric" | "alphanumeric">("numeric");
@@ -90,14 +93,14 @@ export function OTPInputPage() {
   const [done, setDone] = useState("");
   return (
     <Page
-      crumb="Form & Inputs"
+      crumb="Forms & Inputs"
       title="OTP Input"
-      desc="Kotak kode verifikasi satu karakter per kotak. Mendukung tempel (paste), Backspace, dan panah kiri/kanan."
+      desc={t("Kotak kode verifikasi satu karakter per kotak. Mendukung tempel (paste), Backspace, dan panah kiri/kanan.")}
       tab="otpinput"
       toolbar={
         <>
-          <Select label="Type" value={type} options={["numeric", "alphanumeric"] as const} onChange={(v) => { setType(v); setValue(""); }} />
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Type")} value={type} options={["numeric", "alphanumeric"] as const} onChange={(v) => { setType(v); setValue(""); }} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>length:</label>
             <input type="number" className="select-control" min={3} max={8} value={length} onChange={(e) => { setLength(Math.min(8, Math.max(3, Number(e.target.value)))); setValue(""); }} style={{ width: 64 }} />
@@ -109,7 +112,7 @@ export function OTPInputPage() {
       canvas={
         <div>
           <OTPInput
-            label="Kode verifikasi"
+            label={t("Kode verifikasi")}
             length={length}
             type={type}
             size={size}
@@ -117,10 +120,10 @@ export function OTPInputPage() {
             value={value}
             onValueChange={(v) => { setValue(v); setDone(""); }}
             onComplete={setDone}
-            error={hasError ? "Kode tidak cocok" : undefined}
-            helperText="Kami mengirim kode ke email kamu"
+            error={hasError ? t("Kode tidak cocok") : undefined}
+            helperText={t("Kami mengirim kode ke email kamu")}
           />
-          <p style={{ marginTop: 12, fontSize: 13, opacity: 0.7 }}>{done ? `Kode lengkap: ${done}` : `Terisi: ${value.length}/${length}`}</p>
+          <p style={{ marginTop: 12, fontSize: 13, opacity: 0.7 }}>{done ? t("Kode lengkap: {code}", { code: done }) : t("Terisi: {filled}/{total}", { filled: value.length, total: length })}</p>
         </div>
       }
       code={`<OTPInput
@@ -138,6 +141,7 @@ export function OTPInputPage() {
 
 // ---------------------------------------------------------------- Rating
 export function RatingPage() {
+  const t = useT();
   const [value, setValue] = useState(3);
   const [max, setMax] = useState(5);
   const [size, setSize] = useState<Size>("md");
@@ -146,13 +150,13 @@ export function RatingPage() {
   const [allowClear, setAllowClear] = useState(true);
   return (
     <Page
-      crumb="Form & Inputs"
+      crumb="Forms & Inputs"
       title="Rating"
-      desc="Penilaian bintang yang bisa dipakai sebagai input atau tampilan saja. Mendukung keyboard (panah, Home, End)."
+      desc={t("Penilaian bintang yang bisa dipakai sebagai input atau tampilan saja. Mendukung keyboard (panah, Home, End).")}
       tab="rating"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>max:</label>
             <input type="number" className="select-control" min={1} max={10} value={max} onChange={(e) => setMax(Math.min(10, Math.max(1, Number(e.target.value))))} style={{ width: 64 }} />
@@ -164,7 +168,7 @@ export function RatingPage() {
       }
       canvas={
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <Rating value={Math.min(value, max)} onValueChange={setValue} max={max} size={size} readOnly={readOnly} disabled={disabled} allowClear={allowClear} aria-label="Nilai produk" />
+          <Rating value={Math.min(value, max)} onValueChange={setValue} max={max} size={size} readOnly={readOnly} disabled={disabled} allowClear={allowClear} aria-label={t("Nilai produk")} />
           <span style={{ fontSize: 13, opacity: 0.7 }}>{Math.min(value, max)} / {max}</span>
         </div>
       }
@@ -181,19 +185,20 @@ export function RatingPage() {
 
 // ---------------------------------------------------------------- SegmentedControl
 export function SegmentedControlPage() {
+  const t = useT();
   const [value, setValue] = useState("bulanan");
   const [size, setSize] = useState<Size>("md");
   const [fullWidth, setFullWidth] = useState(false);
   const [disabled, setDisabled] = useState(false);
   return (
     <Page
-      crumb="Form & Inputs"
+      crumb="Forms & Inputs"
       title="Segmented Control"
-      desc="Pilihan tunggal berbentuk segmen berdampingan, cocok untuk beralih tampilan atau periode. Panah kiri/kanan berpindah segmen."
+      desc={t("Pilihan tunggal berbentuk segmen berdampingan, cocok untuk beralih tampilan atau periode. Panah kiri/kanan berpindah segmen.")}
       tab="segmented"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <Check label="fullWidth" checked={fullWidth} onChange={setFullWidth} />
           <Check label="disabled" checked={disabled} onChange={setDisabled} />
         </>
@@ -201,17 +206,17 @@ export function SegmentedControlPage() {
       canvas={
         <div style={{ width: "100%", maxWidth: 420 }}>
           <SegmentedControl
-            aria-label="Periode tagihan"
+            aria-label={t("Periode tagihan")}
             value={value}
             onValueChange={setValue}
             size={size}
             fullWidth={fullWidth}
             disabled={disabled}
             options={[
-              { label: "Harian", value: "harian" },
-              { label: "Mingguan", value: "mingguan" },
-              { label: "Bulanan", value: "bulanan" },
-              { label: "Tahunan", value: "tahunan", disabled: true },
+              { label: t("Harian"), value: "harian" },
+              { label: t("Mingguan"), value: "mingguan" },
+              { label: t("Bulanan"), value: "bulanan" },
+              { label: t("Tahunan"), value: "tahunan", disabled: true },
             ]}
           />
         </div>
@@ -234,6 +239,7 @@ export function SegmentedControlPage() {
 
 // ---------------------------------------------------------------- TagInput
 export function TagInputPage() {
+  const t = useT();
   const [tags, setTags] = useState(["react", "typescript"]);
   const [size, setSize] = useState<Size>("md");
   const [maxTags, setMaxTags] = useState(5);
@@ -242,18 +248,18 @@ export function TagInputPage() {
   const [disabled, setDisabled] = useState(false);
   return (
     <Page
-      crumb="Form & Inputs"
+      crumb="Forms & Inputs"
       title="Tag Input"
-      desc="Field untuk beberapa nilai teks. Enter atau koma menambah tag, Backspace pada input kosong menghapus tag terakhir."
+      desc={t("Field untuk beberapa nilai teks. Enter atau koma menambah tag, Backspace pada input kosong menghapus tag terakhir.")}
       tab="taginput"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>maxTags:</label>
             <input type="number" className="select-control" min={1} max={12} value={maxTags} onChange={(e) => setMaxTags(Math.max(1, Number(e.target.value)))} style={{ width: 64 }} />
           </div>
-          <Check label="tanpa duplikat" checked={noDup} onChange={setNoDup} />
+          <Check label={t("tanpa duplikat")} checked={noDup} onChange={setNoDup} />
           <Check label="error" checked={hasError} onChange={setHasError} />
           <Check label="disabled" checked={disabled} onChange={setDisabled} />
         </>
@@ -261,15 +267,15 @@ export function TagInputPage() {
       canvas={
         <div style={{ width: "100%", maxWidth: 420 }}>
           <TagInput
-            label="Topik"
+            label={t("Topik")}
             value={tags}
             onValueChange={setTags}
             size={size}
             maxTags={maxTags}
             allowDuplicates={!noDup}
             disabled={disabled}
-            error={hasError ? "Minimal satu topik" : undefined}
-            helperText="Pisahkan dengan Enter atau koma"
+            error={hasError ? t("Minimal satu topik") : undefined}
+            helperText={t("Pisahkan dengan Enter atau koma")}
           />
         </div>
       }
@@ -286,20 +292,21 @@ export function TagInputPage() {
 
 // ---------------------------------------------------------------- FileUpload
 export function FileUploadPage() {
+  const t = useT();
   const [multiple, setMultiple] = useState(true);
   const [imagesOnly, setImagesOnly] = useState(false);
   const [limit, setLimit] = useState(true);
   const [disabled, setDisabled] = useState(false);
   return (
     <Page
-      crumb="Form & Inputs"
+      crumb="Forms & Inputs"
       title="File Upload"
-      desc="Area tarik-dan-lepas untuk memilih berkas, lengkap dengan validasi tipe, ukuran, dan jumlah. Bisa dioperasikan dengan keyboard."
+      desc={t("Area tarik-dan-lepas untuk memilih berkas, lengkap dengan validasi tipe, ukuran, dan jumlah. Bisa dioperasikan dengan keyboard.")}
       tab="fileupload"
       toolbar={
         <>
           <Check label="multiple" checked={multiple} onChange={setMultiple} />
-          <Check label="accept gambar saja" checked={imagesOnly} onChange={setImagesOnly} />
+          <Check label={t("accept gambar saja")} checked={imagesOnly} onChange={setImagesOnly} />
           <Check label="maxSize 1 MB" checked={limit} onChange={setLimit} />
           <Check label="disabled" checked={disabled} onChange={setDisabled} />
         </>
@@ -308,13 +315,13 @@ export function FileUploadPage() {
         <div style={{ width: "100%", maxWidth: 480 }}>
           <FileUpload
             key={`${multiple}-${imagesOnly}-${limit}`}
-            label="Lampiran"
+            label={t("Lampiran")}
             multiple={multiple}
             accept={imagesOnly ? "image/*" : undefined}
             maxSize={limit ? 1024 * 1024 : undefined}
             maxFiles={multiple ? 3 : undefined}
             disabled={disabled}
-            description={`${imagesOnly ? "Gambar" : "Semua berkas"}${limit ? ", maks. 1 MB" : ""}${multiple ? ", hingga 3 berkas" : ""}`}
+            description={`${imagesOnly ? t("Gambar") : t("Semua berkas")}${limit ? t(", maks. 1 MB") : ""}${multiple ? t(", hingga 3 berkas") : ""}`}
           />
         </div>
       }
@@ -336,30 +343,30 @@ const STEPS = [
 ];
 
 export function StepperPage() {
+  const t = useT();
   const [current, setCurrent] = useState(1);
   const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
   const [clickable, setClickable] = useState(true);
   return (
     <Page
-      crumb="Navigation"
+      crumb={t("Navigation")}
       title="Stepper"
-      desc="Indikator langkah untuk alur bertahap seperti pendaftaran atau checkout. Langkah selesai bisa diklik untuk kembali."
+      desc={t("Indikator langkah untuk alur bertahap seperti pendaftaran atau checkout. Langkah selesai bisa diklik untuk kembali.")}
       tab="stepper"
       toolbar={
         <>
-          <Select label="Orientation" value={orientation} options={["horizontal", "vertical"] as const} onChange={setOrientation} />
+          <Select label={t("Orientation")} value={orientation} options={["horizontal", "vertical"] as const} onChange={setOrientation} />
           <Check label="onStepClick" checked={clickable} onChange={setClickable} />
         </>
       }
       canvas={
         <div style={{ width: "100%" }}>
-          <Stepper steps={STEPS} currentStep={current} orientation={orientation} onStepClick={clickable ? setCurrent : undefined} />
+          <Stepper steps={STEPS.map((st) => ({ ...st, title: t(st.title), description: "description" in st && st.description ? t(st.description) : undefined }))} currentStep={current} orientation={orientation} onStepClick={clickable ? setCurrent : undefined} />
           <div style={{ display: "flex", gap: 8, marginTop: 24 }}>
             <Button variant="outline" size="sm" disabled={current === 0} onClick={() => setCurrent((c) => Math.max(0, c - 1))}>
-              Sebelumnya
-            </Button>
+              {t("Sebelumnya")}</Button>
             <Button size="sm" disabled={current === STEPS.length} onClick={() => setCurrent((c) => Math.min(STEPS.length, c + 1))}>
-              {current >= STEPS.length - 1 ? "Selesai" : "Lanjut"}
+              {current >= STEPS.length - 1 ? t("Selesai") : t("Lanjut")}
             </Button>
           </div>
         </div>
@@ -380,19 +387,20 @@ export function StepperPage() {
 
 // ---------------------------------------------------------------- EmptyState
 export function EmptyStatePage() {
+  const t = useT();
   const [size, setSize] = useState<Size>("md");
   const [withAction, setWithAction] = useState(true);
   const [withDesc, setWithDesc] = useState(true);
   const [withIcon, setWithIcon] = useState(true);
   return (
     <Page
-      crumb="Data Display"
+      crumb={t("Data Display")}
       title="Empty State"
-      desc="Tampilan saat belum ada data: jelaskan situasinya dan tawarkan langkah berikutnya."
+      desc={t("Tampilan saat belum ada data: jelaskan situasinya dan tawarkan langkah berikutnya.")}
       tab="emptystate"
       toolbar={
         <>
-          <Select label="Size" value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
+          <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <Check label="icon" checked={withIcon} onChange={setWithIcon} />
           <Check label="description" checked={withDesc} onChange={setWithDesc} />
           <Check label="action" checked={withAction} onChange={setWithAction} />
@@ -403,9 +411,9 @@ export function EmptyStatePage() {
           <EmptyState
             size={size}
             icon={withIcon ? undefined : false}
-            title="Belum ada proyek"
-            description={withDesc ? "Buat proyek pertama kamu untuk mulai mengelola berkas dan anggota tim." : undefined}
-            action={withAction ? <Button size="sm">Buat proyek</Button> : undefined}
+            title={t("Belum ada proyek")}
+            description={withDesc ? t("Buat proyek pertama kamu untuk mulai mengelola berkas dan anggota tim.") : undefined}
+            action={withAction ? <Button size="sm">{t("Buat proyek")}</Button> : undefined}
           />
         </div>
       }

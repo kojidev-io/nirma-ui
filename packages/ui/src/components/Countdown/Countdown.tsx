@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./Countdown.module.css";
+import { useMessages } from "../../i18n";
 
 export interface CountdownProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   /** Waktu target (Date, timestamp ms, atau string ISO) */
@@ -13,12 +14,12 @@ export interface CountdownProps extends Omit<React.HTMLAttributes<HTMLDivElement
   size?: "sm" | "md" | "lg";
 }
 
-const DEFAULT_LABELS = { days: "Hari", hours: "Jam", minutes: "Menit", seconds: "Detik" };
-
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export const Countdown = React.forwardRef<HTMLDivElement, CountdownProps>(
-  ({ to, onComplete, showDays = true, labels = DEFAULT_LABELS, size = "md", className, ...props }, ref) => {
+  ({ to, onComplete, showDays = true, labels: labelsProp, size = "md", className, ...props }, ref) => {
+    const msg = useMessages();
+    const labels = labelsProp ?? { days: msg.days, hours: msg.hours, minutes: msg.minutes, seconds: msg.seconds };
     const target = new Date(to).getTime();
     const [now, setNow] = useState(() => Date.now());
     const done = useRef(false);

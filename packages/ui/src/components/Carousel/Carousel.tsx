@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./Carousel.module.css";
+import { useMessages } from "../../i18n";
 
 export interface CarouselProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "children"> {
   /** Slide; setiap child menjadi satu slide */
@@ -21,6 +22,7 @@ export interface CarouselProps extends Omit<React.HTMLAttributes<HTMLDivElement>
 
 export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
   ({ children, index, defaultIndex = 0, onIndexChange, autoPlay = 0, loop = true, arrows = true, dots = true, className, ...props }, ref) => {
+    const msg = useMessages();
     const slides = React.Children.toArray(children);
     const count = slides.length;
     const [current, setCurrent] = useControllable(index, defaultIndex, onIndexChange);
@@ -76,7 +78,7 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
                 key={i}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${i + 1} dari ${count}`}
+                aria-label={msg.nOfM(i + 1, count)}
                 aria-hidden={i !== safe}
                 className={styles.slide}
               >
@@ -88,10 +90,10 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
 
         {arrows && count > 1 && (
           <>
-            <button type="button" aria-label="Sebelumnya" className={`${styles.arrow} ${styles.prev}`} disabled={!loop && safe === 0} onClick={() => go(safe - 1)}>
+            <button type="button" aria-label={msg.previous} className={`${styles.arrow} ${styles.prev}`} disabled={!loop && safe === 0} onClick={() => go(safe - 1)}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
             </button>
-            <button type="button" aria-label="Berikutnya" className={`${styles.arrow} ${styles.next}`} disabled={!loop && safe === count - 1} onClick={() => go(safe + 1)}>
+            <button type="button" aria-label={msg.next} className={`${styles.arrow} ${styles.next}`} disabled={!loop && safe === count - 1} onClick={() => go(safe + 1)}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
             </button>
           </>
@@ -103,7 +105,7 @@ export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
               <button
                 key={i}
                 type="button"
-                aria-label={`Ke slide ${i + 1}`}
+                aria-label={msg.goToSlide(i + 1)}
                 aria-current={i === safe}
                 className={`${styles.dot} ${i === safe ? styles.dotActive : ""}`}
                 onClick={() => go(i)}

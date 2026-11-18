@@ -1,20 +1,8 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import styles from "./DropdownMenu.module.css";
+import { MenuItems, handleMenuNavigation, menuItems, type DropdownMenuItem } from "./MenuItems";
 
-export interface DropdownMenuItem {
-  /** Teks item */
-  label?: React.ReactNode;
-  /** Dipanggil saat item dipilih (klik atau Enter) */
-  onSelect?: () => void;
-  /** Ikon di sisi kiri */
-  icon?: React.ReactNode;
-  /** Nonaktifkan item */
-  disabled?: boolean;
-  /** Gaya destruktif (merah), mis. untuk "Hapus" */
-  danger?: boolean;
-  /** Render sebagai garis pemisah; properti lain diabaikan */
-  separator?: boolean;
-}
+export type { DropdownMenuItem } from "./MenuItems";
 
 export interface DropdownMenuProps {
   /** Elemen pemicu menu */
@@ -39,8 +27,7 @@ export function DropdownMenu({ children, items, align = "start", className }: Dr
     if (restoreFocus) focusTrigger();
   };
 
-  const enabledItems = () =>
-    Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)') ?? []);
+  const enabledItems = () => menuItems(menuRef.current);
 
   useEffect(() => {
     if (!open) return;
@@ -53,24 +40,13 @@ export function DropdownMenu({ children, items, align = "start", className }: Dr
   }, [open]);
 
   const onMenuKeyDown = (e: React.KeyboardEvent) => {
-    const list = enabledItems();
-    const index = list.indexOf(document.activeElement as HTMLButtonElement);
-    let next = -1;
-    if (e.key === "ArrowDown") next = (index + 1) % list.length;
-    else if (e.key === "ArrowUp") next = (index - 1 + list.length) % list.length;
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = list.length - 1;
-    else if (e.key === "Escape") {
+    if (e.key === "Escape") {
       e.preventDefault();
       close();
-      return;
     } else if (e.key === "Tab") {
       setOpen(false);
-      return;
-    }
-    if (next >= 0) {
-      e.preventDefault();
-      list[next]?.focus();
+    } else {
+      handleMenuNavigation(e, menuRef.current);
     }
   };
 
@@ -95,26 +71,7 @@ export function DropdownMenu({ children, items, align = "start", className }: Dr
       </span>
       {open && (
         <div ref={menuRef} id={id} role="menu" className={`${styles.menu} ${styles[align]}`} onKeyDown={onMenuKeyDown}>
-          {items.map((item, i) =>
-            item.separator ? (
-              <div key={i} role="separator" className={styles.separator} />
-            ) : (
-              <button
-                key={i}
-                type="button"
-                role="menuitem"
-                disabled={item.disabled}
-                className={`${styles.item} ${item.danger ? styles.danger : ""}`}
-                onClick={() => {
-                  item.onSelect?.();
-                  close();
-                }}
-              >
-                {item.icon && <span className={styles.icon} aria-hidden="true">{item.icon}</span>}
-                {item.label}
-              </button>
-            )
-          )}
+          <MenuItems items={items} onDone={() => close()} />
         </div>
       )}
     </span>

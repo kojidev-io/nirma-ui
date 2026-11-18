@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./Alert.module.css";
+import { useMessages } from "../../i18n";
 
 export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   /** Gaya dan makna pesan */
@@ -44,6 +45,7 @@ const ICONS: Record<NonNullable<AlertProps["variant"]>, React.ReactNode> = {
 
 export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   ({ variant = "info", title, icon, onClose, children, className, ...props }, ref) => {
+    const msg = useMessages();
     const urgent = variant === "danger" || variant === "warning";
     return (
       <div
@@ -66,7 +68,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
           {children && <div className={styles.description}>{children}</div>}
         </div>
         {onClose && (
-          <button type="button" className={styles.close} onClick={onClose} aria-label="Tutup">
+          <button type="button" className={styles.close} onClick={onClose} aria-label={msg.close}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>

@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useState } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import styles from "./NumberInput.module.css";
+import { useMessages } from "../../i18n";
 
 export interface NumberInputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "value" | "defaultValue" | "onChange" | "type" | "min" | "max" | "step"> {
@@ -58,6 +59,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
     },
     ref
   ) => {
+    const msg = useMessages();
     const [value, setValue] = useControllable<number | null>(valueProp, defaultValue, onValueChange);
     const decimals = precision ?? decimalsOf(step);
     const format = (n: number | null) => (n === null ? "" : n.toFixed(decimals));
@@ -111,7 +113,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
 
         <div className={`${styles.group} ${styles[size]}`}>
           {showControls && (
-            <button type="button" className={styles.btn} tabIndex={-1} aria-label="Kurangi" disabled={disabled || readOnly || atMin} onClick={() => stepBy(-1)}>
+            <button type="button" className={styles.btn} tabIndex={-1} aria-label={msg.decrease} disabled={disabled || readOnly || atMin} onClick={() => stepBy(-1)}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12" />
               </svg>
@@ -154,7 +156,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
             {...props}
           />
           {showControls && (
-            <button type="button" className={styles.btn} tabIndex={-1} aria-label="Tambah" disabled={disabled || readOnly || atMax} onClick={() => stepBy(1)}>
+            <button type="button" className={styles.btn} tabIndex={-1} aria-label={msg.increase} disabled={disabled || readOnly || atMax} onClick={() => stepBy(1)}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />

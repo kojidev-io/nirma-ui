@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { AlignJustify, AppWindow, BellRing, Box, Calendar as CalendarIcon, CalendarClock, CalendarDays, CalendarRange, ChevronLeft, ChevronRight, ChevronsDownUp, ChevronsUpDown, CircleDot, CircleUser, ClipboardList, Clock, Columns2, Command, Copy, Diff, Ellipsis, FoldVertical, FolderTree, Funnel, GalleryHorizontal, Gauge, GitCommitVertical, Hash, Images, Inbox, Info, KeyRound, Keyboard, LayoutGrid, LayoutPanelTop, LayoutTemplate, Link, List, ListChecks, ListOrdered, LoaderCircle, Menu, MessageCircle, MessageSquareMore, Minus, Moon, MousePointerClick, OctagonAlert, Package, Palette, PanelLeft, PanelRight, PanelTop, Pipette, Route, Rows3, Ruler, Search, Shapes, SlidersHorizontal, Smile, Sparkles, Square, SquareCheck, SquareChevronDown, SquareMenu, Star, Sun, Table as TableIcon, Tag, Tags, TextAlignStart, TextCursorInput, Timer, ToggleLeft, ToggleRight, TrendingUp, TriangleAlert, Type, Upload, type LucideIcon } from "lucide-react";
+import { lazy, Suspense, useState, useEffect, useMemo } from "react";
 import {
   Button,
   Badge,
@@ -33,6 +34,7 @@ import {
   TimePicker,
   DateTimePicker,
   Table,
+  Combobox,
   createColumnHelper,
 } from "@pradnyakuswara/ui";
 import {
@@ -66,6 +68,7 @@ import {
   TagInputPage,
 } from "./pages/InputPages";
 import { CommandPage, NavbarPage, SidebarPage } from "./pages/NavPages";
+import { AlertDialogPage, ColorPickerPage, ContextMenuPage, FieldPage, MegaMenuPage, MenubarPage } from "./pages/AdvancedPages";
 import {
   CarouselPage,
   CopyButtonPage,
@@ -78,7 +81,9 @@ import {
   TreePage,
 } from "./pages/NewPages";
 import { ColorsPage, ShapePage, SpacingPage, TypographyPage } from "./pages/TokenPages";
+const IconsPage = lazy(() => import("./pages/IconsPage"));
 import { CodeEditor } from "./components/CodeEditor";
+import { useT, useLocaleState, LOCALES, LOCALE_LABEL, type Locale, type TFunction } from "./i18n";
 import { PropsTable } from "./components/PropsTable";
 import { FormDemo } from "./components/FormDemo";
 
@@ -117,11 +122,16 @@ const DEMO_USERS: DemoUser[] = [
   joined,
 })) as DemoUser[];
 
+const BIG_USERS: DemoUser[] = Array.from({ length: 500 }, (_, i) => {
+  const base = DEMO_USERS[i % DEMO_USERS.length];
+  return { ...base, id: i + 1, name: `${base.name} ${Math.floor(i / DEMO_USERS.length) + 1}` };
+});
+
 const userCol = createColumnHelper<DemoUser>();
 const STATUS_VARIANT = { active: "success", pending: "warning", suspended: "danger" } as const;
-const DEMO_COLUMNS = [
+const makeDemoColumns = (t: TFunction) => [
   userCol.accessor("name", {
-    header: "Nama",
+    header: t("Nama"),
     cell: (info) => (
       <span style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem" }}>
         <Avatar name={info.getValue()} size="xs" />
@@ -129,17 +139,17 @@ const DEMO_COLUMNS = [
       </span>
     ),
   }),
-  userCol.accessor("email", { header: "Email" }),
-  userCol.accessor("role", { header: "Peran" }),
+  userCol.accessor("email", { header: t("Email") }),
+  userCol.accessor("role", { header: t("Peran") }),
   userCol.accessor("status", {
-    header: "Status",
+    header: t("Status"),
     cell: (info) => (
       <Badge variant={STATUS_VARIANT[info.getValue()]} size="sm" dot>
-        {info.getValue()}
+        {t(info.getValue())}
       </Badge>
     ),
   }),
-  userCol.accessor("joined", { header: "Bergabung" }),
+  userCol.accessor("joined", { header: t("Bergabung") }),
 ];
 
 type NavTab =
@@ -148,6 +158,7 @@ type NavTab =
   | "tokens-type"
   | "tokens-space"
   | "tokens-shape"
+  | "icons"
   // Form & Inputs
   | "input"
   | "textarea"
@@ -205,6 +216,12 @@ type NavTab =
   | "timeline"
   | "tree"
   | "command"
+  | "contextmenu"
+  | "alertdialog"
+  | "menubar"
+  | "megamenu"
+  | "field"
+  | "colorpicker"
   | "navbar"
   | "sidebar"
   // Roadmap
@@ -224,373 +241,92 @@ interface ComponentCategory {
   items: { id: NavTab; name: string; status: "ready" | "soon" }[];
 }
 
-function NavIcon({ id }: { id: NavTab }) {
-  const props = {
-    width: 14,
-    height: 14,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.75,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
+const NAV_ICONS: Record<NavTab, LucideIcon> = {
+  "installation": Package,
+  "tokens-colors": Palette,
+  "tokens-type": Type,
+  "tokens-space": Ruler,
+  "tokens-shape": Shapes,
+  "icons": Smile,
+  "input": TextCursorInput,
+  "textarea": TextAlignStart,
+  "select": ChevronsUpDown,
+  "switch": ToggleRight,
+  "checkbox": SquareCheck,
+  "radio": CircleDot,
+  "combobox": ListChecks,
+  "colorpicker": Pipette,
+  "field": Rows3,
+  "form": ClipboardList,
+  "numberinput": Hash,
+  "otpinput": KeyRound,
+  "taginput": Tags,
+  "fileupload": Upload,
+  "segmented": Columns2,
+  "rating": Star,
+  "slider": SlidersHorizontal,
+  "filterchip": Funnel,
+  "datepicker": CalendarDays,
+  "daterangepicker": CalendarRange,
+  "calendar": CalendarIcon,
+  "timepicker": Clock,
+  "datetimepicker": CalendarClock,
+  "countdown": Timer,
+  "button": MousePointerClick,
+  "badge": Tag,
+  "card": LayoutPanelTop,
+  "separator": Minus,
+  "link": Link,
+  "copybutton": Copy,
+  "toggle": ToggleLeft,
+  "table": TableIcon,
+  "emptystate": Inbox,
+  "spinner": LoaderCircle,
+  "skeleton": LayoutTemplate,
+  "progress": Gauge,
+  "alert": TriangleAlert,
+  "toast": BellRing,
+  "avatar": CircleUser,
+  "chatbubble": MessageCircle,
+  "kbd": Keyboard,
+  "accordion": ChevronsDownUp,
+  "collapse": FoldVertical,
+  "stat": TrendingUp,
+  "timeline": GitCommitVertical,
+  "list": List,
+  "tree": FolderTree,
+  "carousel": GalleryHorizontal,
+  "tabs": PanelTop,
+  "stepper": ListOrdered,
+  "breadcrumb": Route,
+  "pagination": Ellipsis,
+  "dropdown": SquareChevronDown,
+  "modal": AppWindow,
+  "drawer": PanelRight,
+  "popover": MessageSquareMore,
+  "tooltip": Info,
+  "navbar": Menu,
+  "sidebar": PanelLeft,
+  "command": Command,
+  "contextmenu": SquareMenu,
+  "alertdialog": OctagonAlert,
+  "menubar": AlignJustify,
+  "megamenu": LayoutGrid,
+  "aura": Sparkles,
+  "diff": Diff,
+  "hover3d": Box,
+  "hovergallery": Images,
+};
 
-  switch (id) {
-    case "installation":
-      return (
-        <svg {...props}>
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-          <line x1="12" y1="22.08" x2="12" y2="12" />
-        </svg>
-      );
-    case "input":
-      return (
-        <svg {...props}>
-          <rect x="3" y="6" width="18" height="12" rx="2" />
-          <line x1="7" y1="10" x2="7" y2="14" />
-        </svg>
-      );
-    case "textarea":
-      return (
-        <svg {...props}>
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <line x1="7" y1="9" x2="17" y2="9" />
-          <line x1="7" y1="13" x2="13" y2="13" />
-        </svg>
-      );
-    case "select":
-      return (
-        <svg {...props}>
-          <rect x="3" y="6" width="18" height="12" rx="2" />
-          <polyline points="14 11 16 13 18 11" />
-        </svg>
-      );
-    case "switch":
-      return (
-        <svg {...props}>
-          <rect x="2" y="7" width="20" height="10" rx="5" />
-          <circle cx="16" cy="12" r="2.5" />
-        </svg>
-      );
-    case "checkbox":
-      return (
-        <svg {...props}>
-          <rect x="4" y="4" width="16" height="16" rx="3" />
-          <polyline points="9 12 11 14 15 10" />
-        </svg>
-      );
-    case "radio":
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="12" r="8" />
-          <circle cx="12" cy="12" r="3" />
-        </svg>
-      );
-    case "filterchip":
-      return (
-        <svg {...props}>
-          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
-        </svg>
-      );
-    case "datepicker":
-    case "daterangepicker":
-    case "calendar":
-      return (
-        <svg {...props}>
-          <rect x="3" y="4" width="18" height="18" rx="2" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
-      );
-    case "timepicker":
-    case "datetimepicker":
-    case "countdown":
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="12" r="9" />
-          <polyline points="12 7 12 12 15 15" />
-        </svg>
-      );
-    case "button":
-      return (
-        <svg {...props}>
-          <rect x="3" y="7" width="18" height="10" rx="3" />
-          <line x1="8" y1="12" x2="16" y2="12" />
-        </svg>
-      );
-    case "badge":
-      return (
-        <svg {...props}>
-          <rect x="4" y="8" width="16" height="8" rx="4" />
-          <circle cx="8" cy="12" r="1" />
-        </svg>
-      );
-    case "card":
-      return (
-        <svg {...props}>
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <line x1="3" y1="9" x2="21" y2="9" />
-        </svg>
-      );
-    case "breadcrumb":
-      return (
-        <svg {...props}>
-          <polyline points="9 6 15 12 9 18" />
-          <line x1="3" y1="12" x2="5" y2="12" />
-          <line x1="19" y1="12" x2="21" y2="12" />
-        </svg>
-      );
-    case "pagination":
-      return (
-        <svg {...props}>
-          <rect x="3" y="8" width="5" height="8" rx="1" />
-          <rect x="10" y="8" width="5" height="8" rx="1" />
-          <rect x="17" y="8" width="4" height="8" rx="1" />
-        </svg>
-      );
-    case "drawer":
-      return (
-        <svg {...props}>
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <line x1="15" y1="4" x2="15" y2="20" />
-        </svg>
-      );
-    case "popover":
-      return (
-        <svg {...props}>
-          <rect x="4" y="9" width="16" height="11" rx="2" />
-          <path d="M9 9 12 5l3 4" />
-        </svg>
-      );
-    case "dropdown":
-      return (
-        <svg {...props}>
-          <rect x="3" y="4" width="18" height="6" rx="1" />
-          <polyline points="9 15 12 18 15 15" />
-        </svg>
-      );
-    case "toast":
-      return (
-        <svg {...props}>
-          <rect x="3" y="14" width="18" height="6" rx="2" />
-          <line x1="7" y1="17" x2="14" y2="17" />
-        </svg>
-      );
-    case "slider":
-      return (
-        <svg {...props}>
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <circle cx="9" cy="12" r="3" />
-        </svg>
-      );
-    case "separator":
-      return (
-        <svg {...props}>
-          <line x1="3" y1="12" x2="21" y2="12" />
-        </svg>
-      );
-    case "numberinput":
-      return (
-        <svg {...props}>
-          <rect x="3" y="6" width="18" height="12" rx="2" />
-          <line x1="7" y1="12" x2="9" y2="12" />
-          <line x1="15" y1="12" x2="17" y2="12" />
-          <line x1="16" y1="11" x2="16" y2="13" />
-        </svg>
-      );
-    case "otpinput":
-      return (
-        <svg {...props}>
-          <rect x="2" y="7" width="5" height="10" rx="1" />
-          <rect x="9.5" y="7" width="5" height="10" rx="1" />
-          <rect x="17" y="7" width="5" height="10" rx="1" />
-        </svg>
-      );
-    case "rating":
-      return (
-        <svg {...props}>
-          <polygon points="12 3 14.8 8.8 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.8" />
-        </svg>
-      );
-    case "segmented":
-      return (
-        <svg {...props}>
-          <rect x="2" y="7" width="20" height="10" rx="3" />
-          <rect x="4" y="9" width="8" height="6" rx="2" />
-        </svg>
-      );
-    case "taginput":
-      return (
-        <svg {...props}>
-          <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" />
-          <circle cx="7.5" cy="7.5" r="1" />
-        </svg>
-      );
-    case "fileupload":
-      return (
-        <svg {...props}>
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-          <polyline points="17 8 12 3 7 8" />
-          <line x1="12" y1="3" x2="12" y2="15" />
-        </svg>
-      );
-    case "stepper":
-      return (
-        <svg {...props}>
-          <circle cx="5" cy="12" r="2" />
-          <circle cx="19" cy="12" r="2" />
-          <line x1="7" y1="12" x2="17" y2="12" />
-        </svg>
-      );
-    case "emptystate":
-      return (
-        <svg {...props}>
-          <path d="M22 12h-6l-2 3h-4l-2-3H2" />
-          <path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z" />
-        </svg>
-      );
-    case "tokens-colors":
-      return (
-        <svg {...props}>
-          <circle cx="8" cy="9" r="5" />
-          <circle cx="16" cy="9" r="5" />
-          <circle cx="12" cy="15" r="5" />
-        </svg>
-      );
-    case "tokens-type":
-      return (
-        <svg {...props}>
-          <polyline points="4 7 4 4 20 4 20 7" />
-          <line x1="9" y1="20" x2="15" y2="20" />
-          <line x1="12" y1="4" x2="12" y2="20" />
-        </svg>
-      );
-    case "tokens-space":
-      return (
-        <svg {...props}>
-          <path d="M21 8V5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v3" />
-          <path d="M21 16v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3" />
-          <line x1="12" y1="8" x2="12" y2="16" />
-        </svg>
-      );
-    case "tokens-shape":
-      return (
-        <svg {...props}>
-          <path d="M4 20V10a6 6 0 0 1 6-6h10" />
-          <rect x="9" y="9" width="11" height="11" rx="2" />
-        </svg>
-      );
-    case "combobox":
-      return (
-        <svg {...props}>
-          <rect x="3" y="6" width="18" height="12" rx="2" />
-          <polyline points="15 11 17 13 19 11" />
-          <line x1="7" y1="12" x2="12" y2="12" />
-        </svg>
-      );
-    case "skeleton":
-      return (
-        <svg {...props}>
-          <circle cx="7" cy="8" r="2.5" />
-          <line x1="13" y1="7" x2="21" y2="7" />
-          <line x1="13" y1="11" x2="19" y2="11" />
-          <rect x="3" y="15" width="18" height="5" rx="1" />
-        </svg>
-      );
-    case "spinner":
-      return (
-        <svg {...props}>
-          <path d="M21 12a9 9 0 1 1-6.2-8.56" />
-        </svg>
-      );
-    case "progress":
-      return (
-        <svg {...props}>
-          <rect x="3" y="10" width="18" height="4" rx="2" />
-          <line x1="3" y1="12" x2="13" y2="12" />
-        </svg>
-      );
-    case "alert":
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="12" r="9" />
-          <line x1="12" y1="8" x2="12" y2="13" />
-          <line x1="12" y1="16" x2="12" y2="16" />
-        </svg>
-      );
-    case "tabs":
-      return (
-        <svg {...props}>
-          <path d="M3 9V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-        </svg>
-      );
-    case "modal":
-      return (
-        <svg {...props}>
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <line x1="3" y1="9" x2="21" y2="9" />
-        </svg>
-      );
-    case "tooltip":
-      return (
-        <svg {...props}>
-          <path d="M4 5h16v10H13l-3 3v-3H4z" />
-        </svg>
-      );
-    case "table":
-      return (
-        <svg {...props}>
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-          <line x1="3" y1="15" x2="21" y2="15" />
-          <line x1="10" y1="4" x2="10" y2="20" />
-        </svg>
-      );
-    case "avatar":
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="8" r="4" />
-          <path d="M5 20c1.5-3.5 4.2-5 7-5s5.5 1.5 7 5" />
-        </svg>
-      );
-    case "chatbubble":
-      return (
-        <svg {...props}>
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        </svg>
-      );
-    case "kbd":
-      return (
-        <svg {...props}>
-          <rect x="2" y="5" width="20" height="14" rx="2" />
-          <line x1="6" y1="9" x2="6" y2="9" />
-          <line x1="10" y1="9" x2="10" y2="9" />
-          <line x1="14" y1="9" x2="14" y2="9" />
-          <line x1="18" y1="9" x2="18" y2="9" />
-          <line x1="8" y1="15" x2="16" y2="15" />
-        </svg>
-      );
-    case "accordion":
-    case "collapse":
-      return (
-        <svg {...props}>
-          <rect x="3" y="4" width="18" height="6" rx="1" />
-          <rect x="3" y="14" width="18" height="6" rx="1" />
-        </svg>
-      );
-    default:
-      return (
-        <svg {...props}>
-          <rect x="4" y="4" width="16" height="16" rx="2" />
-        </svg>
-      );
-  }
+function NavIcon({ id }: { id: NavTab }) {
+  const Icon = NAV_ICONS[id] ?? Square;
+  return <Icon size={14} strokeWidth={1.75} aria-hidden="true" />;
 }
 
 export default function App() {
+  const t = useT();
+  const { locale, setLocale } = useLocaleState();
+  const demoColumns = useMemo(() => makeDemoColumns(t), [t]);
   const [theme, setTheme] = useState<Theme>(() => {
     return (localStorage.getItem("theme") as Theme) || "light";
   });
@@ -643,7 +379,7 @@ export default function App() {
 
   // ================= STATE FOR PLAYGROUNDS =================
   // Button
-  const [btnVariant, setBtnVariant] = useState<"primary" | "secondary" | "outline" | "ghost">("primary");
+  const [btnVariant, setBtnVariant] = useState<"primary" | "secondary" | "outline" | "ghost" | "danger">("primary");
   const [btnSize, setBtnSize] = useState<"sm" | "md" | "lg">("md");
   const [btnLoading, setBtnLoading] = useState(false);
   const [btnDisabled, setBtnDisabled] = useState(false);
@@ -658,6 +394,10 @@ export default function App() {
   const [tblSearchable, setTblSearchable] = useState(true);
   const [tblPagination, setTblPagination] = useState(true);
   const [tblSticky, setTblSticky] = useState(false);
+  const [tblResizable, setTblResizable] = useState(false);
+  const [tblStickyCol, setTblStickyCol] = useState(false);
+  const [tblExpand, setTblExpand] = useState(false);
+  const [tblVirtual, setTblVirtual] = useState(false);
   const [tblLoading, setTblLoading] = useState(false);
   const [tblEmpty, setTblEmpty] = useState(false);
   const [tblSelected, setTblSelected] = useState<DemoUser[]>([]);
@@ -773,7 +513,7 @@ export default function App() {
   // ================= CATALOG DEFINITIONS =================
   const categories: ComponentCategory[] = [
     {
-      category: "Forms & Inputs",
+      category: t("Forms & Inputs"),
       items: [
         { id: "input", name: "Input", status: "ready" },
         { id: "textarea", name: "Textarea", status: "ready" },
@@ -782,6 +522,8 @@ export default function App() {
         { id: "checkbox", name: "Checkbox", status: "ready" },
         { id: "radio", name: "Radio Button", status: "ready" },
         { id: "combobox", name: "Combobox", status: "ready" },
+        { id: "colorpicker", name: "Color Picker", status: "ready" },
+        { id: "field", name: "Field", status: "ready" },
         { id: "numberinput", name: "Number Input", status: "ready" },
         { id: "otpinput", name: "OTP Input", status: "ready" },
         { id: "taginput", name: "Tag Input", status: "ready" },
@@ -793,7 +535,7 @@ export default function App() {
       ],
     },
     {
-      category: "Filter & Date / Time",
+      category: t("Filter & Date / Time"),
       items: [
         { id: "filterchip", name: "Filter Chips", status: "ready" },
         { id: "datepicker", name: "Date Picker", status: "ready" },
@@ -804,7 +546,7 @@ export default function App() {
       ],
     },
     {
-      category: "Actions & Layout",
+      category: t("Actions & Layout"),
       items: [
         { id: "button", name: "Button", status: "ready" },
         { id: "badge", name: "Badge", status: "ready" },
@@ -816,7 +558,7 @@ export default function App() {
       ],
     },
     {
-      category: "Data Display & Feedback",
+      category: t("Data Display & Feedback"),
       items: [
         { id: "table", name: "Table", status: "ready" },
         { id: "emptystate", name: "Empty State", status: "ready" },
@@ -839,7 +581,7 @@ export default function App() {
       ],
     },
     {
-      category: "Navigation & Overlay",
+      category: t("Navigation & Overlay"),
       items: [
         { id: "tabs", name: "Tabs", status: "ready" },
         { id: "stepper", name: "Stepper", status: "ready" },
@@ -853,10 +595,14 @@ export default function App() {
         { id: "navbar", name: "Navbar", status: "ready" },
         { id: "sidebar", name: "Sidebar", status: "ready" },
         { id: "command", name: "Command Palette", status: "ready" },
+        { id: "contextmenu", name: "Context Menu", status: "ready" },
+        { id: "alertdialog", name: "Alert Dialog", status: "ready" },
+        { id: "menubar", name: "Menubar", status: "ready" },
+        { id: "megamenu", name: "Mega Menu", status: "ready" },
       ],
     },
     {
-      category: "Roadmap",
+      category: t("Roadmap"),
       items: [
         { id: "aura", name: "Aura", status: "soon" },
         { id: "diff", name: "Diff", status: "soon" },
@@ -885,17 +631,15 @@ export default function App() {
                   PK
                 </span>
                 <span className="brand-title">@/ui</span>
-                <span className="version-pill">v0.1.0</span>
+                <span className="version-pill">v{__UI_VERSION__}</span>
               </div>
               <button
                 className="sidebar-toggle-btn"
                 onClick={() => setIsSidebarCollapsed(true)}
-                title="Collapse sidebar (Ctrl+B)"
-                aria-label="Collapse sidebar"
+                title={t("Collapse sidebar (Ctrl+B)")}
+                aria-label={t("Collapse sidebar")}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
+                <ChevronLeft size={13} strokeWidth={2.5} />
               </button>
             </>
           ) : (
@@ -903,19 +647,17 @@ export default function App() {
               <span
                 className="brand-mini-logo"
                 onClick={() => setIsSidebarCollapsed(false)}
-                title="Expand sidebar (@/ui)"
+                title={t("Expand sidebar (@/ui)")}
               >
                 PK
               </span>
               <button
                 className="sidebar-toggle-btn"
                 onClick={() => setIsSidebarCollapsed(false)}
-                title="Expand sidebar (Ctrl+B)"
-                aria-label="Expand sidebar"
+                title={t("Expand sidebar (Ctrl+B)")}
+                aria-label={t("Expand sidebar")}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
+                <ChevronRight size={13} strokeWidth={2.5} />
               </button>
             </>
           )}
@@ -927,7 +669,7 @@ export default function App() {
             <input
               type="text"
               className="search-input"
-              placeholder="Search component..."
+              placeholder={t("Search component...")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -935,39 +677,37 @@ export default function App() {
             <button
               className="search-icon-btn"
               onClick={() => setIsSidebarCollapsed(false)}
-              title="Search components"
-              aria-label="Search components"
+              title={t("Search components")}
+              aria-label={t("Search components")}
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
+              <Search size={14} strokeWidth={2} />
             </button>
           )}
         </div>
 
         {/* Navigation Group: Docs */}
         <div className="nav-group">
-          <div className="nav-group-title">Documentation</div>
+          <div className="nav-group-title">{t("Documentation")}</div>
           <ul className="nav-list">
             <li>
               <button
                 className={`nav-item-btn ${activeTab === "installation" ? "active" : ""}`}
                 onClick={() => setActiveTab("installation")}
-                title={isSidebarCollapsed ? "Getting Started" : undefined}
+                title={isSidebarCollapsed ? t("Getting Started") : undefined}
               >
                 <span className="nav-icon">
                   <NavIcon id="installation" />
                 </span>
-                <span className="nav-label">Getting Started</span>
+                <span className="nav-label">{t("Getting Started")}</span>
               </button>
             </li>
             {(
               [
-                ["tokens-colors", "Colors"],
-                ["tokens-type", "Typography"],
-                ["tokens-space", "Spacing & layout"],
-                ["tokens-shape", "Radius & elevation"],
+                ["tokens-colors", t("Colors")],
+                ["tokens-type", t("Typography")],
+                ["tokens-space", t("Spacing & layout")],
+                ["tokens-shape", t("Radius & elevation")],
+                ["icons", t("Icons")],
               ] as const
             ).map(([id, label]) => (
               <li key={id}>
@@ -1012,7 +752,7 @@ export default function App() {
                         <NavIcon id={item.id} />
                       </span>
                       <span className="nav-label">{item.name}</span>
-                      {item.status === "soon" && <span className="pill-status pill-soon">Soon</span>}
+                      {item.status === "soon" && <span className="pill-status pill-soon">{t("Soon")}</span>}
                     </button>
                   </li>
                 ))}
@@ -1026,28 +766,16 @@ export default function App() {
           <button
             className="theme-toggle-btn"
             onClick={toggleTheme}
-            title={isSidebarCollapsed ? (theme === "dark" ? "Switch to Light Mode" : "Switch to Night Mode") : undefined}
+            title={isSidebarCollapsed ? (theme === "dark" ? t("Switch to Light Mode") : t("Switch to Night Mode")) : undefined}
           >
             <span style={{ display: "inline-flex", alignItems: "center" }}>
               {theme === "dark" ? (
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
+                <Moon size={14} strokeWidth={2} />
               ) : (
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="5" />
-                  <line x1="12" y1="1" x2="12" y2="3" />
-                  <line x1="12" y1="21" x2="12" y2="23" />
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                  <line x1="1" y1="12" x2="3" y2="12" />
-                  <line x1="21" y1="12" x2="23" y2="12" />
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                </svg>
+                <Sun size={14} strokeWidth={2} />
               )}
             </span>
-            <span>{theme === "dark" ? "Night Mode" : "Light Mode"}</span>
+            <span>{theme === "dark" ? t("Night Mode") : t("Light Mode")}</span>
           </button>
         </div>
       </aside>
@@ -1063,46 +791,46 @@ export default function App() {
             <button
               className="top-sidebar-toggle"
               onClick={() => setIsSidebarCollapsed((prev) => !prev)}
-              title={`${isSidebarCollapsed ? "Expand" : "Collapse"} Sidebar (Ctrl+B)`}
+              title={t(isSidebarCollapsed ? "Expand sidebar (Ctrl+B)" : "Collapse sidebar (Ctrl+B)")}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect width="18" height="18" x="3" y="3" rx="2" />
-                <path d="M9 3v18" />
-              </svg>
-              <span>{isSidebarCollapsed ? "Show Sidebar" : "Collapse"}</span>
-              <kbd>Ctrl+B</kbd>
+              <PanelLeft size={13} strokeWidth={2} />
+              <span>{isSidebarCollapsed ? t("Show Sidebar") : t("Collapse")}</span>
             </button>
           </div>
 
           <div className="top-bar-right">
-            <div className="theme-segment" role="group" aria-label="Pilih mode tampilan">
+            <div className="theme-segment" role="group" aria-label={t("Pilih mode tampilan")}>
               <button type="button" className={theme === "light" ? "active" : ""} aria-pressed={theme === "light"} onClick={() => setTheme("light")}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
-                Light
-              </button>
+                <Sun size={16} strokeWidth={1.75} />
+                {t("Light")}</button>
               <button type="button" className={theme === "dark" ? "active" : ""} aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
-                Night
-              </button>
+                <Moon size={16} strokeWidth={1.75} />
+                {t("Night")}</button>
             </div>
-            <div className="font-selector-wrap" title="Pilih Font Tipografi">
-              <span className="font-selector-label">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="4 7 4 4 20 4 20 7" />
-                  <line x1="9" y1="20" x2="15" y2="20" />
-                  <line x1="12" y1="4" x2="12" y2="20" />
-                </svg>
-                Font:
-              </span>
-              <select
-                className="font-select"
+            <div className="top-select">
+              <Combobox
+                size="sm"
+                searchable={false}
+                isClearable={false}
+                aria-label={t("Select language")}
+                value={locale}
+                onValueChange={(v) => setLocale(v as Locale)}
+                options={LOCALES.map((l) => ({ value: l, label: LOCALE_LABEL[l].native }))}
+              />
+            </div>
+            <div className="top-select top-select-font">
+              <Combobox
+                size="sm"
+                searchable={false}
+                isClearable={false}
+                aria-label={t("Pilih Font Tipografi")}
                 value={fontTheme}
-                onChange={(e) => setFontTheme(e.target.value as FontTheme)}
-                aria-label="Pilih Font Tipografi"
-              >
-                <option value="host">Host Grotesk + IBM Plex Mono</option>
-                <option value="system">System UI</option>
-              </select>
+                onValueChange={(v) => setFontTheme(v as FontTheme)}
+                options={[
+                  { value: "host", label: "Host Grotesk + IBM Plex Mono" },
+                  { value: "system", label: "System UI" },
+                ]}
+              />
             </div>
           </div>
         </div>
@@ -1110,16 +838,15 @@ export default function App() {
         {/* ================= FORM DEMO ================= */}
         {activeTab === "form" && (
           <div>
-            <div className="breadcrumb">Components / Forms & Inputs / Form</div>
+            <div className="breadcrumb">{t("Components / Forms & Inputs / Form")}</div>
             <header className="page-header">
               <h1 className="page-title">Form</h1>
               <p className="page-desc">
-                Contoh form lengkap yang menggabungkan Input, Select, RadioGroup, Textarea, Switch, dan Checkbox. Bandingkan mode controlled (state di React) dengan uncontrolled (defaultValue dan FormData).
-              </p>
+                {t("Contoh form lengkap yang menggabungkan Input, Select, RadioGroup, Textarea, Switch, dan Checkbox. Bandingkan mode controlled (state di React) dengan uncontrolled (defaultValue dan FormData).")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Form Playground</h2>
+              <h2 className="section-heading">{t("Form Playground")}</h2>
               <FormDemo />
             </div>
           </div>
@@ -1129,22 +856,26 @@ export default function App() {
         {activeTab === "tokens-type" && <TypographyPage />}
         {activeTab === "tokens-space" && <SpacingPage />}
         {activeTab === "tokens-shape" && <ShapePage />}
+        {activeTab === "icons" && (
+          <Suspense fallback={<p className="token-note">{t("Memuat ikon...")}</p>}>
+            <IconsPage />
+          </Suspense>
+        )}
 
         {/* ================= DOCS ================= */}
         {activeTab === "installation" && (
           <div>
-            <div className="breadcrumb">Docs / Getting Started</div>
+            <div className="breadcrumb">{t("Docs / Getting Started")}</div>
             <header className="page-header">
-              <h1 className="page-title">Installation</h1>
+              <h1 className="page-title">{t("Installation")}</h1>
               <p className="page-desc">
-                Clean, accessible, and production-grade React components for modern web apps.
-              </p>
+                {t("Clean, accessible, and production-grade React components for modern web apps.")}</p>
             </header>
 
             <div className="guide-card">
               <div className="guide-step">
                 <span className="step-num">1</span>
-                <span>Install Package</span>
+                <span>{t("Install Package")}</span>
               </div>
               <CodeEditor
                 code={`pnpm add @pradnyakuswara/ui\n# atau\nnpm install @pradnyakuswara/ui`}
@@ -1157,7 +888,7 @@ export default function App() {
             <div className="guide-card">
               <div className="guide-step">
                 <span className="step-num">2</span>
-                <span>Import CSS & Components</span>
+                <span>{t("Import CSS & Components")}</span>
               </div>
               <CodeEditor
                 code={`import "@pradnyakuswara/ui/styles.css";
@@ -1183,20 +914,19 @@ export default function App() {
         {/* ================= INPUT ================= */}
         {activeTab === "input" && (
           <div>
-            <div className="breadcrumb">Components / Forms & Inputs / Input</div>
+            <div className="breadcrumb">{t("Components / Forms & Inputs / Input")}</div>
             <header className="page-header">
               <h1 className="page-title">Input</h1>
               <p className="page-desc">
-                Field input teks terintegrasi dengan dukungan ikon prefix/suffix, tombol clear otomatis, validasi error, dan varian styling.
-              </p>
+                {t("Field input teks terintegrasi dengan dukungan ikon prefix/suffix, tombol clear otomatis, validasi error, dan varian styling.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Variant:</label>
+                    <label>{t("Variant:")}</label>
                     <select
                       className="select-control"
                       value={inputVariant}
@@ -1209,7 +939,7 @@ export default function App() {
                   </div>
 
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={inputSize}
@@ -1227,8 +957,7 @@ export default function App() {
                       checked={inputHasError}
                       onChange={(e) => setInputHasError(e.target.checked)}
                     />
-                    Error State
-                  </label>
+                    {t("Error State")}</label>
 
                   <label className="checkbox-label">
                     <input
@@ -1236,15 +965,14 @@ export default function App() {
                       checked={inputDisabled}
                       onChange={(e) => setInputDisabled(e.target.checked)}
                     />
-                    Disabled
-                  </label>
+                    {t("Disabled")}</label>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div className="form-demo-stack">
                     <Input
-                      label="Alamat Email"
-                      placeholder="Masukkan email Anda..."
+                      label={t("Alamat Email")}
+                      placeholder={t("Masukkan email Anda...")}
                       value={inputVal}
                       onChange={(e) => setInputVal(e.target.value)}
                       variant={inputVariant}
@@ -1252,8 +980,8 @@ export default function App() {
                       disabled={inputDisabled}
                       isClearable
                       onClear={() => setInputVal("")}
-                      error={inputHasError ? "Format email tidak valid atau sudah terdaftar." : undefined}
-                      helperText={!inputHasError ? "Kami tidak akan pernah membagikan email Anda kepada pihak ketiga." : undefined}
+                      error={inputHasError ? t("Format email tidak valid atau sudah terdaftar.") : undefined}
+                      helperText={!inputHasError ? t("Kami tidak akan pernah membagikan email Anda kepada pihak ketiga.") : undefined}
                       leftIcon={
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -1290,20 +1018,19 @@ export default function App() {
         {/* ================= TEXTAREA ================= */}
         {activeTab === "textarea" && (
           <div>
-            <div className="breadcrumb">Components / Forms & Inputs / Textarea</div>
+            <div className="breadcrumb">{t("Components / Forms & Inputs / Textarea")}</div>
             <header className="page-header">
               <h1 className="page-title">Textarea</h1>
               <p className="page-desc">
-                Area input teks multi-baris responsif dengan penghitung batas karakter dan penyesuaian tinggi.
-              </p>
+                {t("Area input teks multi-baris responsif dengan penghitung batas karakter dan penyesuaian tinggi.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={textareaSize}
@@ -1321,8 +1048,7 @@ export default function App() {
                       checked={textareaShowCount}
                       onChange={(e) => setTextareaShowCount(e.target.checked)}
                     />
-                    Show Character Count
-                  </label>
+                    {t("Show Character Count")}</label>
 
                   <label className="checkbox-label">
                     <input
@@ -1352,8 +1078,8 @@ export default function App() {
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div className="form-demo-stack">
                     <Textarea
-                      label="Deskripsi Proyek"
-                      placeholder="Tuliskan gambaran ringkas mengenai arsitektur sistem Anda..."
+                      label={t("Deskripsi Proyek")}
+                      placeholder={t("Tuliskan gambaran ringkas mengenai arsitektur sistem Anda...")}
                       value={textareaVal}
                       onChange={(e) => setTextareaVal(e.target.value)}
                       size={textareaSize}
@@ -1362,7 +1088,7 @@ export default function App() {
                       resize={textareaResize}
                       maxLength={180}
                       rows={4}
-                      helperText="Gunakan teks yang padat dan informatif."
+                      helperText={t("Gunakan teks yang padat dan informatif.")}
                       required
                     />
                   </div>
@@ -1394,20 +1120,19 @@ export default function App() {
         {/* ================= SELECT ================= */}
         {activeTab === "select" && (
           <div>
-            <div className="breadcrumb">Components / Forms & Inputs / Select</div>
+            <div className="breadcrumb">{t("Components / Forms & Inputs / Select")}</div>
             <header className="page-header">
               <h1 className="page-title">Select</h1>
               <p className="page-desc">
-                Pilihan dropdown bersih dengan chevron rotasi yang terkalibrasi presisi dan dukungan native/custom option.
-              </p>
+                {t("Pilihan dropdown bersih dengan chevron rotasi yang terkalibrasi presisi dan dukungan native/custom option.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={selectSize}
@@ -1425,24 +1150,23 @@ export default function App() {
                       checked={selectHasError}
                       onChange={(e) => setSelectHasError(e.target.checked)}
                     />
-                    Error State
-                  </label>
+                    {t("Error State")}</label>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div className="form-demo-stack">
                     <Select
-                      label="Negara Asal Server"
+                      label={t("Negara Asal Server")}
                       value={selectVal}
                       onChange={(e) => setSelectVal(e.target.value)}
                       size={selectSize}
-                      error={selectHasError ? "Pilihan wilayah server wajib ditentukan." : undefined}
-                      helperText={!selectHasError ? "Data center terdekat akan dipilih untuk meminimalkan latensi." : undefined}
+                      error={selectHasError ? t("Pilihan wilayah server wajib ditentukan.") : undefined}
+                      helperText={!selectHasError ? t("Data center terdekat akan dipilih untuk meminimalkan latensi.") : undefined}
                       options={[
-                        { label: "🇮🇩 Indonesia (Jakarta - ap-southeast-3)", value: "id" },
-                        { label: "🇸🇬 Singapore (ap-southeast-1)", value: "sg" },
-                        { label: "🇯🇵 Japan (Tokyo - ap-northeast-1)", value: "jp" },
-                        { label: "🇺🇸 United States (Oregon - us-west-2)", value: "us" },
+                        { label: t("🇮🇩 Indonesia (Jakarta - ap-southeast-3)"), value: "id" },
+                        { label: t("🇸🇬 Singapore (ap-southeast-1)"), value: "sg" },
+                        { label: t("🇯🇵 Japan (Tokyo - ap-northeast-1)"), value: "jp" },
+                        { label: t("🇺🇸 United States (Oregon - us-west-2)"), value: "us" },
                       ]}
                       required
                     />
@@ -1475,20 +1199,19 @@ export default function App() {
         {/* ================= SWITCH ================= */}
         {activeTab === "switch" && (
           <div>
-            <div className="breadcrumb">Components / Forms & Inputs / Switch</div>
+            <div className="breadcrumb">{t("Components / Forms & Inputs / Switch")}</div>
             <header className="page-header">
               <h1 className="page-title">Switch / Toggle</h1>
               <p className="page-desc">
-                Saklar toggle taktil dengan animasi pergeseran pegas yang mulus untuk mengatur preferensi pengguna.
-              </p>
+                {t("Saklar toggle taktil dengan animasi pergeseran pegas yang mulus untuk mengatur preferensi pengguna.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={switchSize}
@@ -1513,8 +1236,8 @@ export default function App() {
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div className="form-demo-stack" style={{ gap: "1.5rem" }}>
                     <Switch
-                      label="Autentikasi Dua Faktor (2FA)"
-                      description="Tambahkan lapisan proteksi login menggunakan kode OTP aplikasi autentikator."
+                      label={t("Autentikasi Dua Faktor (2FA)")}
+                      description={t("Tambahkan lapisan proteksi login menggunakan kode OTP aplikasi autentikator.")}
                       checked={switch1}
                       onChange={setSwitch1}
                       size={switchSize}
@@ -1522,8 +1245,8 @@ export default function App() {
                     />
 
                     <Switch
-                      label="Mode Pemeliharaan Otomatis"
-                      description="Jalankan pencadangan snapshot basis data mingguan setiap hari Minggu dini hari."
+                      label={t("Mode Pemeliharaan Otomatis")}
+                      description={t("Jalankan pencadangan snapshot basis data mingguan setiap hari Minggu dini hari.")}
                       checked={switch2}
                       onChange={setSwitch2}
                       size={switchSize}
@@ -1531,8 +1254,8 @@ export default function App() {
                     />
 
                     <Switch
-                      label="Akses Superuser (Terkunci)"
-                      description="Pengaturan ini dikelola secara terpusat oleh administrator organisasi."
+                      label={t("Akses Superuser (Terkunci)")}
+                      description={t("Pengaturan ini dikelola secara terpusat oleh administrator organisasi.")}
                       checked={false}
                       disabled
                       size={switchSize}
@@ -1563,20 +1286,19 @@ export default function App() {
         {/* ================= CHECKBOX ================= */}
         {activeTab === "checkbox" && (
           <div>
-            <div className="breadcrumb">Components / Forms & Inputs / Checkbox</div>
+            <div className="breadcrumb">{t("Components / Forms & Inputs / Checkbox")}</div>
             <header className="page-header">
               <h1 className="page-title">Checkbox</h1>
               <p className="page-desc">
-                Kotak centang elegan dengan status checked, unchecked, dan indeterminate untuk pemilihan item tunggal atau massal.
-              </p>
+                {t("Kotak centang elegan dengan status checked, unchecked, dan indeterminate untuk pemilihan item tunggal atau massal.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={cbSize}
@@ -1594,15 +1316,14 @@ export default function App() {
                       checked={cbIndet}
                       onChange={(e) => setCbIndet(e.target.checked)}
                     />
-                    Parent Indeterminate
-                  </label>
+                    {t("Parent Indeterminate")}</label>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div className="form-demo-stack" style={{ gap: "1.25rem" }}>
                     <Checkbox
-                      label="Pilih Semua Komponen Sistem"
-                      description="Pembaruan otomatis akan disinkronkan ke seluruh repositori."
+                      label={t("Pilih Semua Komponen Sistem")}
+                      description={t("Pembaruan otomatis akan disinkronkan ke seluruh repositori.")}
                       checked={cb1 && cb2}
                       indeterminate={cbIndet}
                       size={cbSize}
@@ -1616,7 +1337,7 @@ export default function App() {
 
                     <div style={{ paddingLeft: "1.75rem", display: "flex", flexDirection: "column", gap: "0.85rem" }}>
                       <Checkbox
-                        label="Modul Autentikasi & Session"
+                        label={t("Modul Autentikasi & Session")}
                         checked={cb1}
                         size={cbSize}
                         onChange={(e) => {
@@ -1625,7 +1346,7 @@ export default function App() {
                         }}
                       />
                       <Checkbox
-                        label="Telemetry & Analytics Pipeline"
+                        label={t("Telemetry & Analytics Pipeline")}
                         checked={cb2}
                         size={cbSize}
                         onChange={(e) => {
@@ -1659,32 +1380,31 @@ export default function App() {
         {/* ================= RADIO ================= */}
         {activeTab === "radio" && (
           <div>
-            <div className="breadcrumb">Components / Forms & Inputs / Radio</div>
+            <div className="breadcrumb">{t("Components / Forms & Inputs / Radio")}</div>
             <header className="page-header">
               <h1 className="page-title">Radio & RadioGroup</h1>
               <p className="page-desc">
-                Komponen pemilihan opsi tunggal yang saling eksklusif dengan varian tombol standar dan kartu pilihan interaktif.
-              </p>
+                {t("Komponen pemilihan opsi tunggal yang saling eksklusif dengan varian tombol standar dan kartu pilihan interaktif.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Variant:</label>
+                    <label>{t("Variant:")}</label>
                     <select
                       className="select-control"
                       value={radioVariant}
                       onChange={(e) => setRadioVariant(e.target.value as any)}
                     >
-                      <option value="card">card (Kartu Interaktif)</option>
-                      <option value="default">default (Standar)</option>
+                      <option value="card">{t("card (Kartu Interaktif)")}</option>
+                      <option value="default">{t("default (Standar)")}</option>
                     </select>
                   </div>
 
                   <div className="tool-group">
-                    <label>Orientation:</label>
+                    <label>{t("Orientation:")}</label>
                     <select
                       className="select-control"
                       value={radioOrientation}
@@ -1707,18 +1427,18 @@ export default function App() {
                     >
                       <Radio
                         value="starter"
-                        label="Starter Plan"
-                        description="Rp 0 / bln • Cocok untuk eksplorasi dan prototipe lokal."
+                        label={t("Starter Plan")}
+                        description={t("Rp 0 / bln • Cocok untuk eksplorasi dan prototipe lokal.")}
                       />
                       <Radio
                         value="pro"
-                        label="Professional Cluster"
-                        description="Rp 149.000 / bln • Akses penuh ke seluruh komponen & prioritas update."
+                        label={t("Professional Cluster")}
+                        description={t("Rp 149.000 / bln • Akses penuh ke seluruh komponen & prioritas update.")}
                       />
                       <Radio
                         value="enterprise"
-                        label="Enterprise Grade"
-                        description="Kustom • SLA 99.99% dengan dukungan teknis dedicated 24/7."
+                        label={t("Enterprise Grade")}
+                        description={t("Kustom • SLA 99.99% dengan dukungan teknis dedicated 24/7.")}
                       />
                     </RadioGroup>
                   </div>
@@ -1750,26 +1470,25 @@ export default function App() {
         {/* ================= FILTER CHIP ================= */}
         {activeTab === "filterchip" && (
           <div>
-            <div className="breadcrumb">Components / Filter & Date / FilterChip</div>
+            <div className="breadcrumb">{t("Components / Filter & Date / FilterChip")}</div>
             <header className="page-header">
               <h1 className="page-title">Filter Chips</h1>
               <p className="page-desc">
-                Pill interaktif untuk menyaring katalog data dengan dukungan counter item, badge status, dan tombol hapus instan.
-              </p>
+                {t("Pill interaktif untuk menyaring katalog data dengan dukungan counter item, badge status, dan tombol hapus instan.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Multi-Select Filtering</h2>
+              <h2 className="section-heading">{t("Multi-Select Filtering")}</h2>
               <div className="preview-box">
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div className="demo-chips-wrap">
                     <FilterChip
-                      label="Semua Status"
+                      label={t("Semua Status")}
                       active={activeFilters.length === 0}
                       onClick={() => setActiveFilters([])}
                     />
                     <FilterChip
-                      label="Design Tokens"
+                      label={t("Design Tokens")}
                       count={24}
                       active={activeFilters.includes("design")}
                       onClick={() => toggleFilter("design")}
@@ -1783,14 +1502,14 @@ export default function App() {
                       onClear={() => toggleFilter("typescript")}
                     />
                     <FilterChip
-                      label="Production Ready"
+                      label={t("Production Ready")}
                       count={16}
                       active={activeFilters.includes("ready")}
                       onClick={() => toggleFilter("ready")}
                       onClear={() => toggleFilter("ready")}
                     />
                     <FilterChip
-                      label="React 19 Verified"
+                      label={t("React 19 Verified")}
                       active={activeFilters.includes("r19")}
                       onClick={() => toggleFilter("r19")}
                       onClear={() => toggleFilter("r19")}
@@ -1828,20 +1547,19 @@ export default function App() {
         {/* ================= DATE PICKER ================= */}
         {activeTab === "datepicker" && (
           <div>
-            <div className="breadcrumb">Components / Filter & Date / DatePicker</div>
+            <div className="breadcrumb">{t("Components / Filter & Date / DatePicker")}</div>
             <header className="page-header">
               <h1 className="page-title">Date Picker</h1>
               <p className="page-desc">
-                Input penanggalan modern dengan custom popup kalender tanpa popup default browser, navigasi cepat bulan & tahun, dan tombol pintasan tanggal.
-              </p>
+                {t("Input penanggalan modern dengan custom popup kalender tanpa popup default browser, navigasi cepat bulan & tahun, dan tombol pintasan tanggal.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={dateSize}
@@ -1859,8 +1577,7 @@ export default function App() {
                       checked={dateShowPresets}
                       onChange={(e) => setDateShowPresets(e.target.checked)}
                     />
-                    Show Quick Presets
-                  </label>
+                    {t("Show Quick Presets")}</label>
 
                   <label className="checkbox-label">
                     <input
@@ -1876,8 +1593,7 @@ export default function App() {
                       checked={disableWeekend}
                       onChange={(e) => setDisableWeekend(e.target.checked)}
                     />
-                    isDateDisabled: akhir pekan
-                  </label>
+                    {t("isDateDisabled: akhir pekan")}</label>
 
                   <label className="checkbox-label">
                     <input
@@ -1885,8 +1601,7 @@ export default function App() {
                       checked={limitMonth}
                       onChange={(e) => setLimitMonth(e.target.checked)}
                     />
-                    minDate / maxDate: Okt 2026
-                  </label>
+                    {t("minDate / maxDate: Okt 2026")}</label>
                   <label className="checkbox-label">
                     <input
                       type="checkbox"
@@ -1901,14 +1616,13 @@ export default function App() {
                       checked={dateCustomFormat}
                       onChange={(e) => setDateCustomFormat(e.target.checked)}
                     />
-                    formatDisplay: tanggal panjang
-                  </label>
+                    {t("formatDisplay: tanggal panjang")}</label>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div className="form-demo-stack">
                     <DatePicker
-                      label="Tanggal Peluncuran Fitur"
+                      label={t("Tanggal Peluncuran Fitur")}
                       value={dateVal}
                       onChange={setDateVal}
                       size={dateSize}
@@ -1919,7 +1633,7 @@ export default function App() {
                       maxDate={maxDateLimit}
                       isClearable={dateClearable}
                       formatDisplay={dateCustomFormat ? longDate : undefined}
-                      helperText="Klik input untuk membuka kalender kustom."
+                      helperText={t("Klik input untuk membuka kalender kustom.")}
                       required
                     />
                   </div>
@@ -1948,20 +1662,19 @@ export default function App() {
         {/* ================= TIME PICKER ================= */}
         {activeTab === "timepicker" && (
           <div>
-            <div className="breadcrumb">Components / Filter & Date / TimePicker</div>
+            <div className="breadcrumb">{t("Components / Filter & Date / TimePicker")}</div>
             <header className="page-header">
               <h1 className="page-title">Time Picker</h1>
               <p className="page-desc">
-                Pemilih waktu kustom dengan popup jam dan menit scrollable, tampilan digital interaktif, tanpa menggunakan picker bawaan browser.
-              </p>
+                {t("Pemilih waktu kustom dengan popup jam dan menit scrollable, tampilan digital interaktif, tanpa menggunakan picker bawaan browser.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={timeSize}
@@ -1999,13 +1712,13 @@ export default function App() {
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div className="form-demo-stack">
                     <TimePicker
-                      label="Jadwal Eksekusi Batch Job"
+                      label={t("Jadwal Eksekusi Batch Job")}
                       value={timeVal}
                       onChange={setTimeVal}
                       size={timeSize}
                       use12Hours={timeUse12}
                       minuteStep={timeStep}
-                      helperText="Klik untuk memilih jam dan menit secara kustom tanpa picker bawaan browser."
+                      helperText={t("Klik untuk memilih jam dan menit secara kustom tanpa picker bawaan browser.")}
                       required
                     />
                   </div>
@@ -2034,20 +1747,19 @@ export default function App() {
         {/* ================= DATE TIME PICKER ================= */}
         {activeTab === "datetimepicker" && (
           <div>
-            <div className="breadcrumb">Components / Filter & Date / DateTimePicker</div>
+            <div className="breadcrumb">{t("Components / Filter & Date / DateTimePicker")}</div>
             <header className="page-header">
               <h1 className="page-title">DateTime Picker</h1>
               <p className="page-desc">
-                Solusi terpadu penanggalan & waktu: menggabungkan kalender kustom dan pemilih waktu dual-column dalam satu popover interaktif.
-              </p>
+                {t("Solusi terpadu penanggalan & waktu: menggabungkan kalender kustom dan pemilih waktu dual-column dalam satu popover interaktif.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={dateTimeSize}
@@ -2081,8 +1793,7 @@ export default function App() {
                       checked={disableWeekend}
                       onChange={(e) => setDisableWeekend(e.target.checked)}
                     />
-                    isDateDisabled: akhir pekan
-                  </label>
+                    {t("isDateDisabled: akhir pekan")}</label>
 
                   <label className="checkbox-label">
                     <input
@@ -2090,14 +1801,13 @@ export default function App() {
                       checked={limitMonth}
                       onChange={(e) => setLimitMonth(e.target.checked)}
                     />
-                    minDate / maxDate: Okt 2026
-                  </label>
+                    {t("minDate / maxDate: Okt 2026")}</label>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div className="form-demo-stack">
                     <DateTimePicker
-                      label="Jadwal Publikasi Konten (Tanggal & Jam)"
+                      label={t("Jadwal Publikasi Konten (Tanggal & Jam)")}
                       value={dateTimeVal}
                       onChange={setDateTimeVal}
                       size={dateTimeSize}
@@ -2106,7 +1816,7 @@ export default function App() {
                       isDateDisabled={disableWeekend ? isWeekend : undefined}
                       minDate={minDateLimit}
                       maxDate={maxDateLimit}
-                      helperText="Pilih tanggal di panel kiri dan jam/menit di panel kanan popover."
+                      helperText={t("Pilih tanggal di panel kiri dan jam/menit di panel kanan popover.")}
                       required
                     />
                   </div>
@@ -2135,16 +1845,15 @@ export default function App() {
         {/* ================= DATE RANGE PICKER ================= */}
         {activeTab === "daterangepicker" && (
           <div>
-            <div className="breadcrumb">Components / Filter & Date / DateRangePicker</div>
+            <div className="breadcrumb">{t("Components / Filter & Date / DateRangePicker")}</div>
             <header className="page-header">
               <h1 className="page-title">Date Range Picker</h1>
               <p className="page-desc">
-                Seleksi rentang tanggal awal dan akhir (Start - End) dengan kalender range kustom, hover preview, dan kalkulasi otomatis total durasi hari.
-              </p>
+                {t("Seleksi rentang tanggal awal dan akhir (Start - End) dengan kalender range kustom, hover preview, dan kalkulasi otomatis total durasi hari.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Date Range Playground</h2>
+              <h2 className="section-heading">{t("Date Range Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <label className="checkbox-label">
@@ -2153,8 +1862,7 @@ export default function App() {
                       checked={weekStartMonday}
                       onChange={(e) => setWeekStartMonday(e.target.checked)}
                     />
-                    firstDayOfWeek = 1 (Senin)
-                  </label>
+                    {t("firstDayOfWeek = 1 (Senin)")}</label>
 
                   <label className="checkbox-label">
                     <input
@@ -2162,14 +1870,13 @@ export default function App() {
                       checked={limitMonth}
                       onChange={(e) => setLimitMonth(e.target.checked)}
                     />
-                    minDate / maxDate: Okt 2026
-                  </label>
+                    {t("minDate / maxDate: Okt 2026")}</label>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
                   <div style={{ width: "100%", maxWidth: "480px" }}>
                     <DateRangePicker
-                      label="Filter Periode Analitik"
+                      label={t("Filter Periode Analitik")}
                       value={dateRange}
                       onChange={setDateRange}
                       firstDayOfWeek={firstDayOfWeek}
@@ -2202,16 +1909,15 @@ export default function App() {
         {/* ================= CALENDAR (STANDALONE) ================= */}
         {activeTab === "calendar" && (
           <div>
-            <div className="breadcrumb">Components / Filter & Date / Calendar</div>
+            <div className="breadcrumb">{t("Components / Filter & Date / Calendar")}</div>
             <header className="page-header">
               <h1 className="page-title">Calendar</h1>
               <p className="page-desc">
-                Komponen kalender mandiri (inline) dengan mode single & range, seleksi cepat bulan/tahun, dan styling token Skrewww yang elegan.
-              </p>
+                {t("Komponen kalender mandiri (inline) dengan mode single & range, seleksi cepat bulan/tahun, dan styling token Skrewww yang elegan.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Inline Calendar Playground</h2>
+              <h2 className="section-heading">{t("Inline Calendar Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <label className="checkbox-label">
@@ -2220,16 +1926,14 @@ export default function App() {
                       checked={weekStartMonday}
                       onChange={(e) => setWeekStartMonday(e.target.checked)}
                     />
-                    firstDayOfWeek = 1 (Senin)
-                  </label>
+                    {t("firstDayOfWeek = 1 (Senin)")}</label>
                   <label className="checkbox-label">
                     <input
                       type="checkbox"
                       checked={disableWeekend}
                       onChange={(e) => setDisableWeekend(e.target.checked)}
                     />
-                    isDateDisabled: akhir pekan
-                  </label>
+                    {t("isDateDisabled: akhir pekan")}</label>
 
                   <label className="checkbox-label">
                     <input
@@ -2237,10 +1941,9 @@ export default function App() {
                       checked={limitMonth}
                       onChange={(e) => setLimitMonth(e.target.checked)}
                     />
-                    minDate / maxDate: Okt 2026
-                  </label>
+                    {t("minDate / maxDate: Okt 2026")}</label>
                   <div className="tool-group">
-                    <label>mode:</label>
+                    <label>{t("mode:")}</label>
                     <select
                       className="select-control"
                       value={calMode}
@@ -2269,13 +1972,13 @@ export default function App() {
                       onClear={() => (calMode === "range" ? setCalRange({ startDate: "", endDate: "" }) : setCalendarVal(""))}
                     />
                     <div style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
-                      Tanggal terpilih:{" "}
+                      {t("Tanggal terpilih:")}{" "}
                       <strong style={{ color: "var(--ui-primary-text)" }}>
                         {calMode === "range"
                           ? calRange.startDate && calRange.endDate
                             ? `${calRange.startDate} → ${calRange.endDate}`
-                            : "Belum ada"
-                          : calendarVal || "Belum ada"}
+                            : t("Belum ada")
+                          : calendarVal || t("Belum ada")}
                       </strong>
                     </div>
                   </div>
@@ -2302,20 +2005,19 @@ export default function App() {
         {/* ================= BUTTON ================= */}
         {activeTab === "button" && (
           <div>
-            <div className="breadcrumb">Components / Actions / Button</div>
+            <div className="breadcrumb">{t("Components / Actions / Button")}</div>
             <header className="page-header">
               <h1 className="page-title">Button</h1>
               <p className="page-desc">
-                Pemicu interaksi pengguna dengan status loading, ikon, dan varian yang terkalibrasi secara presisi.
-              </p>
+                {t("Pemicu interaksi pengguna dengan status loading, ikon, dan varian yang terkalibrasi secara presisi.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Variant:</label>
+                    <label>{t("Variant:")}</label>
                     <select
                       className="select-control"
                       value={btnVariant}
@@ -2325,11 +2027,12 @@ export default function App() {
                       <option value="secondary">secondary</option>
                       <option value="outline">outline</option>
                       <option value="ghost">ghost</option>
+                      <option value="danger">danger</option>
                     </select>
                   </div>
 
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={btnSize}
@@ -2369,7 +2072,7 @@ export default function App() {
                   </label>
 
                   <div className="tool-group">
-                    <label>Text:</label>
+                    <label>{t("Text:")}</label>
                     <input
                       type="text"
                       className="select-control"
@@ -2404,13 +2107,13 @@ export default function App() {
             </div>
 
             <div className="section-block">
-              <h2 className="section-heading">All Variants</h2>
+              <h2 className="section-heading">{t("All Variants")}</h2>
               <div className="preview-box">
                 <div className="preview-canvas" style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-                  <Button variant="primary">Primary Action</Button>
-                  <Button variant="secondary">Secondary Action</Button>
-                  <Button variant="outline">Outline</Button>
-                  <Button variant="ghost">Ghost</Button>
+                  <Button variant="primary">{t("Primary Action")}</Button>
+                  <Button variant="secondary">{t("Secondary Action")}</Button>
+                  <Button variant="outline">{t("Outline")}</Button>
+                  <Button variant="ghost">{t("Ghost")}</Button>
                 </div>
               </div>
             </div>
@@ -2454,27 +2157,30 @@ export default function App() {
         {activeTab === "countdown" && <CountdownPage />}
         {activeTab === "command" && <CommandPage />}
         {activeTab === "navbar" && <NavbarPage />}
+        {activeTab === "contextmenu" && <ContextMenuPage />}
+        {activeTab === "alertdialog" && <AlertDialogPage />}
+        {activeTab === "menubar" && <MenubarPage />}
+        {activeTab === "megamenu" && <MegaMenuPage />}
+        {activeTab === "field" && <FieldPage />}
+        {activeTab === "colorpicker" && <ColorPickerPage />}
         {activeTab === "sidebar" && <SidebarPage />}
 
         {/* ================= TABLE ================= */}
         {activeTab === "table" && (
           <div>
-            <div className="breadcrumb">Components / Data Display / Table</div>
+            <div className="breadcrumb">{t("Components / Data Display / Table")}</div>
             <header className="page-header">
               <h1 className="page-title">Table</h1>
               <p className="page-desc">
-                Tabel data berbasis TanStack Table: sorting, pencarian, pagination, dan pemilihan baris. Kolom
-                didefinisikan dengan <code>ColumnDef</code> TanStack, jadi semua fitur kolom (accessor, cell, header
-                kustom) tersedia.
-              </p>
+                {t("Tabel data berbasis TanStack Table: sorting, pencarian, pagination, dan pemilihan baris. Kolom didefinisikan dengan")}{" "}<code>ColumnDef</code> {t("TanStack, jadi semua fitur kolom (accessor, cell, header kustom) tersedia.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select className="select-control" value={tblSize} onChange={(e) => setTblSize(e.target.value as any)}>
                       <option value="sm">sm</option>
                       <option value="md">md</option>
@@ -2510,19 +2216,33 @@ export default function App() {
                     stickyHeader
                   </label>
                   <label className="checkbox-label">
+                    <input type="checkbox" checked={tblResizable} onChange={(e) => setTblResizable(e.target.checked)} />
+                    resizableColumns
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblStickyCol} onChange={(e) => setTblStickyCol(e.target.checked)} />
+                    stickyFirstColumn
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblExpand} onChange={(e) => { setTblExpand(e.target.checked); if (e.target.checked) setTblVirtual(false); }} />
+                    renderSubRow
+                  </label>
+                  <label className="checkbox-label">
+                    <input type="checkbox" checked={tblVirtual} onChange={(e) => { setTblVirtual(e.target.checked); if (e.target.checked) { setTblExpand(false); setTblPagination(false); } }} />
+                    {t("virtualize (500 baris)")}</label>
+                  <label className="checkbox-label">
                     <input type="checkbox" checked={tblLoading} onChange={(e) => setTblLoading(e.target.checked)} />
                     isLoading
                   </label>
                   <label className="checkbox-label">
                     <input type="checkbox" checked={tblEmpty} onChange={(e) => setTblEmpty(e.target.checked)} />
-                    data kosong
-                  </label>
+                    {t("data kosong")}</label>
                 </div>
 
                 <div className="preview-canvas" style={{ display: "block" }}>
                   <Table
-                    data={tblEmpty ? [] : DEMO_USERS}
-                    columns={DEMO_COLUMNS}
+                    data={tblEmpty ? [] : tblVirtual ? BIG_USERS : DEMO_USERS}
+                    columns={demoColumns}
                     size={tblSize}
                     selectable={tblSelectable}
                     searchable={tblSearchable}
@@ -2534,13 +2254,18 @@ export default function App() {
                     bordered={tblBordered}
                     stickyHeader={tblSticky}
                     isLoading={tblLoading}
+                    resizableColumns={tblResizable}
+                    stickyFirstColumn={tblStickyCol}
+                    virtualize={tblVirtual}
+                    height={320}
+                    renderSubRow={tblExpand ? (u) => <p style={{ margin: 0, fontSize: 13 }}><strong>{u.name}</strong> · {u.email} · {t("Bergabung")} {u.joined}</p> : undefined}
                     getRowId={(row) => String(row.id)}
                     onSelectionChange={setTblSelected}
-                    caption="Daftar pengguna"
+                    caption={t("Daftar pengguna")}
                   />
                   {tblSelectable && (
                     <p style={{ marginTop: "0.75rem", fontSize: "0.8125rem", opacity: 0.7 }}>
-                      Terpilih: {tblSelected.length ? tblSelected.map((u) => u.name).join(", ") : "—"}
+                      {t("Terpilih:")}{" "}{tblSelected.length ? tblSelected.map((u) => u.name).join(", ") : "—"}
                     </p>
                   )}
                 </div>
@@ -2561,7 +2286,7 @@ const columns = [
   data={users}
   columns={columns}
   size="${tblSize}"${tblSelectable ? "\n  selectable" : ""}${tblSearchable ? "\n  searchable" : ""}${tblPagination ? "\n  pagination\n  pageSize={5}\n  pageSizeOptions={[5, 10, 20]}" : ""}${tblStriped ? "\n  striped" : ""}${!tblHoverable ? "\n  hoverable={false}" : ""}${tblBordered ? "\n  bordered" : ""}${tblSticky ? "\n  stickyHeader" : ""}${tblLoading ? "\n  isLoading" : ""}
-  getRowId={(row) => String(row.id)}
+  getRowId={(row) => String(row.id)}${tblResizable ? "\n  resizableColumns" : ""}${tblStickyCol ? "\n  stickyFirstColumn" : ""}${tblExpand ? "\n  renderSubRow={(user) => <UserDetail user={user} />}" : ""}${tblVirtual ? "\n  virtualize\n  height={320}\n  rowHeight={44}" : ""}
 />`}
                   language="tsx"
                 />
@@ -2575,20 +2300,19 @@ const columns = [
         {/* ================= BADGE ================= */}
         {activeTab === "badge" && (
           <div>
-            <div className="breadcrumb">Components / Data Display / Badge</div>
+            <div className="breadcrumb">{t("Components / Data Display / Badge")}</div>
             <header className="page-header">
               <h1 className="page-title">Badge</h1>
               <p className="page-desc">
-                Label status ringkas dan elegan untuk menandai status akun, tag kategori, atau notifikasi.
-              </p>
+                {t("Label status ringkas dan elegan untuk menandai status akun, tag kategori, atau notifikasi.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Variant:</label>
+                    <label>{t("Variant:")}</label>
                     <select
                       className="select-control"
                       value={badgeVariant}
@@ -2605,7 +2329,7 @@ const columns = [
                   </div>
 
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={badgeSize}
@@ -2623,8 +2347,7 @@ const columns = [
                       checked={badgeDot}
                       onChange={(e) => setBadgeDot(e.target.checked)}
                     />
-                    Status Dot
-                  </label>
+                    {t("Status Dot")}</label>
 
                   <label className="checkbox-label">
                     <input
@@ -2633,8 +2356,7 @@ const columns = [
                       disabled={!badgeDot}
                       onChange={(e) => setBadgePing(e.target.checked)}
                     />
-                    Pulsing Ping
-                  </label>
+                    {t("Pulsing Ping")}</label>
 
                   <label className="checkbox-label">
                     <input
@@ -2655,7 +2377,7 @@ const columns = [
                   </label>
 
                   <div className="tool-group">
-                    <label>Text:</label>
+                    <label>{t("Text:")}</label>
                     <input
                       type="text"
                       className="select-control"
@@ -2669,8 +2391,7 @@ const columns = [
                 <div className="preview-canvas">
                   {badgeRemoved ? (
                     <Button variant="secondary" size="sm" onClick={() => setBadgeRemoved(false)}>
-                      Tampilkan lagi
-                    </Button>
+                      {t("Tampilkan lagi")}</Button>
                   ) : (
                     <Badge
                       variant={badgeVariant}
@@ -2686,7 +2407,7 @@ const columns = [
                       }
                       onRemove={badgeRemovable ? () => setBadgeRemoved(true) : undefined}
                     >
-                      {badgeText}
+                      {badgeText === "Feature Ready" ? t("Feature Ready") : badgeText}
                     </Badge>
                   )}
                 </div>
@@ -2703,14 +2424,14 @@ const columns = [
             </div>
 
             <div className="section-block">
-              <h2 className="section-heading">Status Presets</h2>
+              <h2 className="section-heading">{t("Status Presets")}</h2>
               <div className="preview-box">
                 <div className="preview-canvas" style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-                  <Badge variant="default" dot>Offline</Badge>
-                  <Badge variant="primary" dot ping>In Progress</Badge>
-                  <Badge variant="success" dot>Live System</Badge>
-                  <Badge variant="warning" dot>Needs Review</Badge>
-                  <Badge variant="danger" dot>High Priority</Badge>
+                  <Badge variant="default" dot>{t("Offline")}</Badge>
+                  <Badge variant="primary" dot ping>{t("In Progress")}</Badge>
+                  <Badge variant="success" dot>{t("Live System")}</Badge>
+                  <Badge variant="warning" dot>{t("Needs Review")}</Badge>
+                  <Badge variant="danger" dot>{t("High Priority")}</Badge>
                   <Badge variant="outline">v2.4.0-beta</Badge>
                 </div>
               </div>
@@ -2723,20 +2444,19 @@ const columns = [
         {/* ================= CARD ================= */}
         {activeTab === "card" && (
           <div>
-            <div className="breadcrumb">Components / Layout / Card</div>
+            <div className="breadcrumb">{t("Components / Layout / Card")}</div>
             <header className="page-header">
               <h1 className="page-title">Card</h1>
               <p className="page-desc">
-                Wadah konten modular dengan struktur terpisah: Header, Title, Description, Content, dan Footer.
-              </p>
+                {t("Wadah konten modular dengan struktur terpisah: Header, Title, Description, Content, dan Footer.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Variant:</label>
+                    <label>{t("Variant:")}</label>
                     <select
                       className="select-control"
                       value={cardVariant}
@@ -2754,8 +2474,7 @@ const columns = [
                       checked={cardHoverable}
                       onChange={(e) => setCardHoverable(e.target.checked)}
                     />
-                    hoverable (elevate on hover)
-                  </label>
+                    {t("hoverable (elevate on hover)")}</label>
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2rem" }}>
@@ -2763,26 +2482,25 @@ const columns = [
                     <Card variant={cardVariant} hoverable={cardHoverable}>
                       <CardHeader>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                          <CardTitle>Enterprise Analytics</CardTitle>
-                          <Badge variant="success" dot>Active</Badge>
+                          <CardTitle>{t("Enterprise Analytics")}</CardTitle>
+                          <Badge variant="success" dot>{t("Active")}</Badge>
                         </div>
                         <CardDescription>
-                          Real-time telemetry and throughput reports for your cluster.
-                        </CardDescription>
+                          {t("Real-time telemetry and throughput reports for your cluster.")}</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.5rem" }}>
-                          <span style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>Uptime</span>
+                          <span style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>{t("Uptime")}</span>
                           <span style={{ fontWeight: 700 }}>99.98%</span>
                         </div>
                         <div style={{ display: "flex", justifyContent: "space-between" }}>
-                          <span style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>API Latency</span>
+                          <span style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>{t("API Latency")}</span>
                           <span style={{ fontWeight: 700, color: "var(--ui-primary-text)" }}>24ms</span>
                         </div>
                       </CardContent>
                       <CardFooter>
-                        <Button variant="outline" size="sm">Download Log</Button>
-                        <Button variant="primary" size="sm">Manage Cluster</Button>
+                        <Button variant="outline" size="sm">{t("Download Log")}</Button>
+                        <Button variant="primary" size="sm">{t("Manage Cluster")}</Button>
                       </CardFooter>
                     </Card>
                   </div>
@@ -2815,16 +2533,15 @@ const columns = [
         {/* ================= ACCORDION & COLLAPSE ================= */}
         {(activeTab === "accordion" || activeTab === "collapse") && (
           <div>
-            <div className="breadcrumb">Components / Disclosure / {activeTab === "collapse" ? "Collapse" : "Accordion"}</div>
+            <div className="breadcrumb">{t("Components / Disclosure /")}{" "}{activeTab === "collapse" ? t("Collapse") : "Accordion"}</div>
             <header className="page-header">
               <h1 className="page-title">{activeTab === "collapse" ? "Collapse & Accordion" : "Accordion"}</h1>
               <p className="page-desc">
-                Panel pembuka/penutup interaktif dengan animasi halus, ikon chevron rotasi, dan aksesibilitas keyboard WAI-ARIA.
-              </p>
+                {t("Panel pembuka/penutup interaktif dengan animasi halus, ikon chevron rotasi, dan aksesibilitas keyboard WAI-ARIA.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Single Open (FAQ Pattern)</h2>
+              <h2 className="section-heading">{t("Single Open (FAQ Pattern)")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <label className="checkbox-label">
@@ -2841,24 +2558,21 @@ const columns = [
                   <div style={{ maxWidth: "600px", width: "100%" }}>
                     <Accordion type="single" collapsible={accCollapsible} defaultValue="item-1">
                       <AccordionItem value="item-1">
-                        <AccordionTrigger>Bagaimana cara menginstal library ini?</AccordionTrigger>
+                        <AccordionTrigger>{t("Bagaimana cara menginstal library ini?")}</AccordionTrigger>
                         <AccordionContent>
-                          Jalankan <code>pnpm add @pradnyakuswara/ui</code> di direktori proyek Anda. Jangan lupa untuk mengimpor file CSS <code>@pradnyakuswara/ui/styles.css</code> di entry file utama.
-                        </AccordionContent>
+                          {t("Jalankan")}{" "}<code>pnpm add @pradnyakuswara/ui</code> {t("di direktori proyek Anda. Jangan lupa untuk mengimpor file CSS")}{" "}<code>@pradnyakuswara/ui/styles.css</code> {t("di entry file utama.")}</AccordionContent>
                       </AccordionItem>
 
                       <AccordionItem value="item-2">
-                        <AccordionTrigger>Apakah mendukung Server Components (RSC)?</AccordionTrigger>
+                        <AccordionTrigger>{t("Apakah mendukung Server Components (RSC)?")}</AccordionTrigger>
                         <AccordionContent>
-                          Ya, komponen murni presentation seperti Badge, Card, dan Kbd bekerja sempurna di React Server Components. Komponen interaktif memiliki directive client-side.
-                        </AccordionContent>
+                          {t("Ya, komponen murni presentation seperti Badge, Card, dan Kbd bekerja sempurna di React Server Components. Komponen interaktif memiliki directive client-side.")}</AccordionContent>
                       </AccordionItem>
 
                       <AccordionItem value="item-3">
-                        <AccordionTrigger>Bagaimana dengan kustomisasi CSS?</AccordionTrigger>
+                        <AccordionTrigger>{t("Bagaimana dengan kustomisasi CSS?")}</AccordionTrigger>
                         <AccordionContent>
-                          Setiap komponen mengekspos prop <code>className</code> dan mendukung token CSS Variables standar untuk kemudahan theming tanpa lock-in vendor.
-                        </AccordionContent>
+                          {t("Setiap komponen mengekspos prop")}{" "}<code>className</code> {t("dan mendukung token CSS Variables standar untuk kemudahan theming tanpa lock-in vendor.")}</AccordionContent>
                       </AccordionItem>
                     </Accordion>
                   </div>
@@ -2887,20 +2601,19 @@ const columns = [
         {/* ================= AVATAR ================= */}
         {activeTab === "avatar" && (
           <div>
-            <div className="breadcrumb">Components / Data Display / Avatar</div>
+            <div className="breadcrumb">{t("Components / Data Display / Avatar")}</div>
             <header className="page-header">
               <h1 className="page-title">Avatar</h1>
               <p className="page-desc">
-                Representasi visual pengguna dengan dukungan gambar, inisial otomatis fallback, status badge, dan tumpukan AvatarGroup.
-              </p>
+                {t("Representasi visual pengguna dengan dukungan gambar, inisial otomatis fallback, status badge, dan tumpukan AvatarGroup.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Interactive Playground</h2>
+              <h2 className="section-heading">{t("Interactive Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
                   <div className="tool-group">
-                    <label>Size:</label>
+                    <label>{t("Size:")}</label>
                     <select
                       className="select-control"
                       value={avatarSize}
@@ -2915,7 +2628,7 @@ const columns = [
                   </div>
 
                   <div className="tool-group">
-                    <label>Shape:</label>
+                    <label>{t("Shape:")}</label>
                     <select
                       className="select-control"
                       value={avatarShape}
@@ -2928,7 +2641,7 @@ const columns = [
                   </div>
 
                   <div className="tool-group">
-                    <label>Status:</label>
+                    <label>{t("Status:")}</label>
                     <select
                       className="select-control"
                       value={avatarStatus}
@@ -2979,7 +2692,7 @@ const columns = [
             </div>
 
             <div className="section-block">
-              <h2 className="section-heading">Avatar Group (Stacked Team)</h2>
+              <h2 className="section-heading">{t("Avatar Group (Stacked Team)")}</h2>
               <div className="preview-box">
                 <div className="preview-canvas">
                   <AvatarGroup max={4} size="md">
@@ -3013,27 +2726,26 @@ const columns = [
         {/* ================= KBD ================= */}
         {activeTab === "kbd" && (
           <div>
-            <div className="breadcrumb">Components / Data Display / Kbd</div>
+            <div className="breadcrumb">{t("Components / Data Display / Kbd")}</div>
             <header className="page-header">
               <h1 className="page-title">Kbd</h1>
               <p className="page-desc">
-                Badge tombol keyboard taktil ala hardware untuk menampilkan shortcut navigasi atau instruksi input.
-              </p>
+                {t("Badge tombol keyboard taktil ala hardware untuk menampilkan shortcut navigasi atau instruksi input.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Keyboard Shortcuts</h2>
+              <h2 className="section-heading">{t("Keyboard Shortcuts")}</h2>
               <div className="preview-box">
                 <div className="preview-canvas" style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                    <span style={{ color: "var(--text-secondary)", width: "160px", fontSize: "0.9rem" }}>Command Palette:</span>
+                    <span style={{ color: "var(--text-secondary)", width: "160px", fontSize: "0.9rem" }}>{t("Command Palette:")}</span>
                     <Kbd>⌘</Kbd>
                     <span>+</span>
                     <Kbd>K</Kbd>
                   </div>
 
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                    <span style={{ color: "var(--text-secondary)", width: "160px", fontSize: "0.9rem" }}>Toggle Sidebar:</span>
+                    <span style={{ color: "var(--text-secondary)", width: "160px", fontSize: "0.9rem" }}>{t("Toggle Sidebar:")}</span>
                     <Kbd>Ctrl</Kbd>
                     <span>+</span>
                     <Kbd>B</Kbd>
@@ -3060,16 +2772,15 @@ const columns = [
         {/* ================= CHAT BUBBLE ================= */}
         {activeTab === "chatbubble" && (
           <div>
-            <div className="breadcrumb">Components / Feedback / Chat bubble</div>
+            <div className="breadcrumb">{t("Components / Feedback / Chat bubble")}</div>
             <header className="page-header">
               <h1 className="page-title">Chat Bubble</h1>
               <p className="page-desc">
-                Elemen gelembung obrolan untuk percakapan teks dengan posisi masuk/keluar, info pengirim, dan tanda status pesan.
-              </p>
+                {t("Elemen gelembung obrolan untuk percakapan teks dengan posisi masuk/keluar, info pengirim, dan tanda status pesan.")}</p>
             </header>
 
             <div className="section-block">
-              <h2 className="section-heading">Conversation Thread</h2>
+              <h2 className="section-heading">{t("Conversation Thread")}</h2>
               <div className="preview-box">
                 <div className="preview-canvas" style={{ padding: "2rem" }}>
                   <div style={{ maxWidth: "480px", width: "100%", display: "flex", flexDirection: "column" }}>
@@ -3085,8 +2796,7 @@ const columns = [
                           <span>12:45 PM</span>
                         </ChatBubbleHeader>
                         <ChatBubbleMessage variant="default">
-                          Halo! Apakah komponen Form & Date Picker sudah terintegrasi ke library?
-                        </ChatBubbleMessage>
+                          {t("Halo! Apakah komponen Form & Date Picker sudah terintegrasi ke library?")}</ChatBubbleMessage>
                       </ChatBubble>
                     </div>
 
@@ -3094,14 +2804,13 @@ const columns = [
                       <ChatBubble placement="end">
                         <ChatBubbleHeader>
                           <span>12:46 PM</span>
-                          <span style={{ fontWeight: 700 }}>You</span>
+                          <span style={{ fontWeight: 700 }}>{t("You")}</span>
                         </ChatBubbleHeader>
                         <ChatBubbleMessage variant="primary">
-                          Sudah! Ada Input, Textarea, Select, Switch, Checkbox, Radio, FilterChip, DatePicker, DateRangePicker, dan TimePicker!
-                        </ChatBubbleMessage>
-                        <ChatBubbleFooter>Delivered ✓✓</ChatBubbleFooter>
+                          {t("Sudah! Ada Input, Textarea, Select, Switch, Checkbox, Radio, FilterChip, DatePicker, DateRangePicker, dan TimePicker!")}</ChatBubbleMessage>
+                        <ChatBubbleFooter>{t("Delivered ✓✓")}</ChatBubbleFooter>
                       </ChatBubble>
-                      <Avatar alt="You" size="sm" />
+                      <Avatar alt={t("You")} size="sm" />
                     </div>
                   </div>
                 </div>
@@ -3137,21 +2846,20 @@ const columns = [
         {/* ================= SOON PLACEHOLDERS ================= */}
         {allItems.some((item) => item.id === activeTab && item.status === "soon") && (
           <div>
-            <div className="breadcrumb">Components / {activeTab}</div>
+            <div className="breadcrumb">{t("Components /")}{" "}{activeTab}</div>
             <header className="page-header">
               <h1 className="page-title" style={{ textTransform: "capitalize" }}>
                 {allItems.find((c) => c.id === activeTab)?.name || activeTab}
               </h1>
-              <p className="page-desc">Komponen ini dijadwalkan pada roadmap rilis berikutnya.</p>
+              <p className="page-desc">{t("Komponen ini dijadwalkan pada roadmap rilis berikutnya.")}</p>
             </header>
             <div className="guide-card" style={{ textAlign: "center", padding: "3.5rem 2rem" }}>
               <div style={{ display: "inline-flex", padding: "0.75rem", borderRadius: "var(--radius-md)", background: "var(--bg-subtle)", border: "1px solid var(--border-color)", color: "var(--text-secondary)", marginBottom: "1rem" }}>
                 <NavIcon id={activeTab} />
               </div>
-              <h3 style={{ fontSize: "1.1rem", color: "var(--text-primary)", marginBottom: "0.4rem" }}>Scheduled in Roadmap</h3>
+              <h3 style={{ fontSize: "1.1rem", color: "var(--text-primary)", marginBottom: "0.4rem" }}>{t("Scheduled in Roadmap")}</h3>
               <p style={{ color: "var(--text-muted)", maxWidth: "420px", margin: "0 auto", fontSize: "0.85rem" }}>
-                Komponen <code>{activeTab}</code> sedang dipersiapkan sesuai spesifikasi design token Skrewww.
-              </p>
+                {t("Komponen")}{" "}<code>{activeTab}</code> {t("sedang dipersiapkan sesuai spesifikasi design token Skrewww.")}</p>
             </div>
           </div>
         )}

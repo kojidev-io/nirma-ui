@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import styles from "./TimeView.module.css";
+import { useMessages } from "../../i18n";
 
 export interface TimeViewProps {
   /** Nilai waktu aktif dalam format "HH:mm" */
@@ -45,6 +46,7 @@ export function TimeView({
   onConfirm,
   className,
 }: TimeViewProps) {
+  const msg = useMessages();
   const { hour, minute } = parseTimeString(value);
 
   const hoursListRef = useRef<HTMLDivElement>(null);
@@ -130,7 +132,7 @@ export function TimeView({
       <div className={styles.columnsWrapper}>
         {/* Hours */}
         <div className={styles.columnBlock}>
-          <div className={styles.columnTitle}>Jam</div>
+          <div className={styles.columnTitle}>{msg.hour}</div>
           <div className={styles.columnList} ref={hoursListRef}>
             {hours.map((h) => {
               const active = h === hour;
@@ -150,7 +152,7 @@ export function TimeView({
 
         {/* Minutes */}
         <div className={styles.columnBlock}>
-          <div className={styles.columnTitle}>Menit</div>
+          <div className={styles.columnTitle}>{msg.minute}</div>
           <div className={styles.columnList} ref={minutesListRef}>
             {minutes.map((m) => {
               const active = m === minute;
@@ -177,7 +179,7 @@ export function TimeView({
             className={styles.presetChip}
             onClick={handleNowClick}
           >
-            Sekarang
+            {msg.now}
           </button>
           {presets.map((p) => (
             <button
@@ -199,7 +201,7 @@ export function TimeView({
           className={styles.nowBtn}
           onClick={handleNowClick}
         >
-          Waktu Saat Ini
+          {msg.currentTime}
         </button>
         {onConfirm && (
           <button
@@ -207,7 +209,7 @@ export function TimeView({
             className={styles.confirmBtn}
             onClick={onConfirm}
           >
-            Pilih
+            {msg.select}
           </button>
         )}
       </div>

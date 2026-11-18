@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./CopyButton.module.css";
+import { useMessages } from "../../i18n";
 
 export interface CopyButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "value" | "children"> {
   /** Teks yang disalin ke clipboard */
@@ -17,6 +18,7 @@ export interface CopyButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
 
 export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
   ({ value, timeout = 1800, label, copiedLabel = "Tersalin", size = "md", onCopied, className, ...props }, ref) => {
+    const msg = useMessages();
     const [copied, setCopied] = useState(false);
     const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     useEffect(() => () => clearTimeout(timer.current), []);
@@ -44,7 +46,7 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
       <button
         ref={ref}
         type="button"
-        aria-label={label ? undefined : copied ? "Tersalin" : "Salin"}
+        aria-label={label ? undefined : copied ? msg.copied : msg.copy}
         className={[styles.btn, styles[size], copied && styles.copied, !label && styles.iconOnly, className].filter(Boolean).join(" ")}
         onClick={copy}
         {...props}

@@ -94,4 +94,43 @@ describe("DropdownMenu", () => {
     await userEvent.tab();
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
   });
+
+  describe("submenu", () => {
+    const nested = (onPick = vi.fn()): DropdownMenuItem[] => [
+      { label: "Baru", onSelect: onPick },
+      { label: "Bagikan", children: [{ label: "Email", onSelect: onPick }, { label: "Tautan", children: [{ label: "Salin tautan", onSelect: onPick }] }] },
+    ];
+
+    it("hover membuka submenu, memilih item anak memanggil onSelect dan menutup semua", async () => {
+      const onPick = vi.fn();
+      const trigger = setup(nested(onPick));
+      await userEvent.click(trigger);
+      const parent = screen.getByRole("menuitem", { name: /Bagikan/ });
+      expect(parent).toHaveAttribute("aria-haspopup", "menu");
+      expect(parent).toHaveAttribute("aria-expanded", "false");
+      await userEvent.hover(parent);
+      expect(parent).toHaveAttribute("aria-expanded", "true");
+      await userEvent.click(screen.getByRole("menuitem", { name: "Email" }));
+      expect(onPick).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    });
+
+    it("keyboard: ArrowRight membuka dan fokus ke item pertama; ArrowLeft/Escape menutup submenu saja", async () => {
+      const trigger = setup(nested());
+      await userEvent.click(trigger);
+      screen.getByRole("menuitem", { name: /Bagikan/ }).focus();
+      await userEvent.keyboard("{ArrowRight}");
+      expect(screen.getByRole("menuitem", { name: "Email" })).toHaveFocus();
+      await userEvent.keyboard("{ArrowDown}");
+      await userEvent.keyboard("{ArrowRight}");
+      expect(screen.getByRole("menuitem", { name: "Salin tautan" })).toHaveFocus();
+      await userEvent.keyboard("{Escape}");
+      expect(screen.queryByRole("menuitem", { name: "Salin tautan" })).not.toBeInTheDocument();
+      expect(screen.getByRole("menuitem", { name: /Tautan/ })).toHaveFocus();
+      await userEvent.keyboard("{ArrowLeft}");
+      expect(screen.queryByRole("menuitem", { name: "Email" })).not.toBeInTheDocument();
+      expect(screen.getByRole("menuitem", { name: /Bagikan/ })).toHaveFocus();
+      expect(screen.getAllByRole("menu")).toHaveLength(1);
+    });
+  });
 });

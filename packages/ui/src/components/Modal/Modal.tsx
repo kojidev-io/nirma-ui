@@ -2,6 +2,7 @@ import React, { useId } from "react";
 import { createPortal } from "react-dom";
 import { useOverlay } from "../../hooks/useOverlay";
 import styles from "./Modal.module.css";
+import { useMessages } from "../../i18n";
 
 export interface ModalProps {
   /** Tampilkan atau sembunyikan modal */
@@ -41,6 +42,7 @@ export function Modal({
   showCloseButton = true,
   className,
 }: ModalProps) {
+  const msg = useMessages();
   const panelRef = useOverlay({ open, onClose, closeOnEsc });
   const titleId = useId();
   const descId = useId();
@@ -78,7 +80,7 @@ export function Modal({
               )}
             </div>
             {showCloseButton && (
-              <button type="button" className={styles.close} onClick={onClose} aria-label="Tutup">
+              <button type="button" className={styles.close} onClick={onClose} aria-label={msg.close}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                   <path d="M18 6 6 18M6 6l12 12" />
                 </svg>
