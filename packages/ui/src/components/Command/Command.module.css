@@ -57,3 +57,9 @@
 }
 @media (max-width: 520px) { .footer { display: none; } }
 @media (prefers-reduced-motion: reduce) { .overlay { animation: none; } }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
