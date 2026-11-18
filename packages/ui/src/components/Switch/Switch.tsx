@@ -75,16 +75,17 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
       .join(" ");
 
     return (
+      // Klik pada label diteruskan browser ke <input> di dalamnya; perubahan ditangani di
+      // onChange input agar tidak terpanggil dua kali (label + input).
       <label
         className={`${styles.wrapper} ${labelPosition === "left" ? styles.labelLeft : ""} ${disabled ? styles.disabled : ""} ${className || ""}`}
-        onClick={handleToggle}
       >
         <input
           ref={ref}
           type="checkbox"
           name={name}
           checked={isChecked}
-          onChange={() => {}}
+          onChange={handleToggle}
           disabled={disabled}
           required={required}
           style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}

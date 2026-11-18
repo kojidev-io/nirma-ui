@@ -17,6 +17,8 @@
 }
 
 
+.button:active:not(:disabled) { transform: translateY(1px); }
+
 .button:focus-visible {
   box-shadow: 0 0 0 1px var(--ui-primary), 0 0 0 4px var(--ui-primary-ring);
 }

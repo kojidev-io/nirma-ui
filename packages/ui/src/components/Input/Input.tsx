@@ -38,6 +38,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       onClear,
       disabled,
       required,
+      id,
       className,
       value,
       defaultValue,
@@ -47,6 +48,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     },
     ref
   ) => {
+    const autoId = React.useId();
+    const fieldId = id ?? autoId;
+    const messageId = `${fieldId}-message`;
     const isControlled = value !== undefined;
     const [innerValue, setInnerValue] = React.useState(String(defaultValue ?? ""));
     const innerRef = React.useRef<HTMLInputElement | null>(null);
@@ -84,7 +88,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className={`${styles.wrapper} ${error ? styles.hasError : ""}`}>
         {label && (
-          <label className={styles.label}>
+          <label htmlFor={fieldId} className={styles.label}>
             {label}
             {required && <span className={styles.required}>*</span>}
           </label>
@@ -95,6 +99,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
           <input
             ref={setRefs}
+            id={fieldId}
+            aria-describedby={error || helperText ? messageId : undefined}
             className={inputClasses}
             disabled={disabled}
             required={required}
@@ -131,11 +137,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         </div>
 
         {error ? (
-          <span className={styles.errorText} role="alert">
+          <span id={messageId} className={styles.errorText} role="alert">
             {error}
           </span>
         ) : helperText ? (
-          <span className={styles.helperText}>{helperText}</span>
+          <span id={messageId} className={styles.helperText}>{helperText}</span>
         ) : null}
       </div>
     );

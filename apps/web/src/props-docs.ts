@@ -904,5 +904,244 @@ export const PROPS_DOCS: Record<string, ComponentDoc[]> = {
   ],
 };
 
+PROPS_DOCS.link = [
+  {
+    component: "Link",
+    note: "Atribut <a> native lain ikut diteruskan; ref diteruskan ke elemen <a>.",
+    props: [
+      { name: "underline", type: '"always" | "hover" | "none"', default: '"hover"', description: "Kapan garis bawah ditampilkan." },
+      { name: "variant", type: '"primary" | "muted"', default: '"primary"', description: "Warna tautan." },
+      { name: "external", type: "boolean", default: "false", description: 'Buka di tab baru (target="_blank" + rel aman) dan tampilkan ikon panah.' },
+      CHILDREN("Teks tautan."),
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.toggle = [
+  {
+    component: "Toggle",
+    note: "Atribut <button> native lain ikut diteruskan.",
+    props: [
+      { name: "pressed", type: "boolean", description: "Status tekan (terkontrol)." },
+      { name: "defaultPressed", type: "boolean", default: "false", description: "Status tekan awal (tidak terkontrol)." },
+      { name: "onPressedChange", type: "(pressed: boolean) => void", description: "Dipanggil saat status berubah." },
+      { name: "size", ...SIZE, description: "Ukuran tombol." },
+      { name: "variant", type: '"default" | "outline"', default: '"default"', description: "Gaya visual." },
+      CLASS,
+    ],
+  },
+  {
+    component: "ToggleGroup",
+    props: [
+      { name: "type", type: '"single" | "multiple"', default: '"single"', description: "Satu atau banyak item aktif." },
+      { name: "value", type: "string[]", description: "Item aktif (terkontrol)." },
+      { name: "defaultValue", type: "string[]", default: "[]", description: "Item aktif awal (tidak terkontrol)." },
+      { name: "onValueChange", type: "(value: string[]) => void", description: "Dipanggil saat pilihan berubah." },
+      { name: "size", ...SIZE, description: "Ukuran semua item." },
+      { name: "variant", type: '"default" | "outline"', default: '"default"', description: "Gaya semua item." },
+      { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan seluruh grup." },
+      { ...CHILDREN("Item <ToggleGroupItem />."), required: true },
+      CLASS,
+    ],
+  },
+  {
+    component: "ToggleGroupItem",
+    props: [
+      { name: "value", type: "string", required: true, description: "Identitas unik item." },
+      { name: "disabled", type: "boolean", description: "Nonaktifkan item." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.copybutton = [
+  {
+    component: "CopyButton",
+    note: "Atribut <button> native lain ikut diteruskan.",
+    props: [
+      { name: "value", type: "string", required: true, description: "Teks yang disalin ke clipboard." },
+      { name: "label", type: "ReactNode", description: "Label teks; kosongkan untuk tombol ikon saja." },
+      { name: "copiedLabel", type: "ReactNode", default: '"Tersalin"', description: "Label saat berhasil menyalin." },
+      { name: "timeout", type: "number", default: "1800", description: "Lama status tersalin (ms)." },
+      { name: "size", ...SIZE, description: "Ukuran tombol." },
+      { name: "onCopied", type: "(value: string) => void", description: "Dipanggil setelah berhasil menyalin." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.stat = [
+  {
+    component: "Stat",
+    note: "Atribut <div> native lain ikut diteruskan; ref diteruskan ke elemen root.",
+    props: [
+      { name: "label", type: "ReactNode", required: true, description: "Nama metrik." },
+      { name: "value", type: "ReactNode", required: true, description: "Nilai utama." },
+      { name: "change", type: "ReactNode", description: 'Teks perubahan, mis. "+12,5%".' },
+      { name: "trend", type: '"up" | "down" | "neutral"', default: '"neutral"', description: "Arah tren: menentukan warna dan panah pada `change`." },
+      { name: "helper", type: "ReactNode", description: "Teks pelengkap di samping perubahan." },
+      { name: "icon", type: "ReactNode", description: "Ikon di pojok kanan atas." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.timeline = [
+  {
+    component: "Timeline",
+    note: "Atribut <ol> native lain ikut diteruskan.",
+    props: [
+      { name: "items", type: "TimelineItemData[]", required: true, description: "Daftar kejadian { title, description?, time?, icon?, status? }." },
+      { name: "items[].status", type: '"default" | "primary" | "success" | "warning" | "danger"', default: '"default"', description: "Warna penanda kejadian." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.list = [
+  {
+    component: "List",
+    note: "Atribut <ul> native lain ikut diteruskan.",
+    props: [
+      { name: "divided", type: "boolean", default: "true", description: "Garis pemisah antar item." },
+      { name: "bordered", type: "boolean", default: "false", description: "Bingkai di sekeliling list." },
+      { name: "size", ...SIZE, description: "Kepadatan padding item." },
+      { ...CHILDREN("Item <ListItem />."), required: true },
+      CLASS,
+    ],
+  },
+  {
+    component: "ListItem",
+    note: "Atribut <li> native lain ikut diteruskan.",
+    props: [
+      { name: "title", type: "ReactNode", description: "Teks utama." },
+      { name: "description", type: "ReactNode", description: "Teks sekunder di bawah judul." },
+      { name: "leading", type: "ReactNode", description: "Elemen di kiri (avatar, ikon)." },
+      { name: "trailing", type: "ReactNode", description: "Elemen di kanan (badge, tombol)." },
+      { name: "interactive", type: "boolean", default: "false", description: "Bisa diklik dan difokus; Enter/Spasi memicu klik." },
+      { name: "active", type: "boolean", default: "false", description: "Tandai item aktif." },
+      { name: "disabled", type: "boolean", default: "false", description: "Nonaktifkan item." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.tree = [
+  {
+    component: "Tree",
+    note: "Navigasi keyboard: panah atas/bawah, kiri/kanan (tutup/buka/ke induk), Home, End, Enter/Spasi.",
+    props: [
+      { name: "data", type: "TreeNode[]", required: true, description: "Node { id, label, icon?, disabled?, children? }." },
+      { name: "expanded", type: "string[]", description: "Node terbuka (terkontrol)." },
+      { name: "defaultExpanded", type: "string[]", default: "[]", description: "Node terbuka awal (tidak terkontrol)." },
+      { name: "onExpandedChange", type: "(ids: string[]) => void", description: "Dipanggil saat node dibuka/ditutup." },
+      { name: "selected", type: "string | null", description: "Node terpilih (terkontrol)." },
+      { name: "defaultSelected", type: "string | null", default: "null", description: "Node terpilih awal." },
+      { name: "onSelect", type: "(id: string, node: TreeNode) => void", description: "Dipanggil saat node dipilih." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.countdown = [
+  {
+    component: "Countdown",
+    note: 'Dirender sebagai role="timer"; atribut <div> native lain ikut diteruskan.',
+    props: [
+      { name: "to", type: "Date | number | string", required: true, description: "Waktu target (Date, timestamp ms, atau string ISO)." },
+      { name: "onComplete", type: "() => void", description: "Dipanggil sekali saat mencapai nol." },
+      { name: "showDays", type: "boolean", default: "true", description: "Tampilkan segmen hari; jika false, hari dilipat ke jam." },
+      { name: "labels", type: "{ days; hours; minutes; seconds }", description: "Label segmen kustom (bawaan Bahasa Indonesia)." },
+      { name: "size", ...SIZE, description: "Ukuran segmen." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.carousel = [
+  {
+    component: "Carousel",
+    note: "Setiap child menjadi satu slide. Mendukung panah keyboard kiri/kanan dan swipe sentuh; autoPlay berhenti saat hover/fokus.",
+    props: [
+      { ...CHILDREN("Slide; satu child = satu slide."), required: true },
+      { name: "index", type: "number", description: "Slide aktif (terkontrol)." },
+      { name: "defaultIndex", type: "number", default: "0", description: "Slide awal (tidak terkontrol)." },
+      { name: "onIndexChange", type: "(index: number) => void", description: "Dipanggil saat slide berganti." },
+      { name: "autoPlay", type: "number", default: "0", description: "Jeda putar otomatis (ms); 0 = mati." },
+      { name: "loop", type: "boolean", default: "true", description: "Kembali ke awal setelah slide terakhir." },
+      { name: "arrows", type: "boolean", default: "true", description: "Tampilkan tombol sebelumnya/berikutnya." },
+      { name: "dots", type: "boolean", default: "true", description: "Tampilkan indikator titik." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.command = [
+  {
+    component: "CommandPalette",
+    note: "Dirender lewat portal dengan focus trap. Pencarian tidak sensitif huruf besar dan aksen; navigasi dengan ↑ ↓ Home End, Enter untuk memilih, Esc untuk menutup.",
+    props: [
+      { name: "open", type: "boolean", required: true, description: "Tampilkan atau sembunyikan palet." },
+      { name: "onOpenChange", type: "(open: boolean) => void", required: true, description: "Dipanggil saat palet diminta buka/tutup (hotkey, Esc, klik overlay, pilih item)." },
+      { name: "items", type: "CommandItem[]", required: true, description: "Daftar perintah { id, label, description?, icon?, shortcut?, keywords?, group?, disabled?, onSelect? }." },
+      { name: "placeholder", type: "string", default: '"Ketik perintah atau cari…"', description: "Placeholder kolom pencarian." },
+      { name: "emptyText", type: "string", default: '"Tidak ada hasil."', description: "Teks saat tidak ada yang cocok." },
+      { name: "hotkey", type: "string | false", default: '"k"', description: "Tombol pintasan global bersama Ctrl/Cmd; false untuk mematikan." },
+      { name: "closeOnSelect", type: "boolean", default: "true", description: "Tutup palet setelah item dipilih." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.navbar = [
+  {
+    component: "Navbar",
+    note: "Di bawah 720px tautan dilipat ke tombol menu. Atribut <header> native lain ikut diteruskan.",
+    props: [
+      { name: "brand", type: "ReactNode", description: "Logo atau nama produk di kiri." },
+      { name: "actions", type: "ReactNode", description: "Area aksi di kanan." },
+      { name: "sticky", type: "boolean", default: "false", description: "Tempel di atas saat scroll." },
+      { name: "bordered", type: "boolean", default: "true", description: "Garis di bawah navbar." },
+      CHILDREN("Tautan <NavbarLink />."),
+      CLASS,
+    ],
+  },
+  {
+    component: "NavbarLink",
+    note: "Atribut <a> native lain ikut diteruskan.",
+    props: [{ name: "active", type: "boolean", default: "false", description: 'Tandai halaman aktif (aria-current="page").' }, CLASS],
+  },
+];
+
+PROPS_DOCS.sidebar = [
+  {
+    component: "Sidebar",
+    note: "Pada mode collapsed, item hanya menampilkan ikon dan memakai teks sebagai title/aria-label (jika children berupa string).",
+    props: [
+      { name: "collapsed", type: "boolean", default: "false", description: "Mode ringkas (ikon saja)." },
+      { name: "header", type: "ReactNode", description: "Bagian atas, mis. logo." },
+      { name: "footer", type: "ReactNode", description: "Bagian bawah, mis. profil." },
+      { name: "width", type: "number", default: "248", description: "Lebar saat terbuka (px)." },
+      CHILDREN("<SidebarSection /> atau <SidebarItem />."),
+      CLASS,
+    ],
+  },
+  {
+    component: "SidebarSection",
+    props: [{ name: "title", type: "string", description: "Judul grup; berubah menjadi garis pada mode ringkas." }, CHILDREN("Item grup."), CLASS],
+  },
+  {
+    component: "SidebarItem",
+    note: "Atribut <a> native lain ikut diteruskan.",
+    props: [
+      { name: "icon", type: "ReactNode", description: "Ikon di kiri." },
+      { name: "badge", type: "ReactNode", description: "Penanda di kanan (disembunyikan saat ringkas)." },
+      { name: "active", type: "boolean", default: "false", description: 'Tandai item aktif (aria-current="page").' },
+      CLASS,
+    ],
+  },
+];
+
 // Halaman accordion & collapse berbagi dokumentasi yang sama.
 PROPS_DOCS.collapse = PROPS_DOCS.accordion;

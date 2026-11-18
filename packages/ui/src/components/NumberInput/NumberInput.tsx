@@ -69,11 +69,18 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
 
     const clamp = (n: number) => Number(Math.min(max, Math.max(min, n)).toFixed(decimals));
 
+    // Teks yang tampil mengikuti `value` lewat efek di atas. Hanya bila nilai tidak berubah
+    // (mis. sudah di batas) teks dinormalkan langsung; jika tidak, pada mode terkontrol
+    // tampilan akan menyimpang dari `value` saat parent menolak perubahan.
+    const apply = (next: number | null) => {
+      setValue(next);
+      if (next === value) setText(format(next));
+    };
+
     const commit = (raw: string) => {
       const trimmed = raw.trim().replace(",", ".");
       if (trimmed === "" || trimmed === "-") {
-        setValue(null);
-        setText("");
+        apply(null);
         return;
       }
       const n = Number(trimmed);
@@ -81,17 +88,13 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
         setText(format(value));
         return;
       }
-      const next = clamp(n);
-      setValue(next);
-      setText(format(next));
+      apply(clamp(n));
     };
 
     const stepBy = (dir: 1 | -1) => {
       if (disabled || readOnly) return;
       const base = value ?? (Number.isFinite(min) ? min - (dir === 1 ? step : -step) : 0);
-      const next = clamp(base + dir * step);
-      setValue(next);
-      setText(format(next));
+      apply(clamp(base + dir * step));
     };
 
     const atMin = value !== null && value <= min;

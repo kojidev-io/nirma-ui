@@ -37,7 +37,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-xs);
   background-color: var(--control-bg);
   border: 1px solid var(--border-color);
   color: var(--primitive-color-neutral-0);

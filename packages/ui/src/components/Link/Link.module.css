@@ -1,0 +1,20 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: inherit;
+  font-size: inherit;
+  border-radius: var(--radius-xs);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+.primary { color: var(--ui-primary-text); }
+.primary:hover { color: var(--ui-primary-hover); }
+.muted { color: var(--text-secondary); }
+.muted:hover { color: var(--text-primary); }
+.u-always { text-decoration: underline; }
+.u-hover { text-decoration: none; }
+.u-hover:hover { text-decoration: underline; }
+.u-none { text-decoration: none; }
+.link:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ui-primary-ring); }
+.icon { flex-shrink: 0; }

@@ -36,6 +36,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       children,
       disabled,
       required,
+      id,
       className,
       value,
       defaultValue,
@@ -45,6 +46,9 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     },
     ref
   ) => {
+    const autoId = React.useId();
+    const fieldId = id ?? autoId;
+    const messageId = `${fieldId}-message`;
     const selectClasses = [styles.select, styles[size], className]
       .filter(Boolean)
       .join(" ");
@@ -52,7 +56,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className={`${styles.wrapper} ${error ? styles.hasError : ""}`}>
         {label && (
-          <label className={styles.label}>
+          <label htmlFor={fieldId} className={styles.label}>
             {label}
             {required && <span className={styles.required}>*</span>}
           </label>
@@ -61,6 +65,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         <div className={styles.selectGroup}>
           <select
             ref={ref}
+            id={fieldId}
+            aria-describedby={error || helperText ? messageId : undefined}
             className={selectClasses}
             disabled={disabled}
             required={required}
@@ -96,11 +102,11 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         </div>
 
         {error ? (
-          <span className={styles.errorText} role="alert">
+          <span id={messageId} className={styles.errorText} role="alert">
             {error}
           </span>
         ) : helperText ? (
-          <span className={styles.helperText}>{helperText}</span>
+          <span id={messageId} className={styles.helperText}>{helperText}</span>
         ) : null}
       </div>
     );

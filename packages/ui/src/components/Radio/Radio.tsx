@@ -140,7 +140,8 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
       .join(" ");
 
     return (
-      <label className={itemClasses} onClick={handleClick}>
+      // Klik label diteruskan ke <input>; ditangani di onChange agar tidak terpanggil dua kali.
+      <label className={itemClasses}>
         <input
           ref={ref}
           type="radio"
@@ -148,7 +149,7 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
           value={value}
           checked={isChecked}
           required={ctx?.required}
-          onChange={() => {}}
+          onChange={handleClick}
           disabled={isDisabled}
           style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}
         />

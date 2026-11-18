@@ -81,6 +81,7 @@ Accordion.displayName = "Accordion";
 interface AccordionItemContextType {
   value: string;
   isOpen: boolean;
+  disabled: boolean;
 }
 const AccordionItemContext = createContext<AccordionItemContextType | null>(null);
 
@@ -97,7 +98,7 @@ export const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps
     const isOpen = ctx.openValues.includes(value);
 
     return (
-      <AccordionItemContext.Provider value={{ value, isOpen }}>
+      <AccordionItemContext.Provider value={{ value, isOpen, disabled }}>
         <div
           ref={ref}
           data-state={isOpen ? "open" : "closed"}
@@ -131,6 +132,7 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTri
         ref={ref}
         type="button"
         aria-expanded={itemCtx.isOpen}
+        disabled={itemCtx.disabled}
         onClick={() => rootCtx.toggleItem(itemCtx.value)}
         className={[styles.trigger, className].filter(Boolean).join(" ")}
         {...props}

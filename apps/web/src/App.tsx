@@ -65,6 +65,18 @@ import {
   StepperPage,
   TagInputPage,
 } from "./pages/InputPages";
+import { CommandPage, NavbarPage, SidebarPage } from "./pages/NavPages";
+import {
+  CarouselPage,
+  CopyButtonPage,
+  CountdownPage,
+  LinkPage,
+  ListPage,
+  StatPage,
+  TimelinePage,
+  TogglePage,
+  TreePage,
+} from "./pages/NewPages";
 import { ColorsPage, ShapePage, SpacingPage, TypographyPage } from "./pages/TokenPages";
 import { CodeEditor } from "./components/CodeEditor";
 import { PropsTable } from "./components/PropsTable";
@@ -186,6 +198,15 @@ type NavTab =
   | "emptystate"
   | "accordion"
   | "collapse"
+  | "link"
+  | "toggle"
+  | "copybutton"
+  | "stat"
+  | "timeline"
+  | "tree"
+  | "command"
+  | "navbar"
+  | "sidebar"
   // Roadmap
   | "aura"
   | "carousel"
@@ -578,7 +599,10 @@ export default function App() {
   });
   const [activeTab, setActiveTab] = useState<NavTab>("button");
   const [searchQuery, setSearchQuery] = useState("");
+  const isNarrow = () => window.matchMedia("(max-width: 820px)").matches;
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
+    // Layar sempit: sidebar menjadi drawer dan tertutup saat pertama dibuka.
+    if (isNarrow()) return true;
     return localStorage.getItem("sidebar_collapsed") === "true";
   });
 
@@ -593,8 +617,13 @@ export default function App() {
   }, [fontTheme]);
 
   useEffect(() => {
-    localStorage.setItem("sidebar_collapsed", String(isSidebarCollapsed));
+    if (!isNarrow()) localStorage.setItem("sidebar_collapsed", String(isSidebarCollapsed));
   }, [isSidebarCollapsed]);
+
+  // Di layar sempit, tutup drawer setelah memilih halaman.
+  useEffect(() => {
+    if (isNarrow()) setIsSidebarCollapsed(true);
+  }, [activeTab]);
 
   // Keyboard shortcut Ctrl+B or Cmd+B to toggle sidebar
   useEffect(() => {
@@ -781,6 +810,9 @@ export default function App() {
         { id: "badge", name: "Badge", status: "ready" },
         { id: "card", name: "Card", status: "ready" },
         { id: "separator", name: "Separator", status: "ready" },
+        { id: "link", name: "Link", status: "ready" },
+        { id: "copybutton", name: "Copy Button", status: "ready" },
+        { id: "toggle", name: "Toggle", status: "ready" },
       ],
     },
     {
@@ -798,6 +830,12 @@ export default function App() {
         { id: "kbd", name: "Kbd", status: "ready" },
         { id: "accordion", name: "Accordion", status: "ready" },
         { id: "collapse", name: "Collapse", status: "ready" },
+        { id: "stat", name: "Stat", status: "ready" },
+        { id: "timeline", name: "Timeline", status: "ready" },
+        { id: "list", name: "List", status: "ready" },
+        { id: "tree", name: "Tree", status: "ready" },
+        { id: "carousel", name: "Carousel", status: "ready" },
+        { id: "countdown", name: "Countdown", status: "ready" },
       ],
     },
     {
@@ -812,18 +850,18 @@ export default function App() {
         { id: "drawer", name: "Drawer", status: "ready" },
         { id: "popover", name: "Popover", status: "ready" },
         { id: "tooltip", name: "Tooltip", status: "ready" },
+        { id: "navbar", name: "Navbar", status: "ready" },
+        { id: "sidebar", name: "Sidebar", status: "ready" },
+        { id: "command", name: "Command Palette", status: "ready" },
       ],
     },
     {
       category: "Roadmap",
       items: [
         { id: "aura", name: "Aura", status: "soon" },
-        { id: "carousel", name: "Carousel", status: "soon" },
-        { id: "countdown", name: "Countdown", status: "soon" },
         { id: "diff", name: "Diff", status: "soon" },
         { id: "hover3d", name: "Hover 3D card", status: "soon" },
         { id: "hovergallery", name: "Hover Gallery", status: "soon" },
-        { id: "list", name: "List", status: "soon" },
       ],
     },
   ];
@@ -1015,6 +1053,9 @@ export default function App() {
       </aside>
 
       {/* Main Content Area */}
+      {!isSidebarCollapsed && (
+        <div className="sidebar-scrim" onClick={() => setIsSidebarCollapsed(true)} aria-hidden="true" />
+      )}
       <main className={`main-content ${isSidebarCollapsed ? "expanded-canvas" : ""}`}>
         {/* Top Control Bar with quick collapse toggle */}
         <div className="top-nav-bar">
@@ -2402,6 +2443,18 @@ export default function App() {
         {activeTab === "fileupload" && <FileUploadPage />}
         {activeTab === "stepper" && <StepperPage />}
         {activeTab === "emptystate" && <EmptyStatePage />}
+        {activeTab === "link" && <LinkPage />}
+        {activeTab === "toggle" && <TogglePage />}
+        {activeTab === "copybutton" && <CopyButtonPage />}
+        {activeTab === "stat" && <StatPage />}
+        {activeTab === "timeline" && <TimelinePage />}
+        {activeTab === "list" && <ListPage />}
+        {activeTab === "tree" && <TreePage />}
+        {activeTab === "carousel" && <CarouselPage />}
+        {activeTab === "countdown" && <CountdownPage />}
+        {activeTab === "command" && <CommandPage />}
+        {activeTab === "navbar" && <NavbarPage />}
+        {activeTab === "sidebar" && <SidebarPage />}
 
         {/* ================= TABLE ================= */}
         {activeTab === "table" && (

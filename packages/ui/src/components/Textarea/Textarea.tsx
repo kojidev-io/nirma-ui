@@ -38,12 +38,16 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       defaultValue,
       required,
       disabled,
+      id,
       className,
       rows = 3,
       ...props
     },
     ref
   ) => {
+    const autoId = React.useId();
+    const fieldId = id ?? autoId;
+    const messageId = `${fieldId}-message`;
     const innerRef = React.useRef<HTMLTextAreaElement | null>(null);
     const setRefs = (node: HTMLTextAreaElement | null) => {
       innerRef.current = node;
@@ -71,7 +75,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className={`${styles.wrapper} ${error ? styles.hasError : ""}`}>
         {label && (
-          <label className={styles.label}>
+          <label htmlFor={fieldId} className={styles.label}>
             {label}
             {required && <span className={styles.required}>*</span>}
           </label>
@@ -80,6 +84,8 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         <div className={styles.textareaContainer}>
           <textarea
             ref={setRefs}
+            id={fieldId}
+            aria-describedby={error || helperText ? messageId : undefined}
             className={textareaClasses}
             rows={rows}
             style={{ resize: autoResize ? "none" : resize, overflow: autoResize ? "hidden" : undefined, ...style }}
@@ -101,11 +107,11 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         {(error || helperText || showCount) && (
           <div className={styles.footerRow}>
             {error ? (
-              <span className={styles.errorText} role="alert">
+              <span id={messageId} className={styles.errorText} role="alert">
                 {error}
               </span>
             ) : helperText ? (
-              <span className={styles.helperText}>{helperText}</span>
+              <span id={messageId} className={styles.helperText}>{helperText}</span>
             ) : (
               <span />
             )}

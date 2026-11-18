@@ -1,0 +1,15 @@
+.countdown { display: inline-flex; align-items: flex-start; gap: 0.5rem; font-family: inherit; }
+.segment { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.value {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-primary);
+  background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+}
+.label { font-size: 0.75rem; color: var(--text-muted); }
+.sep { font-weight: 600; color: var(--text-muted); }
+.sm .value { min-width: 2.25rem; height: 2.25rem; font-size: 1rem; }
+.md .value { min-width: 3rem; height: 3rem; font-size: 1.375rem; }
+.lg .value { min-width: 4rem; height: 4rem; font-size: 1.875rem; }
+.sm .sep { line-height: 2.25rem; }
+.md .sep { line-height: 3rem; font-size: 1.25rem; }
+.lg .sep { line-height: 4rem; font-size: 1.75rem; }
