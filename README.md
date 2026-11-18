@@ -49,21 +49,6 @@ export default function App() {
 
 See [`packages/ui/README.md`](./packages/ui/README.md) for more details. Peer dependencies: `react` and `react-dom` (v18 or v19).
 
-## Contributing and releasing
-
-Releases are managed with Changesets. After adding or changing a component:
-
-```bash
-pnpm changeset            # describe the change and choose patch / minor / major
-git add -A && git commit -m "feat: ..."
-pnpm version-packages     # bump versions and update the changelog
-git add -A && git commit -m "chore: version packages"
-pnpm release              # build and publish
-git push origin main --follow-tags
-```
-
-Changes that do not affect the published package, such as this README or the docs app, do not need a release.
-
 ## License
 
 ISC
