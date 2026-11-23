@@ -6,5 +6,5 @@ services:
     image: ui-web:latest
     container_name: ui-web
     ports:
-      - "${WEB_PORT:-8080}:4173"
+      - '3005:4173'
     restart: unless-stopped
