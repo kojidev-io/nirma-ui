@@ -55,6 +55,31 @@ export default function App() {
 }
 ```
 
+## 🧩 Providers
+
+```tsx
+import { I18nProvider, ThemeProvider, ToastProvider } from "@kojidev-io/nirma-ui";
+
+<I18nProvider locale="id">
+  <ThemeProvider theme="light">
+    <ToastProvider>
+      <App />
+    </ToastProvider>
+  </ThemeProvider>
+</I18nProvider>;
+```
+
+`ToastProvider` is required for `useToast()`; the other two are optional. With Next.js App Router the components work
+from Server Components because the package is marked `"use client"`.
+
+## 🤖 Using an AI assistant
+
+The package ships `llms.txt`: setup, themes, and every component with its props. Point your assistant at it:
+
+```text
+Read node_modules/@kojidev-io/nirma-ui/dist/llms.txt before writing UI code.
+```
+
 ## 🔤 Fonts
 
 The package does not bundle any fonts. The default `light` and `dark` themes expect **Host Grotesk** and **IBM Plex Mono**;
@@ -121,6 +146,29 @@ theme only a subtree; overlays rendered into `body` then keep the root theme.
 
 Without JavaScript, import `@kojidev-io/nirma-ui/themes.css` after `styles.css` and set `<html data-theme="batik">`.
 `themeToCss(theme)` returns the same kind of CSS for your own theme.
+
+### Light and dark with your own pair
+
+```tsx
+<ThemeProvider theme={dark ? "observatory" : "coldchain"}>
+```
+
+The provider sets `data-theme` to the theme name. If your CSS or code expects `data-theme="light|dark"`, apply the theme
+yourself and set the attribute afterwards:
+
+```ts
+import { applyTheme, themes } from "@kojidev-io/nirma-ui";
+
+export function setMode(mode: "light" | "dark") {
+  applyTheme(mode === "dark" ? themes.observatory : themes.coldchain);
+  document.documentElement.dataset.theme = mode;
+}
+```
+
+### Theme generator
+
+Open the Themes page of the documentation site, randomize or edit a theme, copy the `createTheme(...)` code into your
+project, and pass it to `<ThemeProvider theme={myTheme}>`.
 
 ## 🌍 Internationalization (i18n)
 

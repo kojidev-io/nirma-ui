@@ -68,6 +68,8 @@ export default defineConfig({
   sourcemap: true,
   minify: true,
   external: ["react", "react-dom"],
+  // Next.js App Router: komponen memakai state dan context, jadi seluruh bundel adalah modul client.
+  banner: { js: '"use client";' },
   esbuildPlugins: [cssModules()],
   // dist/themes.css: semua tema bawaan sebagai CSS statis, bisa dipakai tanpa JavaScript.
   // `light` dan `dark` sudah ada di styles.css.

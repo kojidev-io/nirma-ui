@@ -32,10 +32,11 @@
       }
     },
     "./styles.css": "./dist/index.css",
-    "./themes.css": "./dist/themes.css"
+    "./themes.css": "./dist/themes.css",
+    "./llms.txt": "./dist/llms.txt"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node scripts/llms.mjs",
     "dev": "tsup --watch",
     "test": "vitest run",
     "test:watch": "vitest",
