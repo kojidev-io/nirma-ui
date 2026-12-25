@@ -69,11 +69,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kojidev-io/ui.git",
+    "url": "git+https://github.com/kojidev-io/nirma-ui.git",
     "directory": "packages/ui"
   },
-  "homepage": "https://github.com/kojidev-io/ui#readme",
+  "homepage": "https://github.com/kojidev-io/nirma-ui#readme",
   "bugs": {
-    "url": "https://github.com/kojidev-io/ui/issues"
+    "url": "https://github.com/kojidev-io/nirma-ui/issues"
   }
 }
