@@ -1,6 +1,6 @@
 {
   "name": "@kojidev-io/nirma-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "React UI component library with a design-token based design system.",
   "license": "ISC",
   "keywords": [

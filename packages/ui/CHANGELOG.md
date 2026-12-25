@@ -1,5 +1,11 @@
 # @kojidev-io/nirma-ui
 
+## 1.0.1
+
+### Patch Changes
+
+- aae2bd0: Add the "use client" directive for Next.js App Router, ship llms.txt (usage guide and component props), and expand the usage docs.
+
 ## 1.0.0
 
 ### Major Changes
