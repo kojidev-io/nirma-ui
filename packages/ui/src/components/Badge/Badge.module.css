@@ -5,8 +5,8 @@
   font-family: inherit;
   font-weight: 500;
   line-height: 1;
-  border-radius: var(--radius-full);
-  border: 1px solid transparent;
+  border-radius: var(--radius-selector, var(--radius-full));
+  border: var(--ui-border, 1px) solid transparent;
   white-space: nowrap;
   user-select: none;
   transition: all 0.15s ease-in-out;

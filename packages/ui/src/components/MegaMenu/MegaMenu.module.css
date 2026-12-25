@@ -65,7 +65,7 @@
   max-width: min(960px, calc(100vw - var(--space-8)));
   padding: var(--space-5);
   border-radius: var(--radius-md);
-  border: 1px solid var(--card-border, var(--border-color));
+  border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
   background-color: var(--bg-elevated);
   box-shadow: var(--shadow-card-hover);
   animation: pop 0.12s ease;

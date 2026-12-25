@@ -1,4 +1,5 @@
-import { AlignJustify, AppWindow, BellRing, Box, Calendar as CalendarIcon, CalendarClock, CalendarDays, CalendarRange, ChevronLeft, ChevronRight, ChevronsDownUp, ChevronsUpDown, CircleDot, CircleUser, ClipboardList, Clock, Columns2, Command, Copy, Diff, Ellipsis, FoldVertical, FolderTree, Funnel, GalleryHorizontal, Gauge, GitCommitVertical, Hash, Images, Inbox, Info, KeyRound, Keyboard, LayoutGrid, LayoutPanelTop, LayoutTemplate, Link, List, ListChecks, ListOrdered, LoaderCircle, Menu, MessageCircle, MessageSquareMore, Minus, Moon, MousePointerClick, OctagonAlert, Package, Palette, PanelLeft, PanelRight, PanelTop, Pipette, Route, Rows3, Ruler, Search, Shapes, SlidersHorizontal, Smile, Sparkles, Square, SquareCheck, SquareChevronDown, SquareMenu, Star, Sun, Table as TableIcon, Tag, Tags, TextAlignStart, TextCursorInput, Timer, ToggleLeft, ToggleRight, TrendingUp, TriangleAlert, Type, Upload, type LucideIcon } from "lucide-react";
+import { Check, Pick, Text } from "./components/Controls";
+import { Activity, Compass, Hexagon, House, PersonStanding, AlignJustify, AppWindow, BellRing, Box, Calendar as CalendarIcon, CalendarClock, CalendarDays, CalendarRange, ChevronsDownUp, ChevronsUpDown, CircleDot, CircleUser, ClipboardList, Clock, Columns2, Command, Copy, Dices, Diff, Ellipsis, FoldVertical, FolderTree, Funnel, GalleryHorizontal, Gauge, GitCommitVertical, Hash, Images, Inbox, Info, KeyRound, Keyboard, LayoutGrid, LayoutPanelTop, LayoutTemplate, Link, List, ListChecks, ListOrdered, LoaderCircle, Menu, MessageCircle, MessageSquareMore, Minus, MousePointerClick, OctagonAlert, Package, Palette, PanelLeft, PanelRight, PanelTop, Pipette, Route, Rows3, Ruler, Shapes, SlidersHorizontal, Smile, Sparkles, Square, SquareCheck, SquareChevronDown, SquareMenu, Star, SwatchBook, Table as TableIcon, Tag, Tags, TextAlignStart, TextCursorInput, Timer, ToggleLeft, ToggleRight, TrendingUp, TriangleAlert, Type, Upload, type LucideIcon } from "lucide-react";
 import { lazy, Suspense, useState, useEffect, useMemo } from "react";
 import {
   Button,
@@ -34,9 +35,11 @@ import {
   TimePicker,
   DateTimePicker,
   Table,
-  Combobox,
   createColumnHelper,
-} from "@pradnyakuswara/ui";
+  applyTheme,
+  themes,
+  type ThemeConfig,
+} from "@kojidev-io/nirma-ui";
 import {
   AlertPage,
   ModalPage,
@@ -81,9 +84,23 @@ import {
   TreePage,
 } from "./pages/NewPages";
 import { ColorsPage, ShapePage, SpacingPage, TypographyPage } from "./pages/TokenPages";
+import { ThemeGalleryPage, ThemeGeneratorPage, readCustomTheme, CUSTOM_THEME_KEY } from "./pages/ThemePages";
+import {
+  AccessibilityPage,
+  DestructivePatternPage,
+  FeedbackPatternPage,
+  LogoPage,
+  MotionPage,
+  PrinciplesPage,
+  VoicePage,
+} from "./pages/FoundationPages";
+import { SectionOverview } from "./pages/Overview";
+import { Landing } from "./pages/Landing";
+import { Shell, type NavSection } from "./shell/Shell";
+import { CARD_TEXT } from "./i18n/entries.cards";
 const IconsPage = lazy(() => import("./pages/IconsPage"));
 import { CodeEditor } from "./components/CodeEditor";
-import { useT, useLocaleState, LOCALES, LOCALE_LABEL, type Locale, type TFunction } from "./i18n";
+import { useT, type TFunction } from "./i18n";
 import { PropsTable } from "./components/PropsTable";
 import { FormDemo } from "./components/FormDemo";
 
@@ -154,6 +171,20 @@ const makeDemoColumns = (t: TFunction) => [
 
 type NavTab =
   | "installation"
+  | "home"
+  | "foundations"
+  | "brand"
+  | "patterns"
+  | "principles"
+  | "motion"
+  | "accessibility"
+  | "brand-logo"
+  | "brand-voice"
+  | "components"
+  | "pattern-feedback"
+  | "pattern-destructive"
+  | "themes"
+  | "theme-generator"
   | "tokens-colors"
   | "tokens-type"
   | "tokens-space"
@@ -233,7 +264,6 @@ type NavTab =
   | "hovergallery"
   | "list";
 
-type Theme = "dark" | "light";
 type FontTheme = "host" | "system";
 
 interface ComponentCategory {
@@ -243,6 +273,20 @@ interface ComponentCategory {
 
 const NAV_ICONS: Record<NavTab, LucideIcon> = {
   "installation": Package,
+  "home": House,
+  "foundations": LayoutGrid,
+  "brand": Hexagon,
+  "patterns": LayoutGrid,
+  "principles": Compass,
+  "motion": Activity,
+  "accessibility": PersonStanding,
+  "brand-logo": Hexagon,
+  "brand-voice": MessageCircle,
+  "components": LayoutGrid,
+  "pattern-feedback": BellRing,
+  "pattern-destructive": OctagonAlert,
+  "themes": SwatchBook,
+  "theme-generator": Dices,
   "tokens-colors": Palette,
   "tokens-type": Type,
   "tokens-space": Ruler,
@@ -318,6 +362,12 @@ const NAV_ICONS: Record<NavTab, LucideIcon> = {
   "hovergallery": Images,
 };
 
+/** NAV_ICONS memuat setiap NavTab, jadi dipakai juga untuk memvalidasi URL. */
+function readHash(): NavTab {
+  const id = location.hash.replace(/^#\//, "");
+  return Object.prototype.hasOwnProperty.call(NAV_ICONS, id) ? (id as NavTab) : "home";
+}
+
 function NavIcon({ id }: { id: NavTab }) {
   const Icon = NAV_ICONS[id] ?? Square;
   return <Icon size={14} strokeWidth={1.75} aria-hidden="true" />;
@@ -325,57 +375,44 @@ function NavIcon({ id }: { id: NavTab }) {
 
 export default function App() {
   const t = useT();
-  const { locale, setLocale } = useLocaleState();
   const demoColumns = useMemo(() => makeDemoColumns(t), [t]);
-  const [theme, setTheme] = useState<Theme>(() => {
-    return (localStorage.getItem("theme") as Theme) || "light";
+  const [customTheme, setCustomTheme] = useState<ThemeConfig | null>(readCustomTheme);
+  const [theme, setTheme] = useState<string>(() => {
+    const stored = localStorage.getItem("theme");
+    return stored && (Object.prototype.hasOwnProperty.call(themes, stored) || (stored === "custom" && readCustomTheme())) ? stored : "light";
   });
+  const themeConfig: ThemeConfig =
+    theme === "custom" && customTheme ? customTheme : themes[theme as keyof typeof themes] ?? themes.light;
+  const useCustomTheme = (next: ThemeConfig) => {
+    setCustomTheme(next);
+    setTheme("custom");
+    localStorage.setItem(CUSTOM_THEME_KEY, JSON.stringify(next));
+  };
   const [fontTheme, setFontTheme] = useState<FontTheme>(() => {
     return (localStorage.getItem("font_theme") === "system" ? "system" : "host") as FontTheme;
   });
-  const [activeTab, setActiveTab] = useState<NavTab>("button");
-  const [searchQuery, setSearchQuery] = useState("");
-  const isNarrow = () => window.matchMedia("(max-width: 820px)").matches;
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
-    // Layar sempit: sidebar menjadi drawer dan tertutup saat pertama dibuka.
-    if (isNarrow()) return true;
-    return localStorage.getItem("sidebar_collapsed") === "true";
-  });
-
+  const [activeTab, setActiveTab] = useState<NavTab>(readHash);
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-font", fontTheme);
-    localStorage.setItem("font_theme", fontTheme);
-  }, [fontTheme]);
-
-  useEffect(() => {
-    if (!isNarrow()) localStorage.setItem("sidebar_collapsed", String(isSidebarCollapsed));
-  }, [isSidebarCollapsed]);
-
-  // Di layar sempit, tutup drawer setelah memilih halaman.
-  useEffect(() => {
-    if (isNarrow()) setIsSidebarCollapsed(true);
-  }, [activeTab]);
-
-  // Keyboard shortcut Ctrl+B or Cmd+B to toggle sidebar
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
-        e.preventDefault();
-        setIsSidebarCollapsed((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    const onHashChange = () => setActiveTab(readHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  };
+  useEffect(() => {
+    if (readHash() !== activeTab) location.hash = `#/${activeTab}`;
+    window.scrollTo(0, 0);
+  }, [activeTab]);
+  useEffect(() => {
+    const root = document.documentElement;
+    applyTheme(themeConfig);
+    // Pilihan "System UI" mengalahkan font bawaan tema (lihat :root[data-font] di index.css).
+    if (fontTheme === "system") {
+      root.style.removeProperty("--font-sans");
+      root.style.removeProperty("--font-display");
+    }
+    root.setAttribute("data-font", fontTheme);
+    localStorage.setItem("theme", theme);
+    localStorage.setItem("font_theme", fontTheme);
+  }, [theme, themeConfig, fontTheme]);
 
   // ================= STATE FOR PLAYGROUNDS =================
   // Button
@@ -531,7 +568,6 @@ export default function App() {
         { id: "segmented", name: "Segmented Control", status: "ready" },
         { id: "rating", name: "Rating", status: "ready" },
         { id: "slider", name: "Slider", status: "ready" },
-        { id: "form", name: "Form (Demo)", status: "ready" },
       ],
     },
     {
@@ -612,233 +648,103 @@ export default function App() {
     },
   ];
 
-  // Flat list for searches & fallback lookup
   const allItems = categories.flatMap((cat) => cat.items);
+  const page = (id: NavTab, name: string) => ({ id, name, status: "ready" as const });
+  const sections: NavSection[] = [
+    { id: "start", label: t("Getting Started"), desc: "", overview: "installation", groups: [{ category: t("Getting Started"), items: [page("installation", t("Installation"))] }] },
+    {
+      id: "foundations", label: "Foundations", overview: "foundations", desc: t("Keputusan dasar yang dipakai semua komponen. Baca ini sebelum merancang layar baru."),
+      groups: [{ category: "Foundations", items: [
+        page("principles", t("Prinsip desain")), page("tokens-colors", t("Colors")), page("tokens-type", t("Typography")),
+        page("tokens-space", t("Spacing & layout")), page("tokens-shape", t("Radius & elevation")), page("motion", t("Gerak")),
+        page("icons", t("Icons")), page("accessibility", t("Aksesibilitas")),
+      ] }],
+    },
+    { id: "brand", label: "Brand", overview: "brand", desc: t("Logo, suara, dan cara menulis."), groups: [{ category: "Brand", items: [page("brand-logo", "Logo"), page("brand-voice", t("Suara & tulisan"))] }] },
+    { id: "components", label: t("Komponen"), overview: "components", desc: t("Semua komponen, dikelompokkan menurut kegunaannya."), groups: categories },
+    {
+      id: "patterns", label: "Patterns", overview: "patterns", desc: t("Cara menggabungkan komponen untuk masalah yang sering muncul."),
+      groups: [{ category: "Patterns", items: [page("form", "Form"), page("pattern-feedback", t("Umpan balik & status")), page("pattern-destructive", t("Aksi destruktif"))] }],
+    },
+    { id: "themes", label: t("Tema"), overview: "themes", desc: t("Tema bawaan dan pembuat tema."), groups: [{ category: t("Tema"), items: [page("themes", t("Tema")), page("theme-generator", t("Theme generator"))] }] },
+  ];
+  const readyCount = allItems.filter((i) => i.status === "ready" && i.id !== "form").length;
+  const section = (id: string) => sections.find((x) => x.id === id)!;
+  /** Kartu ikhtisar; halaman tanpa deskripsi sendiri meminjam bentuk pratinjau yang paling mirip. */
+  const cards = (id: string, extra: Record<string, [string, string]> = {}) =>
+    section(id).groups.map((g) => ({
+      category: g.category,
+      items: g.items
+        .filter((i) => i.status !== "soon")
+        .map((i) => ({ id: i.id, title: i.name, desc: extra[i.id]?.[0] ?? (CARD_TEXT[i.id] ? t(CARD_TEXT[i.id][0]) : ""), thumb: extra[i.id]?.[1] })),
+    }));
 
   return (
-    <div className="app-layout">
-      {/* Sidebar with Collapsible Rail State */}
-      <aside className={`sidebar ${isSidebarCollapsed ? "collapsed" : ""}`}>
-        <div className="sidebar-brand">
-          {!isSidebarCollapsed ? (
-            <>
-              <div className="sidebar-brand-info">
-                <span
-                  className="brand-mini-logo"
-                  onClick={() => setIsSidebarCollapsed(false)}
-                  title="@/ui"
-                >
-                  PK
-                </span>
-                <span className="brand-title">@/ui</span>
-                <span className="version-pill">v{__UI_VERSION__}</span>
-              </div>
-              <button
-                className="sidebar-toggle-btn"
-                onClick={() => setIsSidebarCollapsed(true)}
-                title={t("Collapse sidebar (Ctrl+B)")}
-                aria-label={t("Collapse sidebar")}
-              >
-                <ChevronLeft size={13} strokeWidth={2.5} />
-              </button>
-            </>
-          ) : (
-            <>
-              <span
-                className="brand-mini-logo"
-                onClick={() => setIsSidebarCollapsed(false)}
-                title={t("Expand sidebar (@/ui)")}
-              >
-                PK
-              </span>
-              <button
-                className="sidebar-toggle-btn"
-                onClick={() => setIsSidebarCollapsed(false)}
-                title={t("Expand sidebar (Ctrl+B)")}
-                aria-label={t("Expand sidebar")}
-              >
-                <ChevronRight size={13} strokeWidth={2.5} />
-              </button>
-            </>
-          )}
-        </div>
-
-        {/* Search Box */}
-        <div className="search-box">
-          {!isSidebarCollapsed ? (
-            <input
-              type="text"
-              className="search-input"
-              placeholder={t("Search component...")}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          ) : (
-            <button
-              className="search-icon-btn"
-              onClick={() => setIsSidebarCollapsed(false)}
-              title={t("Search components")}
-              aria-label={t("Search components")}
-            >
-              <Search size={14} strokeWidth={2} />
-            </button>
-          )}
-        </div>
-
-        {/* Navigation Group: Docs */}
-        <div className="nav-group">
-          <div className="nav-group-title">{t("Documentation")}</div>
-          <ul className="nav-list">
-            <li>
-              <button
-                className={`nav-item-btn ${activeTab === "installation" ? "active" : ""}`}
-                onClick={() => setActiveTab("installation")}
-                title={isSidebarCollapsed ? t("Getting Started") : undefined}
-              >
-                <span className="nav-icon">
-                  <NavIcon id="installation" />
-                </span>
-                <span className="nav-label">{t("Getting Started")}</span>
-              </button>
-            </li>
-            {(
-              [
-                ["tokens-colors", t("Colors")],
-                ["tokens-type", t("Typography")],
-                ["tokens-space", t("Spacing & layout")],
-                ["tokens-shape", t("Radius & elevation")],
-                ["icons", t("Icons")],
-              ] as const
-            ).map(([id, label]) => (
-              <li key={id}>
-                <button
-                  className={`nav-item-btn ${activeTab === id ? "active" : ""}`}
-                  onClick={() => setActiveTab(id)}
-                  title={isSidebarCollapsed ? label : undefined}
-                >
-                  <span className="nav-icon">
-                    <NavIcon id={id} />
-                  </span>
-                  <span className="nav-label">{label}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Dynamic Category Navigation */}
-        {categories.map((catGroup) => {
-          const visibleItems = catGroup.items.filter((item) =>
-            item.name.toLowerCase().includes(searchQuery.toLowerCase())
-          );
-          if (visibleItems.length === 0) return null;
-
-          return (
-            <div className="nav-group" key={catGroup.category}>
-              <div className="nav-group-title">{catGroup.category}</div>
-              <ul className="nav-list">
-                {visibleItems.map((item) => (
-                  <li key={item.id}>
-                    <button
-                      className={`nav-item-btn ${activeTab === item.id ? "active" : ""}`}
-                      onClick={() => setActiveTab(item.id)}
-                      title={
-                        isSidebarCollapsed
-                          ? `${item.name}${item.status === "soon" ? " (Coming Soon)" : ""}`
-                          : undefined
-                      }
-                    >
-                      <span className="nav-icon">
-                        <NavIcon id={item.id} />
-                      </span>
-                      <span className="nav-label">{item.name}</span>
-                      {item.status === "soon" && <span className="pill-status pill-soon">{t("Soon")}</span>}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-
-        {/* Theme Switcher */}
-        <div className="sidebar-footer">
-          <button
-            className="theme-toggle-btn"
-            onClick={toggleTheme}
-            title={isSidebarCollapsed ? (theme === "dark" ? t("Switch to Light Mode") : t("Switch to Night Mode")) : undefined}
-          >
-            <span style={{ display: "inline-flex", alignItems: "center" }}>
-              {theme === "dark" ? (
-                <Moon size={14} strokeWidth={2} />
-              ) : (
-                <Sun size={14} strokeWidth={2} />
-              )}
-            </span>
-            <span>{theme === "dark" ? t("Night Mode") : t("Light Mode")}</span>
-          </button>
-        </div>
-      </aside>
-
-      {/* Main Content Area */}
-      {!isSidebarCollapsed && (
-        <div className="sidebar-scrim" onClick={() => setIsSidebarCollapsed(true)} aria-hidden="true" />
-      )}
-      <main className={`main-content ${isSidebarCollapsed ? "expanded-canvas" : ""}`}>
-        {/* Top Control Bar with quick collapse toggle */}
-        <div className="top-nav-bar">
-          <div className="top-bar-left">
-            <button
-              className="top-sidebar-toggle"
-              onClick={() => setIsSidebarCollapsed((prev) => !prev)}
-              title={t(isSidebarCollapsed ? "Expand sidebar (Ctrl+B)" : "Collapse sidebar (Ctrl+B)")}
-            >
-              <PanelLeft size={13} strokeWidth={2} />
-              <span>{isSidebarCollapsed ? t("Show Sidebar") : t("Collapse")}</span>
-            </button>
-          </div>
-
-          <div className="top-bar-right">
-            <div className="theme-segment" role="group" aria-label={t("Pilih mode tampilan")}>
-              <button type="button" className={theme === "light" ? "active" : ""} aria-pressed={theme === "light"} onClick={() => setTheme("light")}>
-                <Sun size={16} strokeWidth={1.75} />
-                {t("Light")}</button>
-              <button type="button" className={theme === "dark" ? "active" : ""} aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>
-                <Moon size={16} strokeWidth={1.75} />
-                {t("Night")}</button>
-            </div>
-            <div className="top-select">
-              <Combobox
-                size="sm"
-                searchable={false}
-                isClearable={false}
-                aria-label={t("Select language")}
-                value={locale}
-                onValueChange={(v) => setLocale(v as Locale)}
-                options={LOCALES.map((l) => ({ value: l, label: LOCALE_LABEL[l].native }))}
-              />
-            </div>
-            <div className="top-select top-select-font">
-              <Combobox
-                size="sm"
-                searchable={false}
-                isClearable={false}
-                aria-label={t("Pilih Font Tipografi")}
-                value={fontTheme}
-                onValueChange={(v) => setFontTheme(v as FontTheme)}
-                options={[
-                  { value: "host", label: "Host Grotesk + IBM Plex Mono" },
-                  { value: "system", label: "System UI" },
-                ]}
-              />
-            </div>
-          </div>
-        </div>
+    <Shell
+      pageId={activeTab}
+      sections={sections}
+      onNavigate={(id) => setActiveTab(id as NavTab)}
+      theme={theme}
+      hasCustomTheme={Boolean(customTheme)}
+      onThemeChange={setTheme}
+      font={fontTheme}
+      onFontChange={(v) => setFontTheme(v as FontTheme)}
+      version={__UI_VERSION__}
+    >
+        {activeTab === "home" && <Landing componentCount={readyCount} />}
+        {activeTab === "foundations" && (
+          <SectionOverview
+            art="foundations"
+            title="Foundations"
+            desc={section("foundations").desc}
+            groups={cards("foundations", {
+              principles: [t("Empat prinsip untuk memutuskan saat aturan yang lebih rinci tidak ada."), "list"],
+              "tokens-colors": [t("Palet, status, dan token semantik."), "avatar"],
+              "tokens-type": [t("Keluarga font dan skala ukuran."), "field"],
+              "tokens-space": [t("Skala spacing dan aturan grid."), "table"],
+              "tokens-shape": [t("Radius sudut dan tingkat bayangan."), "card"],
+              motion: [t("Durasi dan easing."), "slider"],
+              icons: [t("Pustaka ikon dan cara memakainya."), "stars"],
+              accessibility: [t("Target dasar: WCAG 2.1 AA."), "check"],
+            })}
+          />
+        )}
+        {activeTab === "brand" && (
+          <SectionOverview
+            art="brand"
+            title="Brand"
+            desc={section("brand").desc}
+            groups={cards("brand", {
+              "brand-logo": [t("Monogram, ruang kosong, dan larangan."), "avatar"],
+              "brand-voice": [t("Cara menulis label, error, dan keadaan kosong."), "banner"],
+            })}
+          />
+        )}
+        {activeTab === "components" && <SectionOverview art="components" title={t("Komponen")} desc={section("components").desc} groups={cards("components")} />}
+        {activeTab === "patterns" && (
+          <SectionOverview
+            art="patterns"
+            title="Patterns"
+            desc={section("patterns").desc}
+            groups={cards("patterns", {
+              form: [t("Menggabungkan kontrol menjadi satu form."), "field"],
+              "pattern-feedback": [t("Memuat, berhasil, gagal, dan kosong."), "banner"],
+              "pattern-destructive": [t("Konfirmasi sebelum menghapus."), "dialog"],
+            })}
+          />
+        )}
+        {activeTab === "principles" && <PrinciplesPage />}
+        {activeTab === "motion" && <MotionPage />}
+        {activeTab === "accessibility" && <AccessibilityPage />}
+        {activeTab === "brand-logo" && <LogoPage />}
+        {activeTab === "brand-voice" && <VoicePage />}
+        {activeTab === "pattern-feedback" && <FeedbackPatternPage />}
+        {activeTab === "pattern-destructive" && <DestructivePatternPage />}
 
         {/* ================= FORM DEMO ================= */}
         {activeTab === "form" && (
           <div>
-            <div className="breadcrumb">{t("Components / Forms & Inputs / Form")}</div>
+            <div className="breadcrumb">Patterns / Form</div>
             <header className="page-header">
               <h1 className="page-title">Form</h1>
               <p className="page-desc">
@@ -852,6 +758,17 @@ export default function App() {
           </div>
         )}
 
+        {activeTab === "themes" && (
+          <ThemeGalleryPage
+            active={theme}
+            onSelect={setTheme}
+            onEdit={(config) => {
+              useCustomTheme(config);
+              setActiveTab("theme-generator");
+            }}
+          />
+        )}
+        {activeTab === "theme-generator" && <ThemeGeneratorPage initial={themeConfig} onApply={useCustomTheme} />}
         {activeTab === "tokens-colors" && <ColorsPage />}
         {activeTab === "tokens-type" && <TypographyPage />}
         {activeTab === "tokens-space" && <SpacingPage />}
@@ -878,7 +795,7 @@ export default function App() {
                 <span>{t("Install Package")}</span>
               </div>
               <CodeEditor
-                code={`pnpm add @pradnyakuswara/ui\n# atau\nnpm install @pradnyakuswara/ui`}
+                code={`pnpm add @kojidev-io/nirma-ui\n# atau\nnpm install @kojidev-io/nirma-ui`}
                 language="bash"
                 filename="terminal.sh"
                 breadcrumb="terminal > install package"
@@ -891,8 +808,8 @@ export default function App() {
                 <span>{t("Import CSS & Components")}</span>
               </div>
               <CodeEditor
-                code={`import "@pradnyakuswara/ui/styles.css";
-import { Button, Input, Select, DatePicker } from "@pradnyakuswara/ui";
+                code={`import "@kojidev-io/nirma-ui/styles.css";
+import { Button, Input, Select, DatePicker } from "@kojidev-io/nirma-ui";
 
 export default function App() {
   return (
@@ -927,7 +844,7 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Variant:")}</label>
-                    <select
+                    <Pick aria-label={t("Variant:")}
                       className="select-control"
                       value={inputVariant}
                       onChange={(e) => setInputVariant(e.target.value as any)}
@@ -935,12 +852,12 @@ export default function App() {
                       <option value="default">default</option>
                       <option value="filled">filled</option>
                       <option value="flushed">flushed</option>
-                    </select>
+                    </Pick>
                   </div>
 
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={inputSize}
                       onChange={(e) => setInputSize(e.target.value as any)}
@@ -948,24 +865,14 @@ export default function App() {
                       <option value="sm">sm (32px)</option>
                       <option value="md">md (40px)</option>
                       <option value="lg">lg (48px)</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={inputHasError}
-                      onChange={(e) => setInputHasError(e.target.checked)}
-                    />
-                    {t("Error State")}</label>
+                  <Check checked={inputHasError}
+                      onChange={(e) => setInputHasError(e.target.checked)} label={<>{t("Error State")}</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={inputDisabled}
-                      onChange={(e) => setInputDisabled(e.target.checked)}
-                    />
-                    {t("Disabled")}</label>
+                  <Check checked={inputDisabled}
+                      onChange={(e) => setInputDisabled(e.target.checked)} label={<>{t("Disabled")}</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -1031,7 +938,7 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={textareaSize}
                       onChange={(e) => setTextareaSize(e.target.value as any)}
@@ -1039,29 +946,18 @@ export default function App() {
                       <option value="sm">sm</option>
                       <option value="md">md</option>
                       <option value="lg">lg</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={textareaShowCount}
-                      onChange={(e) => setTextareaShowCount(e.target.checked)}
-                    />
-                    {t("Show Character Count")}</label>
+                  <Check checked={textareaShowCount}
+                      onChange={(e) => setTextareaShowCount(e.target.checked)} label={<>{t("Show Character Count")}</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={textareaAutoResize}
-                      onChange={(e) => setTextareaAutoResize(e.target.checked)}
-                    />
-                    autoResize
-                  </label>
+                  <Check checked={textareaAutoResize}
+                      onChange={(e) => setTextareaAutoResize(e.target.checked)} label={<>autoResize</>} />
 
                   <div className="tool-group">
                     <label>resize:</label>
-                    <select
+                    <Pick aria-label="resize"
                       className="select-control"
                       value={textareaResize}
                       disabled={textareaAutoResize}
@@ -1071,7 +967,7 @@ export default function App() {
                       <option value="vertical">vertical</option>
                       <option value="horizontal">horizontal</option>
                       <option value="both">both</option>
-                    </select>
+                    </Pick>
                   </div>
                 </div>
 
@@ -1133,7 +1029,7 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={selectSize}
                       onChange={(e) => setSelectSize(e.target.value as any)}
@@ -1141,16 +1037,11 @@ export default function App() {
                       <option value="sm">sm</option>
                       <option value="md">md</option>
                       <option value="lg">lg</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={selectHasError}
-                      onChange={(e) => setSelectHasError(e.target.checked)}
-                    />
-                    {t("Error State")}</label>
+                  <Check checked={selectHasError}
+                      onChange={(e) => setSelectHasError(e.target.checked)} label={<>{t("Error State")}</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -1212,7 +1103,7 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={switchSize}
                       onChange={(e) => setSwitchSize(e.target.value as any)}
@@ -1220,17 +1111,11 @@ export default function App() {
                       <option value="sm">sm</option>
                       <option value="md">md</option>
                       <option value="lg">lg</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={switchLabelLeft}
-                      onChange={(e) => setSwitchLabelLeft(e.target.checked)}
-                    />
-                    labelPosition="left"
-                  </label>
+                  <Check checked={switchLabelLeft}
+                      onChange={(e) => setSwitchLabelLeft(e.target.checked)} label={<>labelPosition="left"</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -1299,7 +1184,7 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={cbSize}
                       onChange={(e) => setCbSize(e.target.value as any)}
@@ -1307,16 +1192,11 @@ export default function App() {
                       <option value="sm">sm</option>
                       <option value="md">md</option>
                       <option value="lg">lg</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={cbIndet}
-                      onChange={(e) => setCbIndet(e.target.checked)}
-                    />
-                    {t("Parent Indeterminate")}</label>
+                  <Check checked={cbIndet}
+                      onChange={(e) => setCbIndet(e.target.checked)} label={<>{t("Parent Indeterminate")}</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -1393,26 +1273,26 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Variant:")}</label>
-                    <select
+                    <Pick aria-label={t("Variant:")}
                       className="select-control"
                       value={radioVariant}
                       onChange={(e) => setRadioVariant(e.target.value as any)}
                     >
                       <option value="card">{t("card (Kartu Interaktif)")}</option>
                       <option value="default">{t("default (Standar)")}</option>
-                    </select>
+                    </Pick>
                   </div>
 
                   <div className="tool-group">
                     <label>{t("Orientation:")}</label>
-                    <select
+                    <Pick aria-label={t("Orientation:")}
                       className="select-control"
                       value={radioOrientation}
                       onChange={(e) => setRadioOrientation(e.target.value as any)}
                     >
                       <option value="horizontal">horizontal</option>
                       <option value="vertical">vertical</option>
-                    </select>
+                    </Pick>
                   </div>
                 </div>
 
@@ -1560,7 +1440,7 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={dateSize}
                       onChange={(e) => setDateSize(e.target.value as any)}
@@ -1568,55 +1448,23 @@ export default function App() {
                       <option value="sm">sm</option>
                       <option value="md">md</option>
                       <option value="lg">lg</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={dateShowPresets}
-                      onChange={(e) => setDateShowPresets(e.target.checked)}
-                    />
-                    {t("Show Quick Presets")}</label>
+                  <Check checked={dateShowPresets}
+                      onChange={(e) => setDateShowPresets(e.target.checked)} label={<>{t("Show Quick Presets")}</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={weekStartMonday}
-                      onChange={(e) => setWeekStartMonday(e.target.checked)}
-                    />
-                    firstDayOfWeek = 1
-                  </label>
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={disableWeekend}
-                      onChange={(e) => setDisableWeekend(e.target.checked)}
-                    />
-                    {t("isDateDisabled: akhir pekan")}</label>
+                  <Check checked={weekStartMonday}
+                      onChange={(e) => setWeekStartMonday(e.target.checked)} label={<>firstDayOfWeek = 1</>} />
+                  <Check checked={disableWeekend}
+                      onChange={(e) => setDisableWeekend(e.target.checked)} label={<>{t("isDateDisabled: akhir pekan")}</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={limitMonth}
-                      onChange={(e) => setLimitMonth(e.target.checked)}
-                    />
-                    {t("minDate / maxDate: Okt 2026")}</label>
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={dateClearable}
-                      onChange={(e) => setDateClearable(e.target.checked)}
-                    />
-                    isClearable
-                  </label>
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={dateCustomFormat}
-                      onChange={(e) => setDateCustomFormat(e.target.checked)}
-                    />
-                    {t("formatDisplay: tanggal panjang")}</label>
+                  <Check checked={limitMonth}
+                      onChange={(e) => setLimitMonth(e.target.checked)} label={<>{t("minDate / maxDate: Okt 2026")}</>} />
+                  <Check checked={dateClearable}
+                      onChange={(e) => setDateClearable(e.target.checked)} label={<>isClearable</>} />
+                  <Check checked={dateCustomFormat}
+                      onChange={(e) => setDateCustomFormat(e.target.checked)} label={<>{t("formatDisplay: tanggal panjang")}</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -1675,7 +1523,7 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={timeSize}
                       onChange={(e) => setTimeSize(e.target.value as any)}
@@ -1683,20 +1531,14 @@ export default function App() {
                       <option value="sm">sm</option>
                       <option value="md">md</option>
                       <option value="lg">lg</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={timeUse12}
-                      onChange={(e) => setTimeUse12(e.target.checked)}
-                    />
-                    use12Hours
-                  </label>
+                  <Check checked={timeUse12}
+                      onChange={(e) => setTimeUse12(e.target.checked)} label={<>use12Hours</>} />
                   <div className="tool-group">
                     <label>minuteStep:</label>
-                    <select
+                    <Pick aria-label="minuteStep"
                       className="select-control"
                       value={timeStep}
                       onChange={(e) => setTimeStep(Number(e.target.value))}
@@ -1705,7 +1547,7 @@ export default function App() {
                       <option value={5}>5</option>
                       <option value={15}>15</option>
                       <option value={30}>30</option>
-                    </select>
+                    </Pick>
                   </div>
                 </div>
 
@@ -1760,7 +1602,7 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={dateTimeSize}
                       onChange={(e) => setDateTimeSize(e.target.value as any)}
@@ -1768,40 +1610,18 @@ export default function App() {
                       <option value="sm">sm</option>
                       <option value="md">md</option>
                       <option value="lg">lg</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={dateTimeUse12}
-                      onChange={(e) => setDateTimeUse12(e.target.checked)}
-                    />
-                    use12Hours
-                  </label>
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={weekStartMonday}
-                      onChange={(e) => setWeekStartMonday(e.target.checked)}
-                    />
-                    firstDayOfWeek = 1
-                  </label>
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={disableWeekend}
-                      onChange={(e) => setDisableWeekend(e.target.checked)}
-                    />
-                    {t("isDateDisabled: akhir pekan")}</label>
+                  <Check checked={dateTimeUse12}
+                      onChange={(e) => setDateTimeUse12(e.target.checked)} label={<>use12Hours</>} />
+                  <Check checked={weekStartMonday}
+                      onChange={(e) => setWeekStartMonday(e.target.checked)} label={<>firstDayOfWeek = 1</>} />
+                  <Check checked={disableWeekend}
+                      onChange={(e) => setDisableWeekend(e.target.checked)} label={<>{t("isDateDisabled: akhir pekan")}</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={limitMonth}
-                      onChange={(e) => setLimitMonth(e.target.checked)}
-                    />
-                    {t("minDate / maxDate: Okt 2026")}</label>
+                  <Check checked={limitMonth}
+                      onChange={(e) => setLimitMonth(e.target.checked)} label={<>{t("minDate / maxDate: Okt 2026")}</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -1856,21 +1676,11 @@ export default function App() {
               <h2 className="section-heading">{t("Date Range Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={weekStartMonday}
-                      onChange={(e) => setWeekStartMonday(e.target.checked)}
-                    />
-                    {t("firstDayOfWeek = 1 (Senin)")}</label>
+                  <Check checked={weekStartMonday}
+                      onChange={(e) => setWeekStartMonday(e.target.checked)} label={<>{t("firstDayOfWeek = 1 (Senin)")}</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={limitMonth}
-                      onChange={(e) => setLimitMonth(e.target.checked)}
-                    />
-                    {t("minDate / maxDate: Okt 2026")}</label>
+                  <Check checked={limitMonth}
+                      onChange={(e) => setLimitMonth(e.target.checked)} label={<>{t("minDate / maxDate: Okt 2026")}</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2.5rem" }}>
@@ -1920,38 +1730,23 @@ export default function App() {
               <h2 className="section-heading">{t("Inline Calendar Playground")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={weekStartMonday}
-                      onChange={(e) => setWeekStartMonday(e.target.checked)}
-                    />
-                    {t("firstDayOfWeek = 1 (Senin)")}</label>
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={disableWeekend}
-                      onChange={(e) => setDisableWeekend(e.target.checked)}
-                    />
-                    {t("isDateDisabled: akhir pekan")}</label>
+                  <Check checked={weekStartMonday}
+                      onChange={(e) => setWeekStartMonday(e.target.checked)} label={<>{t("firstDayOfWeek = 1 (Senin)")}</>} />
+                  <Check checked={disableWeekend}
+                      onChange={(e) => setDisableWeekend(e.target.checked)} label={<>{t("isDateDisabled: akhir pekan")}</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={limitMonth}
-                      onChange={(e) => setLimitMonth(e.target.checked)}
-                    />
-                    {t("minDate / maxDate: Okt 2026")}</label>
+                  <Check checked={limitMonth}
+                      onChange={(e) => setLimitMonth(e.target.checked)} label={<>{t("minDate / maxDate: Okt 2026")}</>} />
                   <div className="tool-group">
                     <label>{t("mode:")}</label>
-                    <select
+                    <Pick aria-label={t("mode:")}
                       className="select-control"
                       value={calMode}
                       onChange={(e) => setCalMode(e.target.value as "single" | "range")}
                     >
                       <option value="single">single</option>
                       <option value="range">range</option>
-                    </select>
+                    </Pick>
                   </div>
                 </div>
 
@@ -2018,7 +1813,7 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Variant:")}</label>
-                    <select
+                    <Pick aria-label={t("Variant:")}
                       className="select-control"
                       value={btnVariant}
                       onChange={(e) => setBtnVariant(e.target.value as any)}
@@ -2028,12 +1823,12 @@ export default function App() {
                       <option value="outline">outline</option>
                       <option value="ghost">ghost</option>
                       <option value="danger">danger</option>
-                    </select>
+                    </Pick>
                   </div>
 
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={btnSize}
                       onChange={(e) => setBtnSize(e.target.value as any)}
@@ -2041,40 +1836,21 @@ export default function App() {
                       <option value="sm">sm</option>
                       <option value="md">md</option>
                       <option value="lg">lg</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={btnLoading}
-                      onChange={(e) => setBtnLoading(e.target.checked)}
-                    />
-                    isLoading
-                  </label>
+                  <Check checked={btnLoading}
+                      onChange={(e) => setBtnLoading(e.target.checked)} label={<>isLoading</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={btnDisabled}
-                      onChange={(e) => setBtnDisabled(e.target.checked)}
-                    />
-                    disabled
-                  </label>
+                  <Check checked={btnDisabled}
+                      onChange={(e) => setBtnDisabled(e.target.checked)} label={<>disabled</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={btnFullWidth}
-                      onChange={(e) => setBtnFullWidth(e.target.checked)}
-                    />
-                    fullWidth
-                  </label>
+                  <Check checked={btnFullWidth}
+                      onChange={(e) => setBtnFullWidth(e.target.checked)} label={<>fullWidth</>} />
 
                   <div className="tool-group">
                     <label>{t("Text:")}</label>
-                    <input
-                      type="text"
+                    <Text aria-label={t("Text:")} 
                       className="select-control"
                       value={btnText}
                       onChange={(e) => setBtnText(e.target.value)}
@@ -2181,62 +1957,25 @@ export default function App() {
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select className="select-control" value={tblSize} onChange={(e) => setTblSize(e.target.value as any)}>
+                    <Pick aria-label={t("Size:")} className="select-control" value={tblSize} onChange={(e) => setTblSize(e.target.value as any)}>
                       <option value="sm">sm</option>
                       <option value="md">md</option>
                       <option value="lg">lg</option>
-                    </select>
+                    </Pick>
                   </div>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblSelectable} onChange={(e) => setTblSelectable(e.target.checked)} />
-                    selectable
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblSearchable} onChange={(e) => setTblSearchable(e.target.checked)} />
-                    searchable
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblPagination} onChange={(e) => setTblPagination(e.target.checked)} />
-                    pagination
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblStriped} onChange={(e) => setTblStriped(e.target.checked)} />
-                    striped
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblHoverable} onChange={(e) => setTblHoverable(e.target.checked)} />
-                    hoverable
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblBordered} onChange={(e) => setTblBordered(e.target.checked)} />
-                    bordered
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblSticky} onChange={(e) => setTblSticky(e.target.checked)} />
-                    stickyHeader
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblResizable} onChange={(e) => setTblResizable(e.target.checked)} />
-                    resizableColumns
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblStickyCol} onChange={(e) => setTblStickyCol(e.target.checked)} />
-                    stickyFirstColumn
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblExpand} onChange={(e) => { setTblExpand(e.target.checked); if (e.target.checked) setTblVirtual(false); }} />
-                    renderSubRow
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblVirtual} onChange={(e) => { setTblVirtual(e.target.checked); if (e.target.checked) { setTblExpand(false); setTblPagination(false); } }} />
-                    {t("virtualize (500 baris)")}</label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblLoading} onChange={(e) => setTblLoading(e.target.checked)} />
-                    isLoading
-                  </label>
-                  <label className="checkbox-label">
-                    <input type="checkbox" checked={tblEmpty} onChange={(e) => setTblEmpty(e.target.checked)} />
-                    {t("data kosong")}</label>
+                  <Check checked={tblSelectable} onChange={(e) => setTblSelectable(e.target.checked)} label={<>selectable</>} />
+                  <Check checked={tblSearchable} onChange={(e) => setTblSearchable(e.target.checked)} label={<>searchable</>} />
+                  <Check checked={tblPagination} onChange={(e) => setTblPagination(e.target.checked)} label={<>pagination</>} />
+                  <Check checked={tblStriped} onChange={(e) => setTblStriped(e.target.checked)} label={<>striped</>} />
+                  <Check checked={tblHoverable} onChange={(e) => setTblHoverable(e.target.checked)} label={<>hoverable</>} />
+                  <Check checked={tblBordered} onChange={(e) => setTblBordered(e.target.checked)} label={<>bordered</>} />
+                  <Check checked={tblSticky} onChange={(e) => setTblSticky(e.target.checked)} label={<>stickyHeader</>} />
+                  <Check checked={tblResizable} onChange={(e) => setTblResizable(e.target.checked)} label={<>resizableColumns</>} />
+                  <Check checked={tblStickyCol} onChange={(e) => setTblStickyCol(e.target.checked)} label={<>stickyFirstColumn</>} />
+                  <Check checked={tblExpand} onChange={(e) => { setTblExpand(e.target.checked); if (e.target.checked) setTblVirtual(false); }} label={<>renderSubRow</>} />
+                  <Check checked={tblVirtual} onChange={(e) => { setTblVirtual(e.target.checked); if (e.target.checked) { setTblExpand(false); setTblPagination(false); } }} label={<>{t("virtualize (500 baris)")}</>} />
+                  <Check checked={tblLoading} onChange={(e) => setTblLoading(e.target.checked)} label={<>isLoading</>} />
+                  <Check checked={tblEmpty} onChange={(e) => setTblEmpty(e.target.checked)} label={<>{t("data kosong")}</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ display: "block" }}>
@@ -2271,7 +2010,7 @@ export default function App() {
                 </div>
 
                 <CodeEditor
-                  code={`import { Table, createColumnHelper } from "@pradnyakuswara/ui";
+                  code={`import { Table, createColumnHelper } from "@kojidev-io/nirma-ui";
 
 type User = { id: number; name: string; email: string; role: string };
 
@@ -2313,7 +2052,7 @@ const columns = [
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Variant:")}</label>
-                    <select
+                    <Pick aria-label={t("Variant:")}
                       className="select-control"
                       value={badgeVariant}
                       onChange={(e) => setBadgeVariant(e.target.value as any)}
@@ -2325,12 +2064,12 @@ const columns = [
                       <option value="warning">warning</option>
                       <option value="danger">danger</option>
                       <option value="outline">outline</option>
-                    </select>
+                    </Pick>
                   </div>
 
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={badgeSize}
                       onChange={(e) => setBadgeSize(e.target.value as any)}
@@ -2338,48 +2077,25 @@ const columns = [
                       <option value="sm">sm</option>
                       <option value="md">md</option>
                       <option value="lg">lg</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={badgeDot}
-                      onChange={(e) => setBadgeDot(e.target.checked)}
-                    />
-                    {t("Status Dot")}</label>
+                  <Check checked={badgeDot}
+                      onChange={(e) => setBadgeDot(e.target.checked)} label={<>{t("Status Dot")}</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={badgePing}
+                  <Check checked={badgePing}
                       disabled={!badgeDot}
-                      onChange={(e) => setBadgePing(e.target.checked)}
-                    />
-                    {t("Pulsing Ping")}</label>
+                      onChange={(e) => setBadgePing(e.target.checked)} label={<>{t("Pulsing Ping")}</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={badgeIcon}
-                      onChange={(e) => setBadgeIcon(e.target.checked)}
-                    />
-                    icon
-                  </label>
+                  <Check checked={badgeIcon}
+                      onChange={(e) => setBadgeIcon(e.target.checked)} label={<>icon</>} />
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={badgeRemovable}
-                      onChange={(e) => { setBadgeRemovable(e.target.checked); setBadgeRemoved(false); }}
-                    />
-                    onRemove
-                  </label>
+                  <Check checked={badgeRemovable}
+                      onChange={(e) => { setBadgeRemovable(e.target.checked); setBadgeRemoved(false); }} label={<>onRemove</>} />
 
                   <div className="tool-group">
                     <label>{t("Text:")}</label>
-                    <input
-                      type="text"
+                    <Text aria-label={t("Text:")} 
                       className="select-control"
                       value={badgeText}
                       onChange={(e) => setBadgeText(e.target.value)}
@@ -2457,7 +2173,7 @@ const columns = [
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Variant:")}</label>
-                    <select
+                    <Pick aria-label={t("Variant:")}
                       className="select-control"
                       value={cardVariant}
                       onChange={(e) => setCardVariant(e.target.value as any)}
@@ -2465,16 +2181,11 @@ const columns = [
                       <option value="default">default</option>
                       <option value="outline">outline</option>
                       <option value="ghost">ghost</option>
-                    </select>
+                    </Pick>
                   </div>
 
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={cardHoverable}
-                      onChange={(e) => setCardHoverable(e.target.checked)}
-                    />
-                    {t("hoverable (elevate on hover)")}</label>
+                  <Check checked={cardHoverable}
+                      onChange={(e) => setCardHoverable(e.target.checked)} label={<>{t("hoverable (elevate on hover)")}</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2rem" }}>
@@ -2544,14 +2255,8 @@ const columns = [
               <h2 className="section-heading">{t("Single Open (FAQ Pattern)")}</h2>
               <div className="preview-box">
                 <div className="playground-toolbar">
-                  <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={accCollapsible}
-                      onChange={(e) => setAccCollapsible(e.target.checked)}
-                    />
-                    collapsible
-                  </label>
+                  <Check checked={accCollapsible}
+                      onChange={(e) => setAccCollapsible(e.target.checked)} label={<>collapsible</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2rem" }}>
@@ -2560,7 +2265,7 @@ const columns = [
                       <AccordionItem value="item-1">
                         <AccordionTrigger>{t("Bagaimana cara menginstal library ini?")}</AccordionTrigger>
                         <AccordionContent>
-                          {t("Jalankan")}{" "}<code>pnpm add @pradnyakuswara/ui</code> {t("di direktori proyek Anda. Jangan lupa untuk mengimpor file CSS")}{" "}<code>@pradnyakuswara/ui/styles.css</code> {t("di entry file utama.")}</AccordionContent>
+                          {t("Jalankan")}{" "}<code>pnpm add @kojidev-io/nirma-ui</code> {t("di direktori proyek Anda. Jangan lupa untuk mengimpor file CSS")}{" "}<code>@kojidev-io/nirma-ui/styles.css</code> {t("di entry file utama.")}</AccordionContent>
                       </AccordionItem>
 
                       <AccordionItem value="item-2">
@@ -2583,7 +2288,7 @@ const columns = [
   <AccordionItem value="item-1">
     <AccordionTrigger>Bagaimana cara menginstal library ini?</AccordionTrigger>
     <AccordionContent>
-      Jalankan \`pnpm add @pradnyakuswara/ui\` di terminal Anda.
+      Jalankan \`pnpm add @kojidev-io/nirma-ui\` di terminal Anda.
     </AccordionContent>
   </AccordionItem>
 </Accordion>`}
@@ -2614,7 +2319,7 @@ const columns = [
                 <div className="playground-toolbar">
                   <div className="tool-group">
                     <label>{t("Size:")}</label>
-                    <select
+                    <Pick aria-label={t("Size:")}
                       className="select-control"
                       value={avatarSize}
                       onChange={(e) => setAvatarSize(e.target.value as any)}
@@ -2624,12 +2329,12 @@ const columns = [
                       <option value="md">md (40px)</option>
                       <option value="lg">lg (48px)</option>
                       <option value="xl">xl (64px)</option>
-                    </select>
+                    </Pick>
                   </div>
 
                   <div className="tool-group">
                     <label>{t("Shape:")}</label>
-                    <select
+                    <Pick aria-label={t("Shape:")}
                       className="select-control"
                       value={avatarShape}
                       onChange={(e) => setAvatarShape(e.target.value as any)}
@@ -2637,12 +2342,12 @@ const columns = [
                       <option value="circle">circle</option>
                       <option value="rounded">rounded</option>
                       <option value="square">square</option>
-                    </select>
+                    </Pick>
                   </div>
 
                   <div className="tool-group">
                     <label>{t("Status:")}</label>
-                    <select
+                    <Pick aria-label={t("Status:")}
                       className="select-control"
                       value={avatarStatus}
                       onChange={(e) => setAvatarStatus(e.target.value as any)}
@@ -2651,7 +2356,7 @@ const columns = [
                       <option value="busy">busy</option>
                       <option value="away">away</option>
                       <option value="offline">offline</option>
-                    </select>
+                    </Pick>
                   </div>
                 </div>
 
@@ -2863,7 +2568,6 @@ const columns = [
             </div>
           </div>
         )}
-      </main>
-    </div>
+    </Shell>
   );
 }

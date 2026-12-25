@@ -1,0 +1,5 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: var(--space-4); }
+.actions, .chips, .logos, .demo { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.logoBox { margin: 0; display: grid; place-items: center; width: 180px; height: 180px; border: 1px solid var(--border-color); border-radius: var(--radius-lg); }
+.logoBox[data-on="dark"] { background: #0e1a2b; }
+.fill { flex: 1; min-width: 160px; }

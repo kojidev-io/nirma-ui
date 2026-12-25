@@ -33,7 +33,7 @@
   padding: 0.85rem 1.15rem;
   border-radius: var(--radius-lg);
   background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
   align-items: center;
 }
 
@@ -55,7 +55,7 @@
   flex-shrink: 0;
   border-radius: 50%;
   background-color: var(--control-bg);
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

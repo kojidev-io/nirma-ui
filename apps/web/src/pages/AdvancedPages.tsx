@@ -13,7 +13,7 @@ import {
   type DropdownMenuItem,
   type MegaMenuItem,
   type MenubarMenu,
-} from "@pradnyakuswara/ui";
+} from "@kojidev-io/nirma-ui";
 import { Check, Page, Select } from "./ExtraPages";
 import { useT } from "../i18n";
 

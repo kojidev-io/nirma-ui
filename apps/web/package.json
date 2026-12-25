@@ -10,7 +10,7 @@
     "check:docs": "node scripts/check-props-docs.mjs"
   },
   "dependencies": {
-    "@pradnyakuswara/ui": "workspace:*",
+    "@kojidev-io/nirma-ui": "workspace:*",
     "lucide-react": "^1.74.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

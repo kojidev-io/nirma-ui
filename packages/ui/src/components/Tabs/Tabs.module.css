@@ -13,7 +13,7 @@
 }
 
 .underline {
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: var(--ui-border, 1px) solid var(--border-color);
 }
 
 .pill {

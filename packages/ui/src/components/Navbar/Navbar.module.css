@@ -1,12 +1,12 @@
 .navbar { background: var(--bg-surface); font-family: inherit; width: 100%; }
-.bordered { border-bottom: 1px solid var(--border-color); }
+.bordered { border-bottom: var(--ui-border, 1px) solid var(--border-color); }
 .sticky { position: sticky; top: 0; z-index: 50; }
-.bar { position: relative; display: flex; align-items: center; gap: 1.5rem; height: 56px; padding: 0 1rem; }
-.brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--text-primary); }
-.nav { display: flex; align-items: center; gap: 0.25rem; flex: 1; }
-.actions { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+.bar { position: relative; display: flex; align-items: center; gap: calc(1.5rem * var(--ui-space, 1)); height: 56px; padding: 0 calc(1rem * var(--ui-space, 1)); }
+.brand { display: flex; align-items: center; gap: calc(0.5rem * var(--ui-space, 1)); font-weight: 600; color: var(--text-primary); }
+.nav { display: flex; align-items: center; gap: calc(0.25rem * var(--ui-space, 1)); flex: 1; }
+.actions { display: flex; align-items: center; gap: calc(0.5rem * var(--ui-space, 1)); margin-left: auto; }
 .link {
-  display: inline-flex; align-items: center; height: 32px; padding: 0 0.75rem;
+  display: inline-flex; align-items: center; height: 32px; padding: 0 calc(0.75rem * var(--ui-space, 1));
   font-size: 0.875rem; font-weight: 500; text-decoration: none;
   color: var(--text-secondary); border-radius: var(--radius-md);
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -17,7 +17,7 @@
 .burger {
   display: none; align-items: center; justify-content: center; width: 34px; height: 34px;
   margin-left: auto; padding: 0; color: var(--text-primary); background: transparent;
-  border: 1px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer;
+  border: var(--ui-border, 1px) solid var(--border-color); border-radius: var(--radius-md); cursor: pointer;
 }
 .burger:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ui-primary-ring); }
 @media (max-width: 720px) {
@@ -25,8 +25,8 @@
   .actions { margin-left: 0; }
   .nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
-    flex-direction: column; align-items: stretch; gap: 0.125rem; padding: 0.5rem;
-    background: var(--bg-surface); border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow-2);
+    flex-direction: column; align-items: stretch; gap: 0.125rem; padding: calc(0.5rem * var(--ui-space, 1));
+    background: var(--bg-surface); border-bottom: var(--ui-border, 1px) solid var(--border-color); box-shadow: var(--shadow-2);
   }
   .nav.open { display: flex; }
   .link { height: 40px; }

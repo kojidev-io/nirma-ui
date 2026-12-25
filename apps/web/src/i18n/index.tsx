@@ -1,13 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { I18nProvider } from "@pradnyakuswara/ui";
+import { I18nProvider } from "@kojidev-io/nirma-ui";
 import { DEFAULT_LOCALE, LOCALES, buildDictionary, interpolate, translate, type Locale, type TranslateVars } from "./core";
 import { UI_ENTRIES } from "./entries.ui";
 import { PROPS_ENTRIES } from "./entries.props";
+import { FOUNDATION_ENTRIES } from "./entries.foundation";
+import { CARD_TEXT } from "./entries.cards";
+import { USAGE } from "./entries.usage";
 
 export { LOCALES, LOCALE_LABEL, DEFAULT_LOCALE } from "./core";
 export type { Locale } from "./core";
 
-const DICTIONARY = buildDictionary(UI_ENTRIES, PROPS_ENTRIES);
+const DICTIONARY = buildDictionary(UI_ENTRIES, PROPS_ENTRIES, FOUNDATION_ENTRIES, Object.values(CARD_TEXT), Object.values(USAGE).flat());
 const STORAGE_KEY = "ui-docs-locale";
 
 /** `t("Antara {min} dan {max}", { min: 1, max: 5 })` — penanda `{nama}` diganti dari `vars`. */

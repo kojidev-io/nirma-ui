@@ -17,7 +17,7 @@
   max-height: calc(100vh - var(--space-8));
   border-radius: var(--radius-lg);
   background-color: var(--bg-elevated);
-  border: 1px solid var(--card-border, var(--border-color));
+  border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
   box-shadow: var(--shadow-3);
   color: var(--text-primary);
   font-family: inherit;
@@ -107,7 +107,7 @@
   justify-content: flex-end;
   gap: var(--space-2);
   padding: var(--space-4) var(--space-6);
-  border-top: 1px solid var(--border-subtle);
+  border-top: var(--ui-border, 1px) solid var(--border-subtle);
 }
 
 @keyframes fadeIn {

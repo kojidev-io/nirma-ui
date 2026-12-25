@@ -5,8 +5,8 @@
   gap: 0.5rem;
   font-family: inherit;
   font-weight: var(--weight-bold);
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
+  border-radius: var(--radius-field, var(--radius-sm));
+  border: var(--ui-border, 1px) solid transparent;
   cursor: pointer;
   transition: background-color 0.15s var(--ease-standard), border-color 0.15s var(--ease-standard), color 0.15s var(--ease-standard);
   text-decoration: none;
@@ -67,7 +67,7 @@
 
 .danger {
   background: var(--ui-danger);
-  color: #fff;
+  color: var(--ui-danger-fg, #fff);
   border-color: transparent;
   box-shadow: var(--shadow-button);
 }

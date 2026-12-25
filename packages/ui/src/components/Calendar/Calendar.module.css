@@ -2,7 +2,7 @@
   display: inline-flex;
   flex-direction: column;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 0.875rem;
   user-select: none;
@@ -29,7 +29,7 @@
   height: 28px;
   border-radius: var(--radius-sm);
   background: transparent;
-  border: 1px solid transparent;
+  border: var(--ui-border, 1px) solid transparent;
   color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -51,7 +51,7 @@
   font-weight: 600;
   color: var(--text-primary);
   background: transparent;
-  border: 1px solid transparent;
+  border: var(--ui-border, 1px) solid transparent;
   border-radius: var(--radius-sm);
   padding: 0.25rem 0.5rem;
   cursor: pointer;
@@ -202,7 +202,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   border-radius: var(--radius-md);
-  border: 1px solid transparent;
+  border: var(--ui-border, 1px) solid transparent;
   background: transparent;
   color: var(--text-primary);
   cursor: pointer;
@@ -229,7 +229,7 @@
   justify-content: space-between;
   margin-top: 0.75rem;
   padding-top: 0.5rem;
-  border-top: 1px solid var(--border-color);
+  border-top: var(--ui-border, 1px) solid var(--border-color);
 }
 
 .todayBtn,

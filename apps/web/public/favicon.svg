@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="10" fill="#2C5A8C" />
-  <text x="32" y="32" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="Host Grotesk, Arial, sans-serif" font-weight="600" font-size="30" letter-spacing="-0.6">PK</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="NirmaUI">
+    <defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="58" x2="0" y2="6"><stop offset="0" stop-color="#1B4DD8"/><stop offset="1" stop-color="#4C8DF6"/></linearGradient><linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="58" y1="58" x2="6" y2="6"><stop offset="0" stop-color="#22D3C5"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient><linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="58"><stop offset="0" stop-color="#22D3C5"/><stop offset="1" stop-color="#14B8A6"/></linearGradient></defs>
+    <rect x="6" y="6" width="15" height="52" rx="7.500" fill="url(#g1)"/>
+    <rect x="43" y="6" width="15" height="52" rx="7.500" fill="url(#g3)"/>
+    <path d="M8.200 8.200a7.500 7.500 0 0 1 11.600 1.100l36.400 41.400a7.500 7.500 0 0 1-11.400 9.800L8.200 18.800a7.500 7.500 0 0 1 0-10.600z" fill="url(#g2)"/>
 </svg>

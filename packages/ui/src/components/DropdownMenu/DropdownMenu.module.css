@@ -16,7 +16,7 @@
   min-width: 180px;
   padding: var(--space-1);
   border-radius: var(--radius-md);
-  border: 1px solid var(--card-border, var(--border-color));
+  border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
   background-color: var(--bg-elevated);
   box-shadow: var(--shadow-card-hover);
   font-family: inherit;

@@ -10,8 +10,8 @@
   align-items: center;
   justify-content: center;
   padding: 0 var(--space-2);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border: var(--ui-border, 1px) solid transparent;
+  border-radius: var(--radius-field, var(--radius-sm));
   background: none;
   font: inherit;
   font-size: var(--text-small);

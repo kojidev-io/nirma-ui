@@ -1,3 +1,4 @@
+import { Pick } from "./Controls";
 import { useState } from "react";
 import {
   Button,
@@ -8,7 +9,7 @@ import {
   Select,
   Switch,
   Textarea,
-} from "@pradnyakuswara/ui";
+} from "@kojidev-io/nirma-ui";
 import { useT, type TFunction } from "../i18n";
 
 type Mode = "controlled" | "uncontrolled";
@@ -101,14 +102,14 @@ export function FormDemo() {
       <div className="playground-toolbar">
         <div className="tool-group">
           <label>{t("Mode:")}</label>
-          <select
-            className="select-control"
+          <Pick
+            aria-label={t("Mode:")}
             value={mode}
             onChange={(e) => switchMode(e.target.value as Mode)}
           >
             <option value="controlled">{t("controlled (value + onChange)")}</option>
             <option value="uncontrolled">{t("uncontrolled (defaultValue + FormData)")}</option>
-          </select>
+          </Pick>
         </div>
       </div>
 

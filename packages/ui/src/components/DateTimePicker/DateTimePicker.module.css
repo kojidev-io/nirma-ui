@@ -46,8 +46,8 @@
   font-family: inherit;
   color: var(--text-primary);
   background-color: var(--control-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border: var(--ui-border, 1px) solid var(--border-color);
+  border-radius: var(--radius-field, var(--radius-sm));
   outline: none;
   padding-left: 2.6rem;
   padding-right: 2.2rem;
@@ -155,7 +155,7 @@
   left: 0;
   z-index: 50;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-2);
   animation: popoverFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
@@ -182,7 +182,7 @@
 }
 
 .paneCalendar {
-  border-right: 1px solid var(--border-color);
+  border-right: var(--ui-border, 1px) solid var(--border-color);
 }
 
 .paneCalendar :global(.calendarContainer),
@@ -208,7 +208,7 @@
   justify-content: space-between;
   padding: 0.75rem 1rem;
   background-color: var(--control-bg);
-  border-top: 1px solid var(--border-color);
+  border-top: var(--ui-border, 1px) solid var(--border-color);
   gap: 0.75rem;
 }
 
@@ -226,7 +226,7 @@
   font-weight: 600;
   color: var(--ui-primary-text);
   background-color: var(--ui-primary-subtle);
-  border: 1px solid var(--ui-primary-border);
+  border: var(--ui-border, 1px) solid var(--ui-primary-border);
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius-sm);
 }
@@ -243,7 +243,7 @@
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-sm);
   background: transparent;
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
   color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -260,7 +260,7 @@
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-sm);
   background-color: var(--ui-primary);
-  border: 1px solid var(--ui-primary-border);
+  border: var(--ui-border, 1px) solid var(--ui-primary-border);
   color: var(--ui-primary-fg);
   cursor: pointer;
   box-shadow: none;
@@ -286,7 +286,7 @@
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius-sm);
   background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
   color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -323,6 +323,6 @@
   }
   .paneCalendar {
     border-right: none;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: var(--ui-border, 1px) solid var(--border-color);
   }
 }

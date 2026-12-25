@@ -7,7 +7,7 @@
   font-weight: 500;
   color: var(--text-secondary);
   background: var(--control-bg);
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -15,9 +15,9 @@
 .btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
 .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ui-primary-ring); }
 .copied, .copied:hover { color: var(--ui-success); border-color: var(--ui-success-border); background: var(--ui-success-subtle); }
-.sm { height: 28px; padding: 0 0.625rem; font-size: 0.8125rem; }
-.md { height: 34px; padding: 0 0.75rem; font-size: 0.875rem; }
-.lg { height: 40px; padding: 0 1rem; font-size: 0.9375rem; }
+.sm { height: 28px; padding: 0 calc(0.625rem * var(--ui-space, 1)); font-size: 0.8125rem; }
+.md { height: 34px; padding: 0 calc(0.75rem * var(--ui-space, 1)); font-size: 0.875rem; }
+.lg { height: 40px; padding: 0 calc(1rem * var(--ui-space, 1)); font-size: 0.9375rem; }
 .iconOnly.sm { width: 28px; padding: 0; }
 .iconOnly.md { width: 34px; padding: 0; }
 .iconOnly.lg { width: 40px; padding: 0; }

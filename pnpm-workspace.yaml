@@ -6,4 +6,4 @@ allowBuilds:
 registries:
   https://registry.npmjs.org/:
     scopes:
-      - "@pradnyakuswara"
+      - "@kojidev-io"

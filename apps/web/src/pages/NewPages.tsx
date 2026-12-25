@@ -15,7 +15,7 @@ import {
   ToggleGroupItem,
   Tree,
   type TreeNode,
-} from "@pradnyakuswara/ui";
+} from "@kojidev-io/nirma-ui";
 import { Check, Page, Select } from "./ExtraPages";
 import { useT } from "../i18n";
 
@@ -109,8 +109,8 @@ export function CopyButtonPage() {
           <Check label="label" checked={withLabel} onChange={setWithLabel} />
         </>
       }
-      canvas={<CopyButton value="pnpm add @pradnyakuswara/ui" size={size} label={withLabel ? t("Salin perintah") : undefined} />}
-      code={`<CopyButton value="pnpm add @pradnyakuswara/ui" size="${size}"${withLabel ? ' label="Salin perintah"' : ""} />`}
+      canvas={<CopyButton value="pnpm add @kojidev-io/nirma-ui" size={size} label={withLabel ? t("Salin perintah") : undefined} />}
+      code={`<CopyButton value="pnpm add @kojidev-io/nirma-ui" size="${size}"${withLabel ? ' label="Salin perintah"' : ""} />`}
     />
   );
 }

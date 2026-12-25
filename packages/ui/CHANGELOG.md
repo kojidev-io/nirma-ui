@@ -1,4 +1,4 @@
-# @pradnyakuswara/ui
+# @kojidev-io/nirma-ui
 
 ## 0.2.1
 

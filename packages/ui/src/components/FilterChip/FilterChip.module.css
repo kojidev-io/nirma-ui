@@ -2,9 +2,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-selector, var(--radius-full));
   background-color: var(--control-bg);
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
   color: var(--text-secondary);
   font-family: inherit;
   font-weight: 500;
@@ -73,7 +73,7 @@
 
 .active .countBadge {
   background-color: var(--ui-primary);
-  color: var(--primitive-color-neutral-0);
+  color: var(--ui-primary-fg);
 }
 
 .clearBtn {

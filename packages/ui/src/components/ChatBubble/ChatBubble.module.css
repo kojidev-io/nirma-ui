@@ -47,25 +47,25 @@
 .default {
   background-color: var(--control-bg);
   color: var(--text-primary);
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
 }
 
 .primary {
   background-color: var(--ui-primary);
   color: var(--ui-primary-fg);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: var(--ui-border, 1px) solid rgba(0, 0, 0, 0.1);
 }
 
 .secondary {
   background-color: var(--ui-secondary);
   color: var(--ui-secondary-fg);
-  border: 1px solid var(--ui-secondary-border);
+  border: var(--ui-border, 1px) solid var(--ui-secondary-border);
 }
 
 .muted {
   background-color: var(--bg-subtle);
   color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
+  border: var(--ui-border, 1px) solid var(--border-subtle);
 }
 
 .footer {

@@ -31,8 +31,8 @@
   font-family: inherit;
   color: var(--text-primary);
   background-color: var(--control-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border: var(--ui-border, 1px) solid var(--border-color);
+  border-radius: var(--radius-field, var(--radius-sm));
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -119,7 +119,7 @@
   overflow-y: auto;
   list-style: none;
   border-radius: var(--radius-md);
-  border: 1px solid var(--card-border, var(--border-color));
+  border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
   background-color: var(--bg-elevated);
   box-shadow: var(--shadow-card-hover);
 }
@@ -189,8 +189,8 @@
   width: 100%;
   box-sizing: border-box;
   background-color: var(--control-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border: var(--ui-border, 1px) solid var(--border-color);
+  border-radius: var(--radius-field, var(--radius-sm));
   cursor: text;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }

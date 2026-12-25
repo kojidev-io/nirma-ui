@@ -29,8 +29,8 @@
   font-family: inherit;
   color: var(--text-primary);
   background-color: var(--control-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-xs);
+  border: var(--ui-border, 1px) solid var(--border-color);
+  border-radius: min(var(--radius-field, var(--radius-xs)), var(--radius-lg));
   outline: none;
   resize: vertical;
   min-height: 80px;

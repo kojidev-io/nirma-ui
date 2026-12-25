@@ -4,7 +4,7 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  border: 1px solid transparent;
+  border: var(--ui-border, 1px) solid transparent;
   font-family: inherit;
   font-size: var(--text-small);
   color: var(--text-primary, inherit);

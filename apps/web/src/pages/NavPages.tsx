@@ -9,7 +9,7 @@ import {
   SidebarItem,
   SidebarSection,
   type CommandItem,
-} from "@pradnyakuswara/ui";
+} from "@kojidev-io/nirma-ui";
 import { Check, Page } from "./ExtraPages";
 import { useT } from "../i18n";
 
@@ -86,7 +86,7 @@ export function NavbarPage() {
       }
       canvas={
         <div style={{ width: "100%", border: "1px solid var(--border-color)", borderRadius: 6 }}>
-          <Navbar sticky={sticky} bordered={bordered} brand={<span>Cadrify</span>} actions={<Button size="sm">{t("Masuk")}</Button>}>
+          <Navbar sticky={sticky} bordered={bordered} brand={<span>NirmaUI</span>} actions={<Button size="sm">{t("Masuk")}</Button>}>
             {links.map(([id, label]) => (
               <NavbarLink
                 key={id}
@@ -103,7 +103,7 @@ export function NavbarPage() {
           </Navbar>
         </div>
       }
-      code={`<Navbar brand={<span>Cadrify</span>}${sticky ? " sticky" : ""}${bordered ? "" : " bordered={false}"} actions={<Button size="sm">Masuk</Button>}>
+      code={`<Navbar brand={<span>NirmaUI</span>}${sticky ? " sticky" : ""}${bordered ? "" : " bordered={false}"} actions={<Button size="sm">Masuk</Button>}>
   <NavbarLink href="/produk" active>Produk</NavbarLink>
   <NavbarLink href="/harga">Harga</NavbarLink>
   <NavbarLink href="/docs">Dokumentasi</NavbarLink>
@@ -143,7 +143,7 @@ export function SidebarPage() {
         <div style={{ height: 340, width: "100%", display: "flex", border: "1px solid var(--border-color)", borderRadius: 6, overflow: "hidden" }}>
           <Sidebar
             collapsed={collapsed}
-            header={collapsed ? "C" : "Cadrify"}
+            header={collapsed ? "N" : "NirmaUI"}
             footer={<SidebarItem href="#help" icon={icon("M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01")}>{t("Bantuan")}</SidebarItem>}
           >
             <SidebarSection>
@@ -158,7 +158,7 @@ export function SidebarPage() {
           <div style={{ flex: 1, padding: "1rem", color: "var(--text-secondary)", fontSize: "0.875rem" }}>{t("Halaman:")}{" "}{active}</div>
         </div>
       }
-      code={`<Sidebar collapsed={${collapsed}} header="Cadrify">
+      code={`<Sidebar collapsed={${collapsed}} header="NirmaUI">
   <SidebarSection>
     <SidebarItem href="/" icon={<HomeIcon />} active>Dashboard</SidebarItem>
     <SidebarItem href="/inbox" icon={<InboxIcon />} badge="12">Kotak masuk</SidebarItem>

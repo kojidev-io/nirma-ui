@@ -1,3 +1,4 @@
+import { Num } from "../components/Controls";
 import { useState } from "react";
 import {
   Button,
@@ -9,7 +10,7 @@ import {
   SegmentedControl,
   Stepper,
   TagInput,
-} from "@pradnyakuswara/ui";
+} from "@kojidev-io/nirma-ui";
 import { Check, Page, Select } from "./ExtraPages";
 import { useT } from "../i18n";
 
@@ -37,15 +38,15 @@ export function NumberInputPage() {
           <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>min:</label>
-            <input type="number" className="select-control" value={min} onChange={(e) => setMin(Number(e.target.value))} style={{ width: 64 }} />
+            <Num aria-label="min"  className="select-control" value={min} onChange={(e) => setMin(Number(e.target.value))} style={{ width: 64 }} />
           </div>
           <div className="tool-group">
             <label>max:</label>
-            <input type="number" className="select-control" value={max} onChange={(e) => setMax(Number(e.target.value))} style={{ width: 64 }} />
+            <Num aria-label="max"  className="select-control" value={max} onChange={(e) => setMax(Number(e.target.value))} style={{ width: 64 }} />
           </div>
           <div className="tool-group">
             <label>step:</label>
-            <input type="number" className="select-control" min={0.1} step={0.1} value={step} onChange={(e) => setStep(Math.max(0.1, Number(e.target.value)))} style={{ width: 64 }} />
+            <Num aria-label="step"  className="select-control" min={0.1} step={0.1} value={step} onChange={(e) => setStep(Math.max(0.1, Number(e.target.value)))} style={{ width: 64 }} />
           </div>
           <Check label="showControls" checked={controls} onChange={setControls} />
           <Check label="error" checked={hasError} onChange={setHasError} />
@@ -103,7 +104,7 @@ export function OTPInputPage() {
           <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>length:</label>
-            <input type="number" className="select-control" min={3} max={8} value={length} onChange={(e) => { setLength(Math.min(8, Math.max(3, Number(e.target.value)))); setValue(""); }} style={{ width: 64 }} />
+            <Num aria-label="length"  className="select-control" min={3} max={8} value={length} onChange={(e) => { setLength(Math.min(8, Math.max(3, Number(e.target.value)))); setValue(""); }} style={{ width: 64 }} />
           </div>
           <Check label="mask" checked={mask} onChange={setMask} />
           <Check label="error" checked={hasError} onChange={setHasError} />
@@ -159,7 +160,7 @@ export function RatingPage() {
           <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>max:</label>
-            <input type="number" className="select-control" min={1} max={10} value={max} onChange={(e) => setMax(Math.min(10, Math.max(1, Number(e.target.value))))} style={{ width: 64 }} />
+            <Num aria-label="max"  className="select-control" min={1} max={10} value={max} onChange={(e) => setMax(Math.min(10, Math.max(1, Number(e.target.value))))} style={{ width: 64 }} />
           </div>
           <Check label="readOnly" checked={readOnly} onChange={setReadOnly} />
           <Check label="disabled" checked={disabled} onChange={setDisabled} />
@@ -257,7 +258,7 @@ export function TagInputPage() {
           <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>maxTags:</label>
-            <input type="number" className="select-control" min={1} max={12} value={maxTags} onChange={(e) => setMaxTags(Math.max(1, Number(e.target.value)))} style={{ width: 64 }} />
+            <Num aria-label="maxTags"  className="select-control" min={1} max={12} value={maxTags} onChange={(e) => setMaxTags(Math.max(1, Number(e.target.value)))} style={{ width: 64 }} />
           </div>
           <Check label={t("tanpa duplikat")} checked={noDup} onChange={setNoDup} />
           <Check label="error" checked={hasError} onChange={setHasError} />
