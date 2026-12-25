@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { useT } from "../i18n";
 import type { NavSection } from "./Shell";
 
-const REPO = "https://github.com/kojidev-io/ui";
+const REPO = "https://github.com/kojidev-io/nirma-ui";
 const NPM = "https://www.npmjs.com/package/@kojidev-io/nirma-ui";
 
 function External({ href, children }: { href: string; children: string }) {

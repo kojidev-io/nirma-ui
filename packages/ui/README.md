@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kojidev-io/ui/main/assets/banner.png" alt="NirmaUI: React components, design tokens, and themes" width="100%" />
+  <img src="https://raw.githubusercontent.com/kojidev-io/nirma-ui/main/assets/banner.png" alt="NirmaUI: React components, design tokens, and themes" width="100%" />
 </p>
 
 <div align="center">
@@ -26,7 +26,7 @@
 | 🪶 **Plain CSS** | CSS Modules and CSS variables, no CSS-in-JS runtime |
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kojidev-io/ui/main/assets/preview-home.png" alt="NirmaUI documentation" width="100%" />
+  <img src="https://raw.githubusercontent.com/kojidev-io/nirma-ui/main/assets/preview-home.png" alt="NirmaUI documentation" width="100%" />
 </p>
 
 ## 🚀 Installation
@@ -98,7 +98,7 @@ check screens that hard-code the old blue.
 ## 🎨 Themes
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kojidev-io/ui/main/assets/themes.png" alt="The six themes" width="100%" />
+  <img src="https://raw.githubusercontent.com/kojidev-io/nirma-ui/main/assets/themes.png" alt="The six themes" width="100%" />
 </p>
 
 Built-in themes: `light` (default), `dark`, `blueprint` (sharp, monospace, compact), `batik` (indigo and brown on
