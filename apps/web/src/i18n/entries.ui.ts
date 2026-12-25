@@ -274,11 +274,7 @@ export const UI_ENTRIES: Entry[] = [
   ["di direktori proyek Anda. Jangan lupa untuk mengimpor file CSS", "in your project directory. Don't forget to import the CSS file", "をプロジェクトのディレクトリで実行します。次の CSS ファイルのインポートも忘れずに:"],
   ["di entry file utama.", "in your main entry file.", "（メインのエントリーファイルで）。"],
   ["Apakah mendukung Server Components (RSC)?", "Does it support Server Components (RSC)?", "Server Components (RSC) に対応していますか？"],
-  [
-    "Ya, komponen murni presentation seperti Badge, Card, dan Kbd bekerja sempurna di React Server Components. Komponen interaktif memiliki directive client-side.",
-    "Yes, purely presentational components like Badge, Card, and Kbd work perfectly in React Server Components. Interactive components carry a client-side directive.",
-    "はい。Badge、Card、Kbd などの表示専用コンポーネントは React Server Components で問題なく動作します。インタラクティブなコンポーネントにはクライアント側ディレクティブが付いています。",
-  ],
+  ["Ya. Paket ditandai 'use client', jadi komponennya bisa dipakai dari Server Component. Fungsi seperti createTheme dipanggil dari komponen client.", "Yes. The package is marked 'use client', so its components can be used from Server Components. Call functions such as createTheme from client components.", "はい。パッケージは 'use client' 指定なので、サーバーコンポーネントから利用できます。createTheme などの関数はクライアントコンポーネントで呼び出してください。"],
   ["Bagaimana dengan kustomisasi CSS?", "What about CSS customization?", "CSS のカスタマイズはどうですか？"],
   ["Setiap komponen mengekspos prop", "Every component exposes a", "すべてのコンポーネントが次の prop を公開しています:"],
   [
@@ -912,4 +908,14 @@ export const UI_ENTRIES: Entry[] = [
   ["Perubahan tersimpan.", "Changes saved.", "変更を保存しました。"],
   ['Tanpa JavaScript: import "@kojidev-io/nirma-ui/themes.css";', 'Without JavaScript: import "@kojidev-io/nirma-ui/themes.css";', 'JavaScript なし: import "@kojidev-io/nirma-ui/themes.css";'],
   ['lalu tulis <html data-theme="batik">', 'then write <html data-theme="batik">', '次に <html data-theme="batik"> と書きます'],
+  ["Pasang provider","Add the providers","プロバイダーを追加"],
+  ["ToastProvider wajib untuk useToast. I18nProvider dan ThemeProvider opsional.","ToastProvider is required for useToast. I18nProvider and ThemeProvider are optional.","useToast には ToastProvider が必要です。I18nProvider と ThemeProvider は任意です。"],
+  ["Muat font","Load the fonts","フォントを読み込む"],
+  ["Paket tidak membawa file font. Tema light dan dark memakai Host Grotesk dan IBM Plex Mono.","The package ships no font files. The light and dark themes use Host Grotesk and IBM Plex Mono.","パッケージにフォントは含まれません。light と dark テーマは Host Grotesk と IBM Plex Mono を使います。"],
+  ["Tema bawaan: light, dark, blueprint, batik, observatory, coldchain. Untuk light dan dark sendiri, ganti nama temanya menurut mode.","Built-in themes: light, dark, blueprint, batik, observatory, coldchain. For your own light and dark pair, switch the theme name by mode.","組み込みテーマ: light、dark、blueprint、batik、observatory、coldchain。独自のライトとダークは、モードに応じてテーマ名を切り替えます。"],
+  ["Pakai theme generator","Use the theme generator","テーマジェネレーターを使う"],
+  ["Buka halaman Tema, acak atau ubah warnanya, lalu salin kode yang muncul ke proyek Anda.","Open the Themes page, randomize or edit the colors, then copy the generated code into your project.","テーマページで色をランダム化または編集し、生成されたコードをプロジェクトにコピーします。"],
+  ["Buka halaman Tema","Open the Themes page","テーマページを開く"],
+  ["Memakai asisten AI","Using an AI assistant","AI アシスタントを使う"],
+  ["Paket menyertakan panduan dan daftar prop untuk dibaca asisten AI.","The package ships a guide and prop list for AI assistants to read.","AI アシスタント向けのガイドとプロパティ一覧が同梱されています。"],
 ];

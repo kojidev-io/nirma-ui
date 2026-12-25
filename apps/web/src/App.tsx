@@ -825,6 +825,90 @@ export default function App() {
                 breadcrumb="src > App.tsx > QuickStart"
               />
             </div>
+
+            <div className="guide-card">
+              <div className="guide-step">
+                <span className="step-num">3</span>
+                <span>{t("Pasang provider")}</span>
+              </div>
+              <p className="page-desc">{t("ToastProvider wajib untuk useToast. I18nProvider dan ThemeProvider opsional.")}</p>
+              <CodeEditor
+                code={`import { I18nProvider, ThemeProvider, ToastProvider } from "@kojidev-io/nirma-ui";
+
+<I18nProvider locale="id">
+  <ThemeProvider theme="light">
+    <ToastProvider>
+      <App />
+    </ToastProvider>
+  </ThemeProvider>
+</I18nProvider>;`}
+                language="tsx"
+                filename="main.tsx"
+              />
+            </div>
+
+            <div className="guide-card">
+              <div className="guide-step">
+                <span className="step-num">4</span>
+                <span>{t("Muat font")}</span>
+              </div>
+              <p className="page-desc">{t("Paket tidak membawa file font. Tema light dan dark memakai Host Grotesk dan IBM Plex Mono.")}</p>
+              <CodeEditor
+                code={`<link
+  href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>`}
+                language="tsx"
+                filename="index.html"
+              />
+            </div>
+
+            <div className="guide-card">
+              <div className="guide-step">
+                <span className="step-num">5</span>
+                <span>{t("Pilih tema")}</span>
+              </div>
+              <p className="page-desc">{t("Tema bawaan: light, dark, blueprint, batik, observatory, coldchain. Untuk light dan dark sendiri, ganti nama temanya menurut mode.")}</p>
+              <CodeEditor
+                code={`const [dark, setDark] = useState(false);
+
+<ThemeProvider theme={dark ? "observatory" : "coldchain"}>
+  <Switch label="Dark" checked={dark} onChange={setDark} />
+</ThemeProvider>;`}
+                language="tsx"
+                filename="App.tsx"
+              />
+            </div>
+
+            <div className="guide-card">
+              <div className="guide-step">
+                <span className="step-num">6</span>
+                <span>{t("Pakai theme generator")}</span>
+              </div>
+              <p className="page-desc">{t("Buka halaman Tema, acak atau ubah warnanya, lalu salin kode yang muncul ke proyek Anda.")}</p>
+              <CodeEditor
+                code={`import { createTheme, themes } from "@kojidev-io/nirma-ui";
+
+export const myTheme = createTheme(themes.light, { name: "brand", colors: { primary: "#7c3aed" } });
+// <ThemeProvider theme={myTheme}>`}
+                language="tsx"
+                filename="theme.ts"
+              />
+            </div>
+            <p className="page-desc"><a href="#/themes">{t("Buka halaman Tema")}</a></p>
+
+            <div className="guide-card">
+              <div className="guide-step">
+                <span className="step-num">7</span>
+                <span>{t("Memakai asisten AI")}</span>
+              </div>
+              <p className="page-desc">{t("Paket menyertakan panduan dan daftar prop untuk dibaca asisten AI.")}</p>
+              <CodeEditor
+                code={`Read node_modules/@kojidev-io/nirma-ui/dist/llms.txt before writing UI code.`}
+                language="bash"
+                filename="prompt.txt"
+              />
+            </div>
           </div>
         )}
 
@@ -2271,7 +2355,7 @@ const columns = [
                       <AccordionItem value="item-2">
                         <AccordionTrigger>{t("Apakah mendukung Server Components (RSC)?")}</AccordionTrigger>
                         <AccordionContent>
-                          {t("Ya, komponen murni presentation seperti Badge, Card, dan Kbd bekerja sempurna di React Server Components. Komponen interaktif memiliki directive client-side.")}</AccordionContent>
+                          {t("Ya. Paket ditandai 'use client', jadi komponennya bisa dipakai dari Server Component. Fungsi seperti createTheme dipanggil dari komponen client.")}</AccordionContent>
                       </AccordionItem>
 
                       <AccordionItem value="item-3">
