@@ -1,4 +1,6 @@
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { build as esbuild, type Plugin } from "esbuild";
 import { defineConfig } from "tsup";
 
@@ -67,4 +69,15 @@ export default defineConfig({
   minify: true,
   external: ["react", "react-dom"],
   esbuildPlugins: [cssModules()],
+  // dist/themes.css: semua tema bawaan sebagai CSS statis, bisa dipakai tanpa JavaScript.
+  // `light` dan `dark` sudah ada di styles.css.
+  async onSuccess() {
+    const url = pathToFileURL(path.resolve("dist/index.mjs"));
+    const { themes, themeToCss } = await import(`${url.href}?t=${Date.now()}`);
+    const css = Object.values(themes as Record<string, { native?: boolean }>)
+      .filter((theme) => !theme.native)
+      .map((theme) => themeToCss(theme))
+      .join("\n");
+    await writeFile(path.resolve("dist/themes.css"), css);
+  },
 });

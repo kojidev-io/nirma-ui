@@ -1,3 +1,4 @@
+import { Pick, Range, Text } from "../components/Controls";
 import { useDeferredValue, useMemo, useState } from "react";
 import { icons } from "lucide-react";
 import { CodeEditor } from "../components/CodeEditor";
@@ -79,7 +80,7 @@ export default function IconsPage() {
           code={`pnpm add lucide-react
 
 import { Search, Plus } from "lucide-react";
-import { Button, Input } from "@pradnyakuswara/ui";
+import { Button, Input } from "@kojidev-io/nirma-ui";
 
 <Input leftIcon={<Search size={16} strokeWidth={1.5} />} placeholder="Search" />
 <Button leftIcon={<Plus size={16} strokeWidth={1.5} />}>Add</Button>`}
@@ -93,7 +94,7 @@ import { Button, Input } from "@pradnyakuswara/ui";
         </h2>
 
         <div className="icon-toolbar">
-          <input
+          <Text
             type="search"
             className="icon-search"
             placeholder={t("Cari ikon... (mis. arrow, user, calendar)")}
@@ -106,17 +107,17 @@ import { Button, Input } from "@pradnyakuswara/ui";
           />
           <div className="tool-group">
             <label>{t("Ukuran:")}</label>
-            <select className="select-control" value={size} onChange={(e) => setSize(Number(e.target.value) as (typeof SIZES)[number])}>
+            <Pick aria-label={t("Ukuran:")} className="select-control" value={size} onChange={(e) => setSize(Number(e.target.value) as (typeof SIZES)[number])}>
               {SIZES.map((s) => (
                 <option key={s} value={s}>
                   {s}px
                 </option>
               ))}
-            </select>
+            </Pick>
           </div>
           <div className="tool-group">
             <label>{t("Garis:")} {stroke}</label>
-            <input type="range" min={0.5} max={3} step={0.25} value={stroke} onChange={(e) => setStroke(Number(e.target.value))} />
+            <Range aria-label={t("Garis:")}  min={0.5} max={3} step={0.25} value={stroke} onChange={(e) => setStroke(Number(e.target.value))} />
           </div>
         </div>
 

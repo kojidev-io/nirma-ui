@@ -1,3 +1,4 @@
+import { Text } from "../components/Controls";
 import { useEffect, useState, type ReactNode } from "react";
 import { useT } from "../i18n";
 
@@ -8,10 +9,27 @@ function useCssVar(name: string) {
     const read = () => setValue(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
     read();
     const mo = new MutationObserver(read);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "style"] });
     return () => mo.disconnect();
   }, [name]);
   return value;
+}
+
+/** Nama tema yang sedang terpasang di <html>. */
+function useThemeName() {
+  const [name, setName] = useState(() => document.documentElement.dataset.theme ?? "light");
+  useEffect(() => {
+    const read = () => setName(document.documentElement.dataset.theme ?? "light");
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => mo.disconnect();
+  }, []);
+  return name;
+}
+
+function TokenValue({ token }: { token: string }) {
+  return <span className="token-value">{useCssVar(token)}</span>;
 }
 
 function copy(text: string) {
@@ -23,10 +41,9 @@ function copy(text: string) {
 }
 
 function Header({ title, desc }: { title: string; desc: string }) {
-  const t = useT();
   return (
     <>
-      <div className="breadcrumb">{t("Docs / Design tokens /")}{" "}{title}</div>
+      <div className="breadcrumb">Foundations / {title}</div>
       <header className="page-header">
         <h1 className="page-title">{title}</h1>
         <p className="page-desc">{desc}</p>
@@ -74,59 +91,70 @@ function SwatchGrid({ items }: { items: [string, string][] }) {
 
 export function ColorsPage() {
   const t = useT();
+  const theme = useThemeName();
+  const builtin = theme === "light" || theme === "dark";
   return (
     <div>
       <Header
         title={t("Colors")}
-        desc={t("Kanvas putih, teks navy. Warna hanya dipakai untuk dua hal: aksi (civic blue) dan status (forest, amber, crimson). Selain itu hanya ink dan putih.")}
+        desc={t("Nilai di halaman ini dibaca langsung dari tema yang sedang aktif. Ganti tema atau pakai Theme generator, dan semuanya ikut berubah.")}
       />
+      <p className="token-note">{t("Tema aktif:")}{" "}<code>{theme}</code></p>
 
       <Section title={t("Action")} note={t("Satu-satunya warna aksi: tombol primary, link, fokus, navigasi terpilih.")}>
         <SwatchGrid
           items={[
-            ["--color-primary", t("Tombol primary, link, fokus")],
-            ["--color-primary-hover", t("Hover tombol primary")],
-            ["--color-primary-pressed", t("Saat ditekan")],
-            ["--color-primary-soft", t("Tombol secondary, baris terpilih")],
-            ["--color-on-primary-soft", t("Teks di atas primary-soft")],
-            ["--color-focus-halo", t("Halo 3px pada ring fokus")],
+            ["--ui-primary", t("Tombol primary, link, fokus")],
+            ["--ui-primary-hover", t("Hover tombol primary")],
+            ["--ui-primary-active", t("Saat ditekan")],
+            ["--ui-primary-fg", t("Teks di atas tombol primary")],
+            ["--ui-primary-text", t("Link & teks aksi")],
+            ["--ui-primary-subtle", t("Fill aksi lembut")],
+            ["--ui-primary-ring", t("Halo fokus")],
           ]}
         />
       </Section>
 
-      <Section title={t("Ink & teks")} note={t("Teks tidak pernah hitam murni. Teks paling terang yang boleh di atas putih adalah --color-subtle (kontras 4.5:1); ink-400 ke bawah hanya untuk fill dan grafis.")}>
+      <Section title={t("Secondary & aksen")}>
         <SwatchGrid
           items={[
-            ["--color-ink", t("Teks utama, garis struktural")],
-            ["--color-ink-700", t("Ink sekunder gelap")],
-            ["--color-ink-600", t("Teks ghost button")],
-            ["--color-slate", t("Teks sekunder, caption, heading tabel")],
-            ["--color-subtle", t("Teks paling terang di atas putih")],
-            ["--color-ink-400", t("Fill & grafis saja, bukan teks")],
-            ["--color-ink-300", t("Fill & grafis (mis. tanpa jawaban)")],
-            ["--color-ink-200", t("Fill & garis")],
-            ["--color-ink-100", t("Fill halus")],
-            ["--color-well", t("Hover baris, track, field nonaktif")],
+            ["--ui-secondary", t("Tombol secondary")],
+            ["--ui-secondary-hover", t("Hover tombol secondary")],
+            ["--ui-secondary-fg", t("Teks tombol secondary")],
+            ["--brand-secondary", t("Aksen")],
+            ["--ui-confirm-bg", t("Fill tombol konfirmasi")],
+            ["--ui-confirm-fg", t("Teks tombol konfirmasi")],
           ]}
         />
       </Section>
 
-      <Section title={t("Hairlines")} note={t("Struktur digambar dengan garis 1px translusen, bukan bayangan atau band berwarna.")}>
+      <Section title={t("Permukaan")}>
         <SwatchGrid
           items={[
-            ["--color-hairline", t("Border default (ink 12%)")],
-            ["--color-hairline-soft", t("Pemisah lembut (ink 8%)")],
-            ["--color-hairline-strong", t("Di bawah heading tabel (ink 20%)")],
+            ["--bg-base", t("Latar halaman")],
+            ["--bg-surface", t("Kartu, panel, field")],
+            ["--bg-elevated", t("Dropdown, popover")],
+            ["--bg-subtle", t("Area cekung, track")],
           ]}
         />
       </Section>
 
-      <Section title={t("Brand")} note={t("Forest: warna brand sekaligus status terkonfirmasi (contacted, active, paid up).")}>
+      <Section title={t("Ink & teks")}>
         <SwatchGrid
           items={[
-            ["--color-brand", t("Brand, status terkonfirmasi")],
-            ["--color-brand-dark", t("Teks di atas brand-soft")],
-            ["--color-brand-soft", t("Fill tombol konfirmasi")],
+            ["--text-primary", t("Teks utama")],
+            ["--text-secondary", t("Teks sekunder")],
+            ["--text-muted", t("Teks tersier")],
+          ]}
+        />
+      </Section>
+
+      <Section title={t("Hairlines")}>
+        <SwatchGrid
+          items={[
+            ["--border-color", t("Border default")],
+            ["--border-subtle", t("Pemisah lembut")],
+            ["--border-strong", t("Border penekanan")],
           ]}
         />
       </Section>
@@ -134,20 +162,18 @@ export function ColorsPage() {
       <Section title={t("Status")} note={t("Pill status memakai tiga warna dari satu hue: fill pucat, border menengah, teks gelap. Amber dan crimson tidak pernah dekoratif.")}>
         <SwatchGrid
           items={[
-            ["--color-success-bg", t("Fill sukses")],
-            ["--color-success-border", t("Border sukses")],
-            ["--color-success-text", t("Teks sukses")],
-            ["--color-warning-bg", t("Fill peringatan / draft")],
-            ["--color-warning-border", t("Border peringatan")],
-            ["--color-warning-text", t("Teks peringatan")],
-            ["--color-warning", t("Ikon & aksen peringatan")],
-            ["--color-danger-bg", t("Fill error / destruktif")],
-            ["--color-danger-border", t("Border error")],
-            ["--color-danger-text", t("Teks error")],
-            ["--color-danger", t("Aksi destruktif")],
-            ["--color-info-bg", t("Fill info")],
-            ["--color-info-border", t("Border info")],
-            ["--color-info-text", t("Teks info")],
+            ["--ui-success-subtle", t("Fill sukses")],
+            ["--ui-success-border", t("Border sukses")],
+            ["--ui-success", t("Teks / ikon sukses")],
+            ["--ui-warning-subtle", t("Fill peringatan / draft")],
+            ["--ui-warning-border", t("Border peringatan")],
+            ["--ui-warning", t("Teks / ikon peringatan")],
+            ["--ui-danger-subtle", t("Fill error / destruktif")],
+            ["--ui-danger-border", t("Border error")],
+            ["--ui-danger", t("Aksi & teks destruktif")],
+            ["--ui-info-subtle", t("Fill info")],
+            ["--ui-info-border", t("Border info")],
+            ["--ui-info", t("Teks / ikon info")],
           ]}
         />
       </Section>
@@ -172,42 +198,24 @@ export function ColorsPage() {
         />
       </Section>
 
-      <Section title={t("Mode gelap")} note={t("Permukaan makin terang saat naik: kanvas, kartu, lalu elevated. Tombol terisi tetap biru tua dengan teks putih; link dan aksen naik ke dark-primary.")}>
-        <SwatchGrid
-          items={[
-            ["--color-dark-background", t("Kanvas")],
-            ["--color-dark-surface", t("Kartu")],
-            ["--color-dark-text", t("Teks (bukan putih murni)")],
-            ["--color-dark-muted", t("Teks redup")],
-            ["--color-dark-primary", t("Link & aksen")],
-          ]}
-        />
-      </Section>
-
-      <Section title={t("Token semantik")} note={t("Pakai token ini di komponen, bukan palet mentah. Nilainya otomatis berganti antara terang dan gelap (coba tombol Night).")}>
-        <SwatchGrid
-          items={[
-            ["--bg-base", t("Latar halaman")],
-            ["--bg-surface", t("Kartu, panel, field")],
-            ["--bg-elevated", t("Dropdown, popover")],
-            ["--bg-subtle", t("Area cekung, track")],
-            ["--text-primary", t("Teks utama")],
-            ["--text-secondary", t("Teks sekunder")],
-            ["--text-muted", t("Teks tersier")],
-            ["--border-color", t("Border default")],
-            ["--border-subtle", t("Pemisah lembut")],
-            ["--border-strong", t("Border penekanan")],
-            ["--ui-primary", t("Aksi utama")],
-            ["--ui-primary-text", t("Link & teks aksi")],
-            ["--ui-primary-subtle", t("Fill aksi lembut")],
-            ["--ui-primary-ring", t("Halo fokus")],
-            ["--ui-success", t("Teks / ikon sukses")],
-            ["--ui-warning", t("Teks / ikon peringatan")],
-            ["--ui-danger", t("Aksi & teks destruktif")],
-            ["--ui-info", t("Teks / ikon info")],
-          ]}
-        />
-      </Section>
+      {builtin && (
+        <Section title={t("Palet mentah")} note={t("Bahan dasar tema light dan dark. Di komponen, pakai token semantik di atas.")}>
+          <SwatchGrid
+            items={[
+              ["--color-primary", t("Tombol primary, link, fokus")],
+              ["--color-primary-soft", t("Fill aksi lembut")],
+              ["--color-brand", t("Aksen")],
+              ["--color-ink", t("Teks utama, garis struktural")],
+              ["--color-slate", t("Teks sekunder, caption, heading tabel")],
+              ["--color-well", t("Hover baris, track, field nonaktif")],
+              ["--color-dark-background", t("Kanvas")],
+              ["--color-dark-surface", t("Kartu")],
+              ["--color-dark-primary", t("Link & aksen")],
+              ["--color-dark-accent", t("Aksen")],
+            ]}
+          />
+        </Section>
+      )}
     </div>
   );
 }
@@ -225,6 +233,8 @@ const SCALE: { name: string; token: string; size: string; weight: number; tracki
   { name: "Label small", token: "--text-overline", size: "11.5px", weight: 600, sample: "Status", use: "Heading tabel, pill status" },
 ];
 
+const firstFamily = (stack: string) => stack.split(",")[0].replace(/["']/g, "");
+
 export function TypographyPage() {
   const t = useT();
   const sans = useCssVar("--font-sans");
@@ -238,7 +248,7 @@ export function TypographyPage() {
           <div className="token-font-card">
             <div className="token-font-sample" style={{ fontFamily: "var(--font-sans)" }}>Aa</div>
             <div>
-              <strong>Host Grotesk</strong>
+              <strong>{firstFamily(sans)}</strong>
               <p className="token-note">{t("UI aplikasi dan heading. Bobot 400, 500, 600.")}</p>
               <code>--font-sans / --font-display</code>
               <div className="token-value">{sans}</div>
@@ -247,7 +257,7 @@ export function TypographyPage() {
           <div className="token-font-card">
             <div className="token-font-sample" style={{ fontFamily: "var(--font-mono)" }}>01</div>
             <div>
-              <strong>IBM Plex Mono</strong>
+              <strong>{firstFamily(mono)}</strong>
               <p className="token-note">{t("Hanya untuk kode dan identifier nyata (nomor pemilih, kode distrik, timestamp) di 12px. Bukan untuk label, harga, atau dekorasi.")}</p>
               <code>--font-mono</code>
               <div className="token-value">{mono}</div>
@@ -323,11 +333,11 @@ export function SpacingPage() {
       <Header title={t("Spacing & layout")} desc={t("Unit dasar 8px dengan langkah 4, 8, 12, 16, 24, 32, 48, 64, 96. Baris padat, satu baris tinggi.")} />
       <Section title={t("Skala spacing")} note={t("Klik baris untuk menyalin token.")}>
         <div className="token-table">
-          {SPACE.map(([token, px, use]) => (
+          {SPACE.map(([token, , use]) => (
             <button key={token} type="button" className="token-row token-row-compact" onClick={() => copy(`var(${token})`)}>
               <span className="token-row-meta">
                 <code>{token}</code>
-                <span className="token-value">{px}</span>
+                <TokenValue token={token} />
               </span>
               <span className="token-bar" style={{ width: `var(${token})` }} />
               <span className="token-use">{t(use)}</span>
@@ -373,11 +383,11 @@ export function ShapePage() {
 
       <Section title={t("Radius")}>
         <div className="token-boxes">
-          {RADII.map(([token, px, use]) => (
+          {RADII.map(([token, , use]) => (
             <button key={token} type="button" className="token-box" onClick={() => copy(`var(${token})`)}>
               <span className="token-box-shape" style={{ borderRadius: `var(${token})` }} />
               <code>{token}</code>
-              <span className="token-value">{px}</span>
+              <TokenValue token={token} />
               <span className="token-use">{t(use)}</span>
             </button>
           ))}
@@ -399,9 +409,9 @@ export function ShapePage() {
 
       <Section title={t("Fokus & ikon")}>
         <div className="token-focus-demo">
-          <input className="token-focus-input" placeholder={t("Fokuskan field ini")} aria-label={t("Contoh fokus")} />
+          <Text className="token-focus-input" placeholder={t("Fokuskan field ini")} aria-label={t("Contoh fokus")} />
           <p className="token-note">
-            {t("Fokus adalah ring, bukan bayangan: tepi 1px civic blue dengan halo 3px")}{" "}<code>--color-focus-halo</code>{t(". Ikon memakai Lucide line 1.5px, ukuran 16 atau 20px, SVG inline dengan")}{" "}<code>currentColor</code>{t(". Tanpa icon font dan emoji.")}</p>
+            {t("Fokus adalah ring, bukan bayangan: tepi 1px biru Nirma dengan halo 3px")}{" "}<code>--color-focus-halo</code>{t(". Ikon memakai Lucide line 1.5px, ukuran 16 atau 20px, SVG inline dengan")}{" "}<code>currentColor</code>{t(". Tanpa icon font dan emoji.")}</p>
         </div>
       </Section>
 

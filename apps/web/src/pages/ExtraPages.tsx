@@ -1,3 +1,4 @@
+import { Check as ToolCheck, Num, Pick, Range } from "../components/Controls";
 import { useState, type ReactNode } from "react";
 import {
   Alert,
@@ -10,7 +11,7 @@ import {
   TabsList,
   TabsTrigger,
   Tooltip,
-} from "@pradnyakuswara/ui";
+} from "@kojidev-io/nirma-ui";
 import { CodeEditor } from "../components/CodeEditor";
 import { PropsTable } from "../components/PropsTable";
 import { useT } from "../i18n";
@@ -76,23 +77,20 @@ export function Select<T extends string>({
   return (
     <div className="tool-group">
       <label>{label}:</label>
-      <select className="select-control" value={value} onChange={(e) => onChange(e.target.value as T)}>
+      <Pick className="select-control" value={value} onChange={(e) => onChange(e.target.value as T)}>
         {options.map((o) => (
           <option key={o} value={o}>
             {o}
           </option>
         ))}
-      </select>
+      </Pick>
     </div>
   );
 }
 
 export function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="checkbox-label">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      {label}
-    </label>
+    <ToolCheck checked={checked} onChange={(e) => onChange(e.target.checked)} label={label} />
   );
 }
 
@@ -133,7 +131,7 @@ export function ProgressPage() {
           <Select label={t("Variant")} value={variant} options={["primary", "success", "warning", "danger"] as const} onChange={setVariant} />
           <div className="tool-group">
             <label>{t("Value:")}</label>
-            <input type="range" min={0} max={100} value={value} disabled={indeterminate} onChange={(e) => setValue(Number(e.target.value))} />
+            <Range aria-label={t("Value:")}  min={0} max={100} value={value} disabled={indeterminate} onChange={(e) => setValue(Number(e.target.value))} />
           </div>
           <Check label="indeterminate" checked={indeterminate} onChange={setIndeterminate} />
           <Check label="showValue" checked={showValue} onChange={setShowValue} />
@@ -331,8 +329,7 @@ export function TooltipPage() {
           <Select label={t("Placement")} value={placement} options={["top", "bottom", "left", "right"] as const} onChange={setPlacement} />
           <div className="tool-group">
             <label>{t("Delay (ms):")}</label>
-            <input
-              type="number"
+            <Num aria-label={t("Delay (ms):")} 
               className="select-control"
               min={0}
               step={50}

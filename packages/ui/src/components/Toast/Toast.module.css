@@ -37,7 +37,7 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  border: 1px solid var(--card-border, var(--border-color));
+  border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
   border-left-width: 4px;
   background-color: var(--bg-elevated);
   box-shadow: var(--shadow-card-hover);

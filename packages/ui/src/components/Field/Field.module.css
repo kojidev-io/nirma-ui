@@ -74,7 +74,7 @@
 
 .bordered {
   padding: var(--space-4);
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
   border-radius: var(--radius-md);
 }
 

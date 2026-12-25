@@ -7,8 +7,8 @@
   font-weight: 500;
   color: var(--text-secondary);
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border: var(--ui-border, 1px) solid transparent;
+  border-radius: var(--radius-field, var(--radius-md));
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -21,9 +21,9 @@
   color: var(--ui-primary-text);
   border-color: var(--ui-primary-border);
 }
-.sm { height: 28px; padding: 0 0.625rem; font-size: 0.8125rem; }
-.md { height: 34px; padding: 0 0.875rem; font-size: 0.875rem; }
-.lg { height: 40px; padding: 0 1.125rem; font-size: 0.9375rem; }
+.sm { height: 28px; padding: 0 calc(0.625rem * var(--ui-space, 1)); font-size: 0.8125rem; }
+.md { height: 34px; padding: 0 calc(0.875rem * var(--ui-space, 1)); font-size: 0.875rem; }
+.lg { height: 40px; padding: 0 calc(1.125rem * var(--ui-space, 1)); font-size: 0.9375rem; }
 .group { display: inline-flex; }
 .grouped { border-radius: 0; border-color: var(--border-color); margin-left: -1px; position: relative; }
 .grouped:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); margin-left: 0; }

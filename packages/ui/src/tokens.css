@@ -1,22 +1,21 @@
 /* ==========================================================================
-   Cadrify Design Tokens (@pradnyakuswara/ui)
-   Source: design-system-koji.md. White canvas, navy ink, civic blue for action,
-   forest / amber / crimson for state. Structure is 1px hairlines, not shadows.
-   Dark mode follows the file's dark surfaces. Font: Host Grotesk replaces Inter
-   by request (anti-generic); mono is IBM Plex Mono as specified.
+   NirmaUI Design Tokens (@kojidev-io/nirma-ui)
+   White canvas, navy ink; action and accent colours follow the logo (blue to
+   teal). Forest / amber / crimson for state. Structure is 1px hairlines, not
+   shadows. Font: Host Grotesk for UI, IBM Plex Mono for code.
    ========================================================================== */
 
-/* 1. Palette: verbatim from design-system-koji.md */
+/* 1. Palette */
 :root {
-  --color-primary: #2c5a8c;
-  --color-primary-hover: #1f3f66;
-  --color-primary-pressed: #163059;
+  --color-primary: #1b4dd8;
+  --color-primary-hover: #1740b5;
+  --color-primary-pressed: #133394;
   --color-on-primary: #ffffff;
-  --color-primary-soft: #eef3f9;
-  --color-on-primary-soft: #1f3f66;
-  --color-brand: #2f5d4f;
-  --color-brand-dark: #21443a;
-  --color-brand-soft: #dbe7e2;
+  --color-primary-soft: #ebf1fe;
+  --color-on-primary-soft: #1740b5;
+  --color-brand: #0f766e;
+  --color-brand-dark: #115e59;
+  --color-brand-soft: #d5f5f0;
 
   --color-ink: #0e1a2b;
   --color-ink-700: #25334a;
@@ -32,7 +31,7 @@
   --color-hairline: rgba(14, 26, 43, 0.12);
   --color-hairline-soft: rgba(14, 26, 43, 0.08);
   --color-hairline-strong: rgba(14, 26, 43, 0.2);
-  --color-focus-halo: #dce7f2;
+  --color-focus-halo: #d3e1fd;
 
   --color-warning: #a38219;
   --color-warning-text: #7a5e10;
@@ -69,7 +68,8 @@
   --color-dark-surface: #131f2e;
   --color-dark-text: #e6ebf2;
   --color-dark-muted: #9ba5b5;
-  --color-dark-primary: #6096d0;
+  --color-dark-primary: #6ea1f7;
+  --color-dark-accent: #2dd4bf;
 }
 
 /* Stable aliases used across components; every one resolves to the palette above */
@@ -128,7 +128,7 @@
   --code-text: var(--color-ink-200);
   --primary-accent: var(--color-primary);
 
-  /* Action: civic blue */
+  /* Action: logo blue */
   --semantic-action-primary: var(--color-primary);
   --ui-primary: var(--semantic-action-primary);
   --ui-primary-hover: var(--color-primary-hover);
@@ -142,11 +142,11 @@
   --ui-primary-shadow-hover: transparent;
   --ui-primary-text: var(--color-primary);
 
-  --ui-secondary: var(--color-primary-soft);
-  --ui-secondary-hover: color-mix(in srgb, var(--color-primary) 12%, white);
+  --ui-secondary: var(--color-brand-soft);
+  --ui-secondary-hover: color-mix(in srgb, var(--color-brand) 24%, white);
   --ui-secondary-border: transparent;
   --ui-secondary-border-hover: transparent;
-  --ui-secondary-fg: var(--color-on-primary-soft);
+  --ui-secondary-fg: var(--color-brand-dark);
 
   /* State: forest confirms, amber needs review, crimson destroys */
   --ui-success: var(--color-success-text);
@@ -211,16 +211,16 @@
   --code-text: var(--color-dark-text);
   --primary-accent: var(--color-dark-primary);
 
-  /* Filled buttons keep the deep blue with white text; links and accents lift */
+  /* Filled buttons keep the logo blue with white text; links and accents lift */
   --ui-primary-subtle: color-mix(in srgb, var(--color-dark-primary) 18%, transparent);
   --ui-primary-border: color-mix(in srgb, var(--color-dark-primary) 50%, transparent);
   --ui-primary-border-hover: color-mix(in srgb, var(--color-dark-primary) 70%, transparent);
   --ui-primary-ring: color-mix(in srgb, var(--color-dark-primary) 30%, transparent);
   --ui-primary-text: var(--color-dark-primary);
 
-  --ui-secondary: color-mix(in srgb, var(--color-dark-primary) 16%, transparent);
-  --ui-secondary-hover: color-mix(in srgb, var(--color-dark-primary) 26%, transparent);
-  --ui-secondary-fg: var(--color-dark-text);
+  --ui-secondary: color-mix(in srgb, var(--color-dark-accent) 16%, transparent);
+  --ui-secondary-hover: color-mix(in srgb, var(--color-dark-accent) 26%, transparent);
+  --ui-secondary-fg: var(--color-dark-accent);
 
   --ui-success: color-mix(in srgb, var(--color-success-text) 40%, white);
   --ui-success-subtle: color-mix(in srgb, var(--color-success-text) 24%, transparent);

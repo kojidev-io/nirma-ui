@@ -1,3 +1,4 @@
+import { Num } from "../components/Controls";
 import { useState } from "react";
 import {
   Breadcrumb,
@@ -13,7 +14,7 @@ import {
   Slider,
   ToastProvider,
   useToast,
-} from "@pradnyakuswara/ui";
+} from "@kojidev-io/nirma-ui";
 import { Check, Page, Select } from "./ExtraPages";
 import { useT } from "../i18n";
 
@@ -114,11 +115,11 @@ export function PaginationPage() {
           <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>totalPages:</label>
-            <input type="number" className="select-control" min={1} max={200} value={total} onChange={(e) => setTotal(Math.max(1, Number(e.target.value)))} style={{ width: 80 }} />
+            <Num aria-label="totalPages"  className="select-control" min={1} max={200} value={total} onChange={(e) => setTotal(Math.max(1, Number(e.target.value)))} style={{ width: 80 }} />
           </div>
           <div className="tool-group">
             <label>siblingCount:</label>
-            <input type="number" className="select-control" min={0} max={3} value={sibling} onChange={(e) => setSibling(Math.max(0, Number(e.target.value)))} style={{ width: 64 }} />
+            <Num aria-label="siblingCount"  className="select-control" min={0} max={3} value={sibling} onChange={(e) => setSibling(Math.max(0, Number(e.target.value)))} style={{ width: 64 }} />
           </div>
           <Check label="disabled" checked={disabled} onChange={setDisabled} />
         </>
@@ -155,7 +156,7 @@ export function SliderPage() {
           <Select label={t("Size")} value={size} options={["sm", "md", "lg"] as const} onChange={setSize} />
           <div className="tool-group">
             <label>step:</label>
-            <input type="number" className="select-control" min={1} max={50} value={step} onChange={(e) => setStep(Math.max(1, Number(e.target.value)))} style={{ width: 64 }} />
+            <Num aria-label="step"  className="select-control" min={1} max={50} value={step} onChange={(e) => setStep(Math.max(1, Number(e.target.value)))} style={{ width: 64 }} />
           </div>
           <Check label="showValue" checked={showValue} onChange={setShowValue} />
           <Check label="disabled" checked={disabled} onChange={setDisabled} />
@@ -390,7 +391,7 @@ export function ToastPage() {
             <Select label={t("Position")} value={position} options={["top-right", "top-left", "bottom-right", "bottom-left"] as const} onChange={setPosition} />
             <div className="tool-group">
               <label>{t("duration (ms):")}</label>
-              <input type="number" className="select-control" min={0} step={500} value={duration} onChange={(e) => setDuration(Number(e.target.value))} style={{ width: 88 }} />
+              <Num aria-label={t("duration (ms):")}  className="select-control" min={0} step={500} value={duration} onChange={(e) => setDuration(Number(e.target.value))} style={{ width: 88 }} />
             </div>
           </>
         }
@@ -493,7 +494,7 @@ export function SkeletonPage() {
         <>
           <div className="tool-group">
             <label>{t("lines:")}</label>
-            <input type="number" className="select-control" min={1} max={8} value={lines} onChange={(e) => setLines(Math.max(1, Number(e.target.value)))} style={{ width: 64 }} />
+            <Num aria-label={t("lines:")}  className="select-control" min={1} max={8} value={lines} onChange={(e) => setLines(Math.max(1, Number(e.target.value)))} style={{ width: 64 }} />
           </div>
           <Check label="animated" checked={animated} onChange={setAnimated} />
         </>

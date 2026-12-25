@@ -37,9 +37,9 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-selector, var(--radius-full));
   background-color: var(--control-bg);
-  border: 1px solid var(--border-color);
+  border: var(--ui-border, 1px) solid var(--border-color);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 2px;
 }

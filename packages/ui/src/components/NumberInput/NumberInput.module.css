@@ -24,8 +24,8 @@
   align-items: stretch;
   width: 100%;
   overflow: hidden;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border: var(--ui-border, 1px) solid var(--border-color);
+  border-radius: var(--radius-field, var(--radius-sm));
   background-color: var(--control-bg);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -85,11 +85,11 @@
 }
 
 .btn:first-child {
-  border-right: 1px solid var(--border-color);
+  border-right: var(--ui-border, 1px) solid var(--border-color);
 }
 
 .btn:last-child {
-  border-left: 1px solid var(--border-color);
+  border-left: var(--ui-border, 1px) solid var(--border-color);
 }
 
 .btn:hover:not(:disabled) {

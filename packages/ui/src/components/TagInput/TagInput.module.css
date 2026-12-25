@@ -26,8 +26,8 @@
   gap: var(--space-1);
   width: 100%;
   padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border: var(--ui-border, 1px) solid var(--border-color);
+  border-radius: min(var(--radius-field, var(--radius-sm)), var(--radius-lg));
   background-color: var(--control-bg);
   cursor: text;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -63,7 +63,7 @@
   padding: 0 var(--space-2);
   border-radius: var(--radius-xs);
   background-color: var(--ui-primary-subtle);
-  border: 1px solid var(--ui-primary-border);
+  border: var(--ui-border, 1px) solid var(--ui-primary-border);
   color: var(--ui-primary-text);
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);

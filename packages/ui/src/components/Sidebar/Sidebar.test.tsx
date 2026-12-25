@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { Sidebar, SidebarItem, SidebarSection } from "./Sidebar";
 
 const tree = (collapsed: boolean) => (
-  <Sidebar collapsed={collapsed} header="Cadrify" footer={<span>Foot</span>}>
+  <Sidebar collapsed={collapsed} header="NirmaUI" footer={<span>Foot</span>}>
     <SidebarSection title="Workspace">
       <SidebarItem href="/p" icon={<i data-testid="ic" />} badge="12" active>
         Proyek

@@ -178,7 +178,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@pradnyakuswara/ui':
+      '@kojidev-io/nirma-ui':
         specifier: workspace:*
         version: link:../../packages/ui
       lucide-react:

@@ -19,7 +19,7 @@
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-6) var(--space-4);
-  border: 1px dashed var(--border-color);
+  border: var(--ui-border, 1px) dashed var(--border-color);
   border-radius: var(--radius-lg);
   background-color: var(--control-bg);
   text-align: center;
@@ -105,7 +105,7 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border-subtle);
+  border: var(--ui-border, 1px) solid var(--border-subtle);
   border-radius: var(--radius-sm);
   font-size: var(--text-small);
 }

@@ -1,0 +1,14 @@
+.intro { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); padding: 48px 0 40px; }
+.introTitle { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: clamp(34px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.025em; font-weight: var(--weight-bold); }
+.introArt { flex-shrink: 0; }
+.lead { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text-secondary); max-width: 56ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--space-3); }
+.card { display: flex; flex-direction: column; border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; background: var(--bg-surface); color: var(--text-primary); text-decoration: none; transition: box-shadow var(--duration-card) var(--ease-standard), border-color var(--duration-card); }
+.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-2); }
+.card:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.preview { display: grid; place-items: center; height: 160px; background: var(--bg-subtle); overflow: hidden; }
+.cardBody { display: flex; flex-direction: column; gap: 6px; padding: var(--space-4); }
+.cardBody strong { font-size: 16px; }
+.cardBody span { font-size: var(--text-body); line-height: 1.45; color: var(--text-secondary); }
+
+@media (max-width: 1100px) { .introArt { display: none; } }

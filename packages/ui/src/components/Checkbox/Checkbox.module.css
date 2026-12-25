@@ -37,10 +37,10 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: var(--radius-xs);
+  border-radius: min(var(--radius-selector, var(--radius-xs)), 6px);
   background-color: var(--control-bg);
-  border: 1px solid var(--border-color);
-  color: var(--primitive-color-neutral-0);
+  border: var(--ui-border, 1px) solid var(--border-color);
+  color: var(--ui-primary-fg);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

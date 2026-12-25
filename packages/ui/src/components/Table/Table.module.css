@@ -27,7 +27,7 @@
 
 .scroll {
   overflow: auto;
-  border: 1px solid var(--card-border, var(--border-color));
+  border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
   border-radius: var(--radius-lg);
   background-color: var(--card-bg);
 }
@@ -58,7 +58,7 @@
   
   color: var(--text-secondary);
   background-color: var(--bg-subtle);
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: var(--ui-border, 1px) solid var(--border-color);
   white-space: nowrap;
 }
 
@@ -69,7 +69,7 @@
 }
 
 .td {
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: var(--ui-border, 1px) solid var(--border-subtle);
   vertical-align: middle;
 }
 
@@ -154,7 +154,7 @@
 
 .bordered .th:not(:last-child),
 .bordered .td:not(:last-child) {
-  border-right: 1px solid var(--border-subtle);
+  border-right: var(--ui-border, 1px) solid var(--border-subtle);
 }
 
 /* Empty & loading */
@@ -257,7 +257,7 @@
 .subRow .subCell {
   padding: var(--space-4) var(--space-5);
   background-color: var(--bg-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: var(--ui-border, 1px) solid var(--border-subtle);
 }
 
 /* Kolom pertama menempel */

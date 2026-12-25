@@ -3,7 +3,7 @@
  * yang mencerminkan kontrol yang sedang aktif. Bisa disalin dan dijalankan.
  */
 
-const PKG = "@pradnyakuswara/ui";
+const PKG = "@kojidev-io/nirma-ui";
 const q = (v: string) => JSON.stringify(v);
 
 /** Daftar atribut JSX: elemen kosong dibuang, setiap atribut di barisnya sendiri. */
@@ -16,7 +16,7 @@ function file(imports: { ui: string[]; react?: string[] }, body: string): string
   const lines: string[] = [];
   if (imports.react?.length) lines.push(`import { ${imports.react.join(", ")} } from "react";`);
   lines.push(`import { ${imports.ui.join(", ")} } from "${PKG}";`);
-  lines.push('import "@pradnyakuswara/ui/styles.css";');
+  lines.push('import "@kojidev-io/nirma-ui/styles.css";');
   return lines.join("\n") + "\n\n" + body.trim() + "\n";
 }
 
@@ -545,7 +545,7 @@ export function accordionSnippet(s: { collapsible: boolean }) {
     { react: ["useState"], ui: ["Accordion", "AccordionItem", "AccordionTrigger", "AccordionContent"] },
     `
 const FAQ = [
-  { id: "item-1", q: "Bagaimana cara menginstal library ini?", a: "Jalankan \`pnpm add @pradnyakuswara/ui\` lalu impor styles.css." },
+  { id: "item-1", q: "Bagaimana cara menginstal library ini?", a: "Jalankan \`pnpm add @kojidev-io/nirma-ui\` lalu impor styles.css." },
   { id: "item-2", q: "Apakah mendukung dark mode?", a: "Ya, setel atribut data-theme pada elemen <html>." },
   { id: "item-3", q: "Bagaimana dengan kustomisasi CSS?", a: "Setiap komponen menerima className dan memakai CSS variables." },
 ];

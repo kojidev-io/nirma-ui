@@ -5,7 +5,7 @@ import { Navbar, NavbarLink } from "./Navbar";
 describe("Navbar", () => {
   const setup = () =>
     render(
-      <Navbar brand="Cadrify" actions={<button>Masuk</button>}>
+      <Navbar brand="NirmaUI" actions={<button>Masuk</button>}>
         <NavbarLink href="/a" active>A</NavbarLink>
         <NavbarLink href="/b">B</NavbarLink>
       </Navbar>
@@ -13,7 +13,7 @@ describe("Navbar", () => {
 
   it("merender brand, tautan, dan aksi di landmark navigasi", () => {
     setup();
-    expect(screen.getByText("Cadrify")).toBeInTheDocument();
+    expect(screen.getByText("NirmaUI")).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Navigasi utama" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Masuk" })).toBeInTheDocument();
   });

@@ -58,6 +58,7 @@ export * from "./components/Command";
 export * from "./components/Navbar";
 export * from "./components/Sidebar";
 export * from "./i18n";
+export * from "./theme";
 export * from "./components/AlertDialog";
 export * from "./components/Field";
 export * from "./components/Menubar";
