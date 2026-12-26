@@ -273,12 +273,12 @@ export function Shell(props: ShellProps) {
         {landing && (
           <nav className="shell-links" aria-label={t("Bagian")}>
             <a href="#/components">{t("Komponen")}</a>
-            <a href="#/foundations">Foundations</a>
+            <a href="#/foundations">{t("Foundations")}</a>
             <a href="#/themes">{t("Tema")}</a>
           </nav>
         )}
         <div className="shell-nav">
-          {!landing && <a href="#/installation" aria-current="page">Design system</a>}
+          {!landing && <a href="#/installation" aria-current="page">{t("Design system")}</a>}
           <Button variant="ghost" onClick={() => setSearch(true)}>
             <Search size={16} aria-hidden="true" /> <span className="hide-narrow">{t("Cari")}</span>
           </Button>

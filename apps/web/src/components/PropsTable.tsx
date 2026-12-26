@@ -36,9 +36,9 @@ export function PropsTable({ tab }: { tab: string }) {
                 <table className="props-table">
                   <thead>
                     <tr>
-                      <th>Prop</th>
-                      <th>Type</th>
-                      <th>Default</th>
+                      <th>{t("Prop")}</th>
+                      <th>{t("Type")}</th>
+                      <th>{t("Default")}</th>
                       <th>{t("Deskripsi")}</th>
                     </tr>
                   </thead>

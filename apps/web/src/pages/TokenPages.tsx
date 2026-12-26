@@ -41,9 +41,10 @@ function copy(text: string) {
 }
 
 function Header({ title, desc }: { title: string; desc: string }) {
+  const t = useT();
   return (
     <>
-      <div className="breadcrumb">Foundations / {title}</div>
+      <div className="breadcrumb">{t("Foundations")} / {title}</div>
       <header className="page-header">
         <h1 className="page-title">{title}</h1>
         <p className="page-desc">{desc}</p>

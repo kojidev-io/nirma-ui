@@ -695,7 +695,7 @@ export default function App() {
         {activeTab === "foundations" && (
           <SectionOverview
             art="foundations"
-            title="Foundations"
+            title={t("Foundations")}
             desc={section("foundations").desc}
             groups={cards("foundations", {
               principles: [t("Empat prinsip untuk memutuskan saat aturan yang lebih rinci tidak ada."), "list"],
@@ -724,7 +724,7 @@ export default function App() {
         {activeTab === "patterns" && (
           <SectionOverview
             art="patterns"
-            title="Patterns"
+            title={t("Patterns")}
             desc={section("patterns").desc}
             groups={cards("patterns", {
               form: [t("Menggabungkan kontrol menjadi satu form."), "field"],
@@ -744,9 +744,9 @@ export default function App() {
         {/* ================= FORM DEMO ================= */}
         {activeTab === "form" && (
           <div>
-            <div className="breadcrumb">Patterns / Form</div>
+            <div className="breadcrumb">{t("Patterns / Form")}</div>
             <header className="page-header">
-              <h1 className="page-title">Form</h1>
+              <h1 className="page-title">{t("Form")}</h1>
               <p className="page-desc">
                 {t("Contoh form lengkap yang menggabungkan Input, Select, RadioGroup, Textarea, Switch, dan Checkbox. Bandingkan mode controlled (state di React) dengan uncontrolled (defaultValue dan FormData).")}</p>
             </header>
@@ -786,7 +786,7 @@ export default function App() {
             <header className="page-header">
               <h1 className="page-title">{t("Installation")}</h1>
               <p className="page-desc">
-                {t("Clean, accessible, and production-grade React components for modern web apps.")}</p>
+                {t("Accessible React components for web apps.")}</p>
             </header>
 
             <div className="guide-card">
@@ -919,7 +919,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Input</h1>
               <p className="page-desc">
-                {t("Field input teks terintegrasi dengan dukungan ikon prefix/suffix, tombol clear otomatis, validasi error, dan varian styling.")}</p>
+                {t("Input teks dengan ikon prefix/suffix, tombol hapus, status error, dan beberapa varian.")}</p>
             </header>
 
             <div className="section-block">
@@ -1013,7 +1013,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Textarea</h1>
               <p className="page-desc">
-                {t("Area input teks multi-baris responsif dengan penghitung batas karakter dan penyesuaian tinggi.")}</p>
+                {t("Input teks beberapa baris dengan penghitung karakter dan tinggi yang menyesuaikan isi.")}</p>
             </header>
 
             <div className="section-block">
@@ -1104,7 +1104,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Select</h1>
               <p className="page-desc">
-                {t("Pilihan dropdown bersih dengan chevron rotasi yang terkalibrasi presisi dan dukungan native/custom option.")}</p>
+                {t("Dropdown pilihan dengan opsi native atau kustom.")}</p>
             </header>
 
             <div className="section-block">
@@ -1178,7 +1178,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Switch / Toggle</h1>
               <p className="page-desc">
-                {t("Saklar toggle taktil dengan animasi pergeseran pegas yang mulus untuk mengatur preferensi pengguna.")}</p>
+                {t("Saklar untuk menyalakan atau mematikan sebuah pengaturan.")}</p>
             </header>
 
             <div className="section-block">
@@ -1259,7 +1259,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Checkbox</h1>
               <p className="page-desc">
-                {t("Kotak centang elegan dengan status checked, unchecked, dan indeterminate untuk pemilihan item tunggal atau massal.")}</p>
+                {t("Kotak centang dengan status dicentang, tidak dicentang, dan indeterminate.")}</p>
             </header>
 
             <div className="section-block">
@@ -1348,7 +1348,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Radio & RadioGroup</h1>
               <p className="page-desc">
-                {t("Komponen pemilihan opsi tunggal yang saling eksklusif dengan varian tombol standar dan kartu pilihan interaktif.")}</p>
+                {t("Pilih satu opsi dari beberapa. Tersedia varian standar dan kartu.")}</p>
             </header>
 
             <div className="section-block">
@@ -1438,7 +1438,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Filter Chips</h1>
               <p className="page-desc">
-                {t("Pill interaktif untuk menyaring katalog data dengan dukungan counter item, badge status, dan tombol hapus instan.")}</p>
+                {t("Chip untuk menyaring data, dengan penghitung, badge status, dan tombol hapus.")}</p>
             </header>
 
             <div className="section-block">
@@ -1515,7 +1515,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Date Picker</h1>
               <p className="page-desc">
-                {t("Input penanggalan modern dengan custom popup kalender tanpa popup default browser, navigasi cepat bulan & tahun, dan tombol pintasan tanggal.")}</p>
+                {t("Input tanggal dengan popup kalender kustom, navigasi bulan dan tahun, serta tombol pintasan.")}</p>
             </header>
 
             <div className="section-block">
@@ -1598,7 +1598,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Time Picker</h1>
               <p className="page-desc">
-                {t("Pemilih waktu kustom dengan popup jam dan menit scrollable, tampilan digital interaktif, tanpa menggunakan picker bawaan browser.")}</p>
+                {t("Pemilih waktu dengan popup jam dan menit yang bisa digulir.")}</p>
             </header>
 
             <div className="section-block">
@@ -1644,7 +1644,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
                       size={timeSize}
                       use12Hours={timeUse12}
                       minuteStep={timeStep}
-                      helperText={t("Klik untuk memilih jam dan menit secara kustom tanpa picker bawaan browser.")}
+                      helperText={t("Klik untuk memilih jam dan menit.")}
                       required
                     />
                   </div>
@@ -1677,7 +1677,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">DateTime Picker</h1>
               <p className="page-desc">
-                {t("Solusi terpadu penanggalan & waktu: menggabungkan kalender kustom dan pemilih waktu dual-column dalam satu popover interaktif.")}</p>
+                {t("Pilih tanggal dan waktu dalam satu popover: kalender di kiri, jam di kanan.")}</p>
             </header>
 
             <div className="section-block">
@@ -1753,7 +1753,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Date Range Picker</h1>
               <p className="page-desc">
-                {t("Seleksi rentang tanggal awal dan akhir (Start - End) dengan kalender range kustom, hover preview, dan kalkulasi otomatis total durasi hari.")}</p>
+                {t("Pilih tanggal awal dan akhir dengan pratinjau saat hover dan jumlah hari yang dihitung otomatis.")}</p>
             </header>
 
             <div className="section-block">
@@ -1807,7 +1807,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Calendar</h1>
               <p className="page-desc">
-                {t("Komponen kalender mandiri (inline) dengan mode single & range, seleksi cepat bulan/tahun, dan styling token Skrewww yang elegan.")}</p>
+                {t("Kalender inline dengan mode single dan range, serta pilihan cepat bulan dan tahun.")}</p>
             </header>
 
             <div className="section-block">
@@ -1888,7 +1888,7 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
             <header className="page-header">
               <h1 className="page-title">Button</h1>
               <p className="page-desc">
-                {t("Pemicu interaksi pengguna dengan status loading, ikon, dan varian yang terkalibrasi secara presisi.")}</p>
+                {t("Tombol untuk menjalankan aksi, dengan status loading, ikon, dan beberapa varian.")}</p>
             </header>
 
             <div className="section-block">
@@ -2127,7 +2127,7 @@ const columns = [
             <header className="page-header">
               <h1 className="page-title">Badge</h1>
               <p className="page-desc">
-                {t("Label status ringkas dan elegan untuk menandai status akun, tag kategori, atau notifikasi.")}</p>
+                {t("Label kecil untuk status akun, kategori, atau notifikasi.")}</p>
             </header>
 
             <div className="section-block">
@@ -2332,7 +2332,7 @@ const columns = [
             <header className="page-header">
               <h1 className="page-title">{activeTab === "collapse" ? "Collapse & Accordion" : "Accordion"}</h1>
               <p className="page-desc">
-                {t("Panel pembuka/penutup interaktif dengan animasi halus, ikon chevron rotasi, dan aksesibilitas keyboard WAI-ARIA.")}</p>
+                {t("Panel buka-tutup dengan ikon chevron dan navigasi keyboard sesuai WAI-ARIA.")}</p>
             </header>
 
             <div className="section-block">
@@ -2361,7 +2361,7 @@ const columns = [
                       <AccordionItem value="item-3">
                         <AccordionTrigger>{t("Bagaimana dengan kustomisasi CSS?")}</AccordionTrigger>
                         <AccordionContent>
-                          {t("Setiap komponen mengekspos prop")}{" "}<code>className</code> {t("dan mendukung token CSS Variables standar untuk kemudahan theming tanpa lock-in vendor.")}</AccordionContent>
+                          {t("Setiap komponen mengekspos prop")}{" "}<code>className</code> {t("dan memakai token CSS variable, jadi tema mudah diubah.")}</AccordionContent>
                       </AccordionItem>
                     </Accordion>
                   </div>
@@ -2394,7 +2394,7 @@ const columns = [
             <header className="page-header">
               <h1 className="page-title">Avatar</h1>
               <p className="page-desc">
-                {t("Representasi visual pengguna dengan dukungan gambar, inisial otomatis fallback, status badge, dan tumpukan AvatarGroup.")}</p>
+                {t("Foto atau inisial pengguna, dengan status badge dan AvatarGroup untuk menumpuk beberapa avatar.")}</p>
             </header>
 
             <div className="section-block">
@@ -2519,7 +2519,7 @@ const columns = [
             <header className="page-header">
               <h1 className="page-title">Kbd</h1>
               <p className="page-desc">
-                {t("Badge tombol keyboard taktil ala hardware untuk menampilkan shortcut navigasi atau instruksi input.")}</p>
+                {t("Tampilan tombol keyboard untuk menunjukkan pintasan atau petunjuk input.")}</p>
             </header>
 
             <div className="section-block">
@@ -2565,7 +2565,7 @@ const columns = [
             <header className="page-header">
               <h1 className="page-title">Chat Bubble</h1>
               <p className="page-desc">
-                {t("Elemen gelembung obrolan untuk percakapan teks dengan posisi masuk/keluar, info pengirim, dan tanda status pesan.")}</p>
+                {t("Gelembung obrolan untuk pesan masuk dan keluar, dengan info pengirim dan status pesan.")}</p>
             </header>
 
             <div className="section-block">
@@ -2617,7 +2617,7 @@ const columns = [
 
 <ChatBubble placement="end">
   <ChatBubbleMessage variant="primary">
-    Sudah! Desain clean dan siap pakai.
+    Sudah. Siap dipakai.
   </ChatBubbleMessage>
   <ChatBubbleFooter>Delivered ✓✓</ChatBubbleFooter>
 </ChatBubble>`}
@@ -2648,7 +2648,7 @@ const columns = [
               </div>
               <h3 style={{ fontSize: "1.1rem", color: "var(--text-primary)", marginBottom: "0.4rem" }}>{t("Scheduled in Roadmap")}</h3>
               <p style={{ color: "var(--text-muted)", maxWidth: "420px", margin: "0 auto", fontSize: "0.85rem" }}>
-                {t("Komponen")}{" "}<code>{activeTab}</code> {t("sedang dipersiapkan sesuai spesifikasi design token Skrewww.")}</p>
+                {t("Komponen")}{" "}<code>{activeTab}</code> {t("belum tersedia.")}</p>
             </div>
           </div>
         )}

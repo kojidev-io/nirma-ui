@@ -40,7 +40,7 @@ export function Footer({ sections, wordmark }: { sections: NavSection[]; wordmar
             <strong>{t("Sumber lain")}</strong>
             <External href={REPO}>GitHub</External>
             <External href={NPM}>npm</External>
-            <External href={`${REPO}/blob/main/packages/ui/CHANGELOG.md`}>Changelog</External>
+            <External href={`${REPO}/blob/main/packages/ui/CHANGELOG.md`}>{t("Changelog")}</External>
             <External href={`${REPO}/issues`}>{t("Laporkan masalah")}</External>
           </div>
         </div>

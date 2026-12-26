@@ -44,9 +44,10 @@ export function readCustomTheme(): ThemeConfig | null {
 }
 
 function Header({ title, desc }: { title: string; desc: string }) {
+  const t = useT();
   return (
     <>
-      <div className="breadcrumb">Themes / {title}</div>
+      <div className="breadcrumb">{t("Themes")} / {title}</div>
       <header className="page-header">
         <h1 className="page-title">{title}</h1>
         <p className="page-desc">{desc}</p>

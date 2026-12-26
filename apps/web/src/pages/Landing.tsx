@@ -203,7 +203,7 @@ export function Landing({ componentCount }: { componentCount: number }) {
         {t("Lihat semua komponen")} <ArrowUpRight aria-hidden="true" />
       </a>
       <ThemeProvider theme="dark" scoped className={styles.dark}>
-        <p className={styles.kicker}>Theme generator</p>
+        <p className={styles.kicker}>{t("Theme generator")}</p>
         <h2>{t("Satu komponen, banyak tema")}</h2>
         <p>{t("Setiap tema punya warna, radius, padding, tinggi kontrol, border, bayangan, dan font sendiri.")}</p>
         <div className={styles.themes}>
