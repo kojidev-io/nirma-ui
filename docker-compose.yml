@@ -6,5 +6,5 @@ services:
     image: ui-web:latest
     container_name: ui-web
     ports:
-      - '3005:4173'
+      - '127.0.0.1:3005:4173' # reach it through a reverse proxy
     restart: unless-stopped
