@@ -197,7 +197,7 @@ export function DateRangePicker({
           <div className={styles.rightGroup}>
             {diffDays > 0 && (
               <span className={styles.durationBadge}>
-                {diffDays} hari
+                {diffDays} {msg.days.toLowerCase()}
               </span>
             )}
             {isClearable && Boolean(startDate || endDate) && !disabled && (
