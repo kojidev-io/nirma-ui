@@ -7,8 +7,8 @@
 }
 
 .label {
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -32,7 +32,7 @@
   color: var(--text-primary);
   background-color: var(--control-bg);
   border: var(--ui-border, 1px) solid var(--border-color);
-  border-radius: var(--radius-field, var(--radius-xs));
+  border-radius: var(--radius-field, var(--radius-sm));
   outline: none;
   cursor: pointer;
   appearance: none;
@@ -59,21 +59,21 @@
 
 /* Sizes */
 .sm {
-  height: 32px;
+  height: calc(32px * var(--ui-size, 1));
   padding-left: 0.75rem;
-  font-size: 0.875rem;
+  font-size: var(--text-small);
 }
 
 .md {
-  height: 40px;
+  height: calc(36px * var(--ui-size, 1));
   padding-left: 0.875rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
 }
 
 .lg {
-  height: 48px;
+  height: calc(44px * var(--ui-size, 1));
   padding-left: 1rem;
-  font-size: 1rem;
+  font-size: 0.9375rem;
 }
 
 .chevronSlot {
@@ -89,13 +89,13 @@
 }
 
 .errorText {
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   color: var(--ui-danger);
   margin-top: 0.15rem;
 }
 
 .helperText {
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   color: var(--text-muted);
   margin-top: 0.15rem;
 }
@@ -106,4 +106,13 @@
 
 .hasError .select:focus {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 25%, transparent) !important;
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .sm,
+  .md,
+  .lg {
+    min-height: 44px;
+  }
 }

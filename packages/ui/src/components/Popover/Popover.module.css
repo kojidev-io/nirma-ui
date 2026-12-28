@@ -12,7 +12,7 @@
   z-index: 1100;
   min-width: 200px;
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
   background-color: var(--bg-elevated);
   box-shadow: var(--shadow-card-hover);

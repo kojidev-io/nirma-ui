@@ -4,7 +4,7 @@
   gap: var(--space-1);
   padding: var(--space-1);
   border: var(--ui-border, 1px) solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background-color: var(--card-bg, var(--bg-elevated));
   font-family: inherit;
 }
@@ -37,10 +37,17 @@
 }
 
 .trigger:focus-visible {
-  box-shadow: 0 0 0 2px var(--ui-primary-ring);
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
 }
 
 .trigger:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .trigger {
+    min-height: 44px;
+  }
 }

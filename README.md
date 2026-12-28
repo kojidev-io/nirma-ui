@@ -4,7 +4,7 @@
 
 # NirmaUI
 
-React components that share one set of design tokens: 63 components, 6 built-in themes, and built-in text in Indonesian, English, and Japanese. Styling is plain CSS (CSS Modules and CSS variables), with no CSS-in-JS runtime.
+React components that share one set of design tokens: 67 components, 6 built-in themes, and built-in text in Indonesian, English, and Japanese. Styling is plain CSS (CSS Modules and CSS variables), with no CSS-in-JS runtime.
 
 [![npm](https://img.shields.io/npm/v/@kojidev-io/nirma-ui?color=1b4dd8)](https://www.npmjs.com/package/@kojidev-io/nirma-ui)
 
@@ -32,7 +32,7 @@ Requires `react` and `react-dom` v18 or v19. Fonts, themes, and i18n are covered
 ## Themes
 
 <p align="center">
-  <img src="./assets/themes.png" alt="The six themes: light, dark, blueprint, batik, observatory, coldchain" width="100%" />
+  <img src="./assets/themes.png" alt="The six themes: light, dark, graphite, sage, observatory, coldchain" width="100%" />
 </p>
 
 ## Repository

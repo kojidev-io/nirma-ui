@@ -349,7 +349,7 @@ export function SpacingPage() {
       <Section title={t("Layout")}>
         <ul className="token-rules">
           <li>{t("Grid 12 kolom, gutter 24px, margin luar 64px di 1440px.")}</li>
-          <li>{t("Kontrol setinggi 32px (28px untuk small, 40px untuk large). Di ponsel, target sentuh membesar ke 44px.")}</li>
+          <li>{t("Kontrol setinggi 36px (32px untuk small, 44px untuk large). Di ponsel, target sentuh membesar ke 44px.")}</li>
           <li>{t("Di aplikasi, area dipisah hairline. Di situs marketing tidak ada hairline selebar penuh: bagian dipisah ruang dan well abu pucat.")}</li>
           <li>{t("Baris data satu baris tinggi, tanpa zebra; abu hanya saat hover.")}</li>
           <li>{t("Lebar kontainer maksimum")}{" "}<code>--container-max</code> 1280px.</li>
@@ -362,10 +362,9 @@ export function SpacingPage() {
 /* ------------------------------------------------- Radius & elevation */
 
 const RADII = [
-  ["--radius-xs", "2px", "Input, chip"],
-  ["--radius-sm", "4px", "Tombol"],
-  ["--radius-md", "4px", "Kartu, panel"],
-  ["--radius-lg", "6px", "Permukaan besar"],
+  ["--radius-xs", "4px", "Detail kecil: kbd, tag"],
+  ["--radius-md", "8px", "Tombol, input, item menu"],
+  ["--radius-lg", "12px", "Kartu, panel melayang, dialog"],
   ["--radius-full", "999px", "Pill status, avatar"],
 ] as const;
 
@@ -380,7 +379,7 @@ export function ShapePage() {
   const t = useT();
   return (
     <div>
-      <Header title={t("Radius & elevation")} desc={t("Sudut kecil dan konsisten. Kedalaman hampir datar: hairline mengerjakan apa yang di tempat lain dikerjakan bayangan.")} />
+      <Header title={t("Radius & elevation")} desc={t("Sudut membulat yang konsisten. Kedalaman hampir datar: hairline mengerjakan apa yang di tempat lain dikerjakan bayangan.")} />
 
       <Section title={t("Radius")}>
         <div className="token-boxes">

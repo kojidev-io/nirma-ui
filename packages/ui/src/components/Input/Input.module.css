@@ -7,8 +7,8 @@
 }
 
 .label {
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -32,7 +32,7 @@
   color: var(--text-primary);
   background-color: var(--control-bg);
   border: var(--ui-border, 1px) solid var(--border-color);
-  border-radius: var(--radius-field, var(--radius-xs));
+  border-radius: var(--radius-field, var(--radius-sm));
   outline: none;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -54,20 +54,20 @@
 
 /* Sizes */
 .sm {
-  height: 28px;
+  height: calc(32px * var(--ui-size, 1));
   padding: 0 0.625rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .md {
-  height: 32px;
-  padding: 0 0.625rem;
-  font-size: 0.875rem;
+  height: calc(36px * var(--ui-size, 1));
+  padding: 0 0.75rem;
+  font-size: var(--text-body);
 }
 
 .lg {
-  height: 40px;
-  padding: 0 0.75rem;
+  height: calc(44px * var(--ui-size, 1));
+  padding: 0 0.875rem;
   font-size: 0.9375rem;
 }
 
@@ -154,13 +154,22 @@
 }
 
 .errorText {
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   color: var(--ui-danger);
   margin-top: 0.15rem;
 }
 
 .helperText {
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   color: var(--text-muted);
   margin-top: 0.15rem;
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .sm,
+  .md,
+  .lg {
+    min-height: 44px;
+  }
 }

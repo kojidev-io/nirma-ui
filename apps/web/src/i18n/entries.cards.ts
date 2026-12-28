@@ -65,4 +65,8 @@ export const CARD_TEXT: Record<string, Entry> = {
   alertdialog: ["Konfirmasi aksi berisiko.", "Confirm a risky action.", "危険な操作の確認。"],
   menubar: ["Deretan menu aplikasi.", "A row of application menus.", "アプリのメニューバー。"],
   megamenu: ["Menu lebar berkelompok.", "A wide, grouped menu.", "グループ化した大型メニュー。"],
+  aura: ["Cincin penanda di sekeliling konten.", "A highlight ring around content.", "内容を囲む強調リング。"],
+  diff: ["Bandingkan sebelum dan sesudah.", "Compare before and after.", "前後を比較。"],
+  hover3d: ["Kartu miring mengikuti kursor.", "A card that tilts with the pointer.", "カーソルに合わせて傾くカード。"],
+  hovergallery: ["Ganti gambar dengan menggeser kursor.", "Switch images by moving the pointer.", "カーソル移動で画像を切り替え。"],
 };

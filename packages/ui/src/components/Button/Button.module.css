@@ -32,21 +32,21 @@
 
 /* Sizes */
 .sm {
-  padding: 0 10px;
-  font-size: 0.75rem;
-  height: 28px;
+  padding: 0 12px;
+  font-size: var(--text-small);
+  height: calc(32px * var(--ui-size, 1));
 }
 
 .md {
-  padding: 0 14px;
-  font-size: 0.8125rem;
-  height: 32px;
+  padding: 0 16px;
+  font-size: var(--text-body);
+  height: calc(36px * var(--ui-size, 1));
 }
 
 .lg {
   padding: 0 20px;
-  font-size: 0.875rem;
-  height: 40px;
+  font-size: 0.9375rem;
+  height: calc(44px * var(--ui-size, 1));
 }
 
 /* Variants — Tactile Bevel & Crisp Borders (No Bouncy Lift or Neon Glow) */
@@ -128,4 +128,13 @@
 .fullWidth {
   display: flex;
   width: 100%;
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .sm,
+  .md,
+  .lg {
+    min-height: 44px;
+  }
 }

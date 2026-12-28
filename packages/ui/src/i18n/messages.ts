@@ -40,6 +40,8 @@ export interface Messages {
   characterOf: (index: number, total: number) => string;
   nOfM: (n: number, total: number) => string;
   goToSlide: (n: number) => string;
+  comparisonSlider: string;
+  gallery: string;
   pageN: (n: number) => string;
   removeItem: (name: string) => string;
   statusLabel: (status: string) => string;
@@ -146,6 +148,8 @@ const id: Messages = {
   characterOf: (i, n) => `Karakter ${i} dari ${n}`,
   nOfM: (n, t) => `${n} dari ${t}`,
   goToSlide: (n) => `Ke slide ${n}`,
+  comparisonSlider: "Geser untuk membandingkan",
+  gallery: "Galeri gambar",
   pageN: (n) => `Halaman ${n}`,
   removeItem: (name) => `Hapus ${name}`,
   statusLabel: (st) => `Status: ${st}`,
@@ -249,6 +253,8 @@ const en: Messages = {
   characterOf: (i, n) => `Character ${i} of ${n}`,
   nOfM: (n, t) => `${n} of ${t}`,
   goToSlide: (n) => `Go to slide ${n}`,
+  comparisonSlider: "Drag to compare",
+  gallery: "Image gallery",
   pageN: (n) => `Page ${n}`,
   removeItem: (name) => `Remove ${name}`,
   statusLabel: (st) => `Status: ${st}`,
@@ -352,6 +358,8 @@ const ja: Messages = {
   characterOf: (i, n) => `${n}文字中${i}文字目`,
   nOfM: (n, t) => `${t}件中${n}件目`,
   goToSlide: (n) => `スライド ${n} へ移動`,
+  comparisonSlider: "ドラッグして比較",
+  gallery: "画像ギャラリー",
   pageN: (n) => `${n} ページ`,
   removeItem: (name) => `${name} を削除`,
   statusLabel: (st) => `ステータス: ${st}`,

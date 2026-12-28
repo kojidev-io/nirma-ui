@@ -61,15 +61,15 @@ describe("theme", () => {
   });
 
   it("themeToCss menulis selector data-theme", () => {
-    const css = themeToCss(themes.batik);
-    expect(css).toContain('[data-theme="batik"]');
+    const css = themeToCss(themes.sage);
+    expect(css).toContain('[data-theme="sage"]');
     expect(css).toContain("--ui-border: 1px;");
   });
 
   it("applyTheme menulis variabel, dan tema native membersihkannya", () => {
     const root = document.documentElement;
-    applyTheme(themes.blueprint);
-    expect(root.getAttribute("data-theme")).toBe("blueprint");
+    applyTheme(themes.graphite);
+    expect(root.getAttribute("data-theme")).toBe("graphite");
     expect(root.style.getPropertyValue("--ui-border")).toBe("1px");
     applyTheme(themes.dark);
     expect(root.getAttribute("data-theme")).toBe("dark");
@@ -79,29 +79,29 @@ describe("theme", () => {
   it("vars menimpa turunan dan tidak tertinggal saat ganti tema", () => {
     const root = document.documentElement;
     applyTheme(themes.coldchain);
-    expect(root.style.getPropertyValue("--ui-primary-hover")).toBe("#1e293b");
+    expect(root.style.getPropertyValue("--ui-primary-hover")).toBe("#075985");
     expect(themeToCss(themes.coldchain)).toContain("--ui-secondary: #e0f2fe;");
-    applyTheme(themes.batik);
+    applyTheme(themes.sage);
     expect(root.style.getPropertyValue("--font-mono")).toBe("");
     expect(createTheme(themes.coldchain).vars).toBeUndefined();
   });
 
   it("ThemeProvider memasang di root dan memulihkan saat unmount", () => {
-    const { unmount } = render(<ThemeProvider theme="batik">isi</ThemeProvider>);
-    expect(document.documentElement.getAttribute("data-theme")).toBe("batik");
+    const { unmount } = render(<ThemeProvider theme="sage">isi</ThemeProvider>);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("sage");
     unmount();
     expect(document.documentElement.getAttribute("data-theme")).toBeNull();
   });
 
   it("ThemeProvider scoped tidak menyentuh root", () => {
     render(
-      <ThemeProvider theme="blueprint" scoped>
+      <ThemeProvider theme="graphite" scoped>
         <span>isi</span>
       </ThemeProvider>,
     );
     const wrapper = screen.getByText("isi").parentElement!;
-    expect(wrapper.getAttribute("data-theme")).toBe("blueprint");
-    expect(wrapper.style.getPropertyValue("--radius-field")).toBe("0px");
+    expect(wrapper.getAttribute("data-theme")).toBe("graphite");
+    expect(wrapper.style.getPropertyValue("--radius-field")).toBe("10px");
     expect(document.documentElement.getAttribute("data-theme")).toBeNull();
   });
 });

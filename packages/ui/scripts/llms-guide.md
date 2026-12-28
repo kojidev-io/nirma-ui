@@ -29,20 +29,20 @@ createRoot(document.getElementById("root")!).render(
 - `I18nProvider` is optional; default text is Indonesian. Locales: `id`, `en`, `ja`.
 - No Tailwind or CSS-in-JS setup is needed.
 - Fonts are not bundled. Load them yourself (Google Fonts or `@fontsource/*`):
-  `light`/`dark`: Host Grotesk, IBM Plex Mono. `blueprint`: IBM Plex Mono. `coldchain`: Inter, JetBrains Mono.
+  `light`/`dark`: Host Grotesk, IBM Plex Mono. `graphite`: Inter. `sage`: Host Grotesk. `coldchain`: Inter, JetBrains Mono.
 - Next.js App Router: the package is marked `"use client"`, so components can be rendered from Server Components.
   Call functions such as `createTheme` or `useToast` from client components only.
 
 ## Themes
 
-Built in: `light` (default), `dark`, `blueprint`, `batik`, `observatory` (dark), `coldchain`.
+Built in: `light` (default), `dark`, `graphite`, `sage`, `observatory` (dark), `coldchain`.
 
 ```tsx
 <ThemeProvider theme="coldchain">...</ThemeProvider>
 ```
 
 `themes.css` is only for setting a theme without JavaScript:
-`import "@kojidev-io/nirma-ui/themes.css"` after `styles.css`, then `<html data-theme="batik">`.
+`import "@kojidev-io/nirma-ui/themes.css"` after `styles.css`, then `<html data-theme="sage">`.
 
 ### Light and dark with your own pair of themes
 

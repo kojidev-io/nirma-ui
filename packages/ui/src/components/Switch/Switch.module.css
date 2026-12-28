@@ -20,14 +20,14 @@
 }
 
 .label {
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1.3;
 }
 
 .description {
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   color: var(--text-muted);
   line-height: 1.4;
 }
@@ -109,4 +109,12 @@
 .labelLeft {
   flex-direction: row-reverse;
   justify-content: flex-end;
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .wrapper {
+    min-height: 44px;
+    align-items: center;
+  }
 }

@@ -186,6 +186,7 @@
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.15s ease;
+  font-family: inherit;
 }
 
 .nowBtn {
@@ -206,4 +207,9 @@
 
 .confirmBtn:hover {
   background-color: var(--ui-primary-hover);
+}
+
+/* Native buttons do not inherit the UI font by default */
+.timeViewContainer button {
+  font-family: inherit;
 }

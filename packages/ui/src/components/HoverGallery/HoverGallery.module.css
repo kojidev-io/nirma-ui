@@ -1,0 +1,58 @@
+.gallery {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  touch-action: pan-y;
+  outline: none;
+}
+
+.gallery:focus-visible {
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.active {
+  visibility: visible;
+}
+
+.marks {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  left: var(--space-2);
+  display: flex;
+  gap: var(--space-1);
+  pointer-events: none;
+}
+
+/* Dark marks with a light edge, white active mark with a dark edge: readable on any photo */
+.mark {
+  flex: 1;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: rgba(14, 26, 43, 0.35);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.markActive {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(14, 26, 43, 0.7);
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

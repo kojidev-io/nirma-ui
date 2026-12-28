@@ -36,9 +36,9 @@
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
-  border-left-width: 4px;
+  
   background-color: var(--bg-elevated);
   box-shadow: var(--shadow-card-hover);
   color: var(--text-primary);
@@ -48,21 +48,13 @@
   animation: toastIn var(--duration-card, 200ms) ease;
 }
 
-.default {
-  border-left-color: var(--ui-primary);
-}
+.default::before { background-color: var(--ui-primary); }
 
-.success {
-  border-left-color: var(--ui-success);
-}
+.success::before { background-color: var(--ui-success); }
 
-.warning {
-  border-left-color: var(--ui-warning);
-}
+.warning::before { background-color: var(--ui-warning); }
 
-.danger {
-  border-left-color: var(--ui-danger);
-}
+.danger::before { background-color: var(--ui-danger); }
 
 .body {
   flex: 1;
@@ -117,4 +109,14 @@
   .toast {
     animation: none;
   }
+}
+
+/* Variant marker: a small status dot beside the title */
+.toast::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.4em;
+  border-radius: 50%;
 }

@@ -1,0 +1,80 @@
+.diff {
+  position: relative;
+  overflow: hidden;
+  border: var(--ui-border, 1px) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.after > * {
+  display: block;
+  width: 100%;
+}
+
+.before {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-surface);
+}
+
+.before > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A transparent native range covers the whole area: mouse, touch and keyboard for free */
+.range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  opacity: 0;
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1px;
+  height: 100%;
+}
+
+.range::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: none;
+}
+
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ui-primary);
+  pointer-events: none;
+}
+
+.handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ui-primary);
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-1);
+  transform: translate(-50%, -50%);
+}
+
+.range:focus-visible ~ .handle::after {
+  box-shadow: 0 0 0 4px var(--ui-primary-ring);
+}

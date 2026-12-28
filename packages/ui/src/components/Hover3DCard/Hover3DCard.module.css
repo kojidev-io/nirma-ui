@@ -1,0 +1,17 @@
+/* The outer box stays still so the pointer maths does not feed back into itself */
+.scene {
+  display: inline-block;
+  perspective: 800px;
+}
+
+.card {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.15s var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none;
+    transition: none;
+  }
+}

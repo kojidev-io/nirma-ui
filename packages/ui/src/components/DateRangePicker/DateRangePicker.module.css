@@ -8,8 +8,8 @@
 }
 
 .label {
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -41,6 +41,9 @@
   color: var(--text-primary);
   outline: none;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+  font-family: inherit;
 }
 
 .triggerBox:hover:not(:disabled) {
@@ -64,6 +67,7 @@
   gap: 0.65rem;
   font-size: 0.9375rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .datePill {
@@ -83,6 +87,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  margin-left: auto;
 }
 
 .durationBadge {
@@ -147,6 +152,7 @@
   color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
+  font-family: inherit;
 }
 
 .presetBtn:hover {
@@ -177,26 +183,30 @@
 }
 
 .sm .triggerBox {
-  padding: 0.3rem 0.7rem;
-  font-size: 0.875rem;
+  padding: var(--space-1) 0.75rem;
+  font-size: var(--text-small);
+  min-height: calc(32px * var(--ui-size, 1));
 }
 
 .md .triggerBox {
-  padding: 0.5rem 0.85rem;
+  padding: var(--space-1) 0.75rem;
+  min-height: calc(36px * var(--ui-size, 1));
+  font-size: var(--text-body);
 }
 
 .lg .triggerBox {
-  padding: 0.7rem 1rem;
-  font-size: 1rem;
+  padding: var(--space-1) 0.75rem;
+  font-size: 0.9375rem;
+  min-height: calc(44px * var(--ui-size, 1));
 }
 
 .errorText {
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   color: var(--ui-danger);
 }
 
 .helperText {
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   color: var(--text-muted);
 }
 
@@ -207,4 +217,13 @@
 .hasError .triggerBox:focus-visible,
 .hasError.isOpen .triggerBox {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 25%, transparent);
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .sm .triggerBox,
+  .md .triggerBox,
+  .lg .triggerBox {
+    min-height: 44px;
+  }
 }

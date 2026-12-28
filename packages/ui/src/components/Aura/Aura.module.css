@@ -1,0 +1,53 @@
+@property --aura-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* One theme colour, no blur or glow: a 2px ring around the child */
+.aura {
+  --aura-color: var(--ui-primary);
+  display: inline-flex;
+  flex-direction: column;
+  padding: 2px;
+  border-radius: calc(var(--radius-lg) + 2px);
+}
+
+.aura > * {
+  border-radius: var(--radius-lg);
+}
+
+.primary { --aura-color: var(--ui-primary); }
+.success { --aura-color: var(--ui-success); }
+.warning { --aura-color: var(--ui-warning); }
+.danger { --aura-color: var(--ui-danger); }
+
+.orbit {
+  background: conic-gradient(from var(--aura-angle), transparent 55%, var(--aura-color) 90%, transparent), var(--border-color);
+  animation: orbit var(--aura-duration) linear infinite;
+}
+
+.pulse {
+  background: var(--aura-color);
+  animation: pulse var(--aura-duration) ease-in-out infinite;
+}
+
+.static {
+  background: var(--aura-color);
+}
+
+@keyframes orbit {
+  to { --aura-angle: 360deg; }
+}
+
+@keyframes pulse {
+  50% { background-color: color-mix(in srgb, var(--aura-color) 25%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .pulse {
+    animation: none;
+    background: var(--aura-color);
+  }
+}

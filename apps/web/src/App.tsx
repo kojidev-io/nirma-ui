@@ -1,5 +1,5 @@
 import { Check, Pick, Text } from "./components/Controls";
-import { Activity, Compass, Hexagon, House, PersonStanding, AlignJustify, AppWindow, BellRing, Box, Calendar as CalendarIcon, CalendarClock, CalendarDays, CalendarRange, ChevronsDownUp, ChevronsUpDown, CircleDot, CircleUser, ClipboardList, Clock, Columns2, Command, Copy, Dices, Diff, Ellipsis, FoldVertical, FolderTree, Funnel, GalleryHorizontal, Gauge, GitCommitVertical, Hash, Images, Inbox, Info, KeyRound, Keyboard, LayoutGrid, LayoutPanelTop, LayoutTemplate, Link, List, ListChecks, ListOrdered, LoaderCircle, Menu, MessageCircle, MessageSquareMore, Minus, MousePointerClick, OctagonAlert, Package, Palette, PanelLeft, PanelRight, PanelTop, Pipette, Route, Rows3, Ruler, Shapes, SlidersHorizontal, Smile, Sparkles, Square, SquareCheck, SquareChevronDown, SquareMenu, Star, SwatchBook, Table as TableIcon, Tag, Tags, TextAlignStart, TextCursorInput, Timer, ToggleLeft, ToggleRight, TrendingUp, TriangleAlert, Type, Upload, type LucideIcon } from "lucide-react";
+import { Activity, Compass, Hexagon, House, PersonStanding, AlignJustify, AppWindow, BellRing, Box, Calendar as CalendarIcon, CalendarClock, CalendarDays, CalendarRange, ChevronsDownUp, ChevronsUpDown, CircleDot, CircleUser, ClipboardList, Clock, Columns2, Command, Copy, Dices, Diff, Ellipsis, FoldVertical, FolderTree, Funnel, GalleryHorizontal, Gauge, GitCommitVertical, Hash, Images, Inbox, Info, KeyRound, Keyboard, LayoutGrid, LayoutPanelTop, LayoutTemplate, Link, List, ListChecks, ListOrdered, LoaderCircle, Menu, MessageCircle, MessageSquareMore, Minus, MousePointerClick, OctagonAlert, Package, Palette, PanelLeft, PanelRight, PanelTop, Pipette, Route, Rows3, Ruler, Shapes, SlidersHorizontal, Smile, Sparkles, SquareCheck, SquareChevronDown, SquareMenu, Star, SwatchBook, Table as TableIcon, Tag, Tags, TextAlignStart, TextCursorInput, Timer, ToggleLeft, ToggleRight, TrendingUp, TriangleAlert, Type, Upload, type LucideIcon } from "lucide-react";
 import { lazy, Suspense, useState, useEffect, useMemo } from "react";
 import {
   Button,
@@ -83,6 +83,7 @@ import {
   TogglePage,
   TreePage,
 } from "./pages/NewPages";
+import { AuraPage, DiffPage, Hover3DPage, HoverGalleryPage } from "./pages/EffectPages";
 import { ColorsPage, ShapePage, SpacingPage, TypographyPage } from "./pages/TokenPages";
 import { ThemeGalleryPage, ThemeGeneratorPage, readCustomTheme, CUSTOM_THEME_KEY } from "./pages/ThemePages";
 import {
@@ -255,7 +256,6 @@ type NavTab =
   | "colorpicker"
   | "navbar"
   | "sidebar"
-  // Roadmap
   | "aura"
   | "carousel"
   | "countdown"
@@ -366,11 +366,6 @@ const NAV_ICONS: Record<NavTab, LucideIcon> = {
 function readHash(): NavTab {
   const id = location.hash.replace(/^#\//, "");
   return Object.prototype.hasOwnProperty.call(NAV_ICONS, id) ? (id as NavTab) : "home";
-}
-
-function NavIcon({ id }: { id: NavTab }) {
-  const Icon = NAV_ICONS[id] ?? Square;
-  return <Icon size={14} strokeWidth={1.75} aria-hidden="true" />;
 }
 
 export default function App() {
@@ -614,6 +609,10 @@ export default function App() {
         { id: "tree", name: "Tree", status: "ready" },
         { id: "carousel", name: "Carousel", status: "ready" },
         { id: "countdown", name: "Countdown", status: "ready" },
+        { id: "diff", name: "Diff", status: "ready" },
+        { id: "hovergallery", name: "Hover Gallery", status: "ready" },
+        { id: "hover3d", name: "Hover 3D card", status: "ready" },
+        { id: "aura", name: "Aura", status: "ready" },
       ],
     },
     {
@@ -635,15 +634,6 @@ export default function App() {
         { id: "alertdialog", name: "Alert Dialog", status: "ready" },
         { id: "menubar", name: "Menubar", status: "ready" },
         { id: "megamenu", name: "Mega Menu", status: "ready" },
-      ],
-    },
-    {
-      category: t("Roadmap"),
-      items: [
-        { id: "aura", name: "Aura", status: "soon" },
-        { id: "diff", name: "Diff", status: "soon" },
-        { id: "hover3d", name: "Hover 3D card", status: "soon" },
-        { id: "hovergallery", name: "Hover Gallery", status: "soon" },
       ],
     },
   ];
@@ -868,7 +858,7 @@ export default function App() {
                 <span className="step-num">5</span>
                 <span>{t("Pilih tema")}</span>
               </div>
-              <p className="page-desc">{t("Tema bawaan: light, dark, blueprint, batik, observatory, coldchain. Untuk light dan dark sendiri, ganti nama temanya menurut mode.")}</p>
+              <p className="page-desc">{t("Tema bawaan: light, dark, graphite, sage, observatory, coldchain. Untuk light dan dark sendiri, ganti nama temanya menurut mode.")}</p>
               <CodeEditor
                 code={`const [dark, setDark] = useState(false);
 
@@ -947,8 +937,8 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
                       onChange={(e) => setInputSize(e.target.value as any)}
                     >
                       <option value="sm">sm (32px)</option>
-                      <option value="md">md (40px)</option>
-                      <option value="lg">lg (48px)</option>
+                      <option value="md">md (36px)</option>
+                      <option value="lg">lg (44px)</option>
                     </Pick>
                   </div>
 
@@ -2014,6 +2004,10 @@ export const myTheme = createTheme(themes.light, { name: "brand", colors: { prim
         {activeTab === "list" && <ListPage />}
         {activeTab === "tree" && <TreePage />}
         {activeTab === "carousel" && <CarouselPage />}
+        {activeTab === "aura" && <AuraPage />}
+        {activeTab === "diff" && <DiffPage />}
+        {activeTab === "hover3d" && <Hover3DPage />}
+        {activeTab === "hovergallery" && <HoverGalleryPage />}
         {activeTab === "countdown" && <CountdownPage />}
         {activeTab === "command" && <CommandPage />}
         {activeTab === "navbar" && <NavbarPage />}
@@ -2269,7 +2263,7 @@ const columns = [
                   </div>
 
                   <Check checked={cardHoverable}
-                      onChange={(e) => setCardHoverable(e.target.checked)} label={<>{t("hoverable (elevate on hover)")}</>} />
+                      onChange={(e) => setCardHoverable(e.target.checked)} label={<>{t("hoverable (highlight on hover)")}</>} />
                 </div>
 
                 <div className="preview-canvas" style={{ padding: "2rem" }}>
@@ -2629,27 +2623,6 @@ const columns = [
             </div>
 
             <PropsTable tab="chatbubble" />
-          </div>
-        )}
-
-        {/* ================= SOON PLACEHOLDERS ================= */}
-        {allItems.some((item) => item.id === activeTab && item.status === "soon") && (
-          <div>
-            <div className="breadcrumb">{t("Components /")}{" "}{activeTab}</div>
-            <header className="page-header">
-              <h1 className="page-title" style={{ textTransform: "capitalize" }}>
-                {allItems.find((c) => c.id === activeTab)?.name || activeTab}
-              </h1>
-              <p className="page-desc">{t("Komponen ini dijadwalkan pada roadmap rilis berikutnya.")}</p>
-            </header>
-            <div className="guide-card" style={{ textAlign: "center", padding: "3.5rem 2rem" }}>
-              <div style={{ display: "inline-flex", padding: "0.75rem", borderRadius: "var(--radius-md)", background: "var(--bg-subtle)", border: "1px solid var(--border-color)", color: "var(--text-secondary)", marginBottom: "1rem" }}>
-                <NavIcon id={activeTab} />
-              </div>
-              <h3 style={{ fontSize: "1.1rem", color: "var(--text-primary)", marginBottom: "0.4rem" }}>{t("Scheduled in Roadmap")}</h3>
-              <p style={{ color: "var(--text-muted)", maxWidth: "420px", margin: "0 auto", fontSize: "0.85rem" }}>
-                {t("Komponen")}{" "}<code>{activeTab}</code> {t("belum tersedia.")}</p>
-            </div>
           </div>
         )}
     </Shell>

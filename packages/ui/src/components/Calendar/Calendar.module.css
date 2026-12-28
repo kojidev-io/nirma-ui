@@ -59,6 +59,7 @@
   align-items: center;
   gap: 0.35rem;
   transition: all 0.15s ease;
+  font-family: inherit;
 }
 
 .monthYearBtn:hover {
@@ -242,6 +243,7 @@
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-xs);
   transition: all 0.15s ease;
+  font-family: inherit;
 }
 
 .todayBtn {
@@ -259,4 +261,9 @@
 .clearBtn:hover {
   color: var(--text-primary);
   background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+/* Native buttons do not inherit the UI font by default */
+.calendarContainer button {
+  font-family: inherit;
 }

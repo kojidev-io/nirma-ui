@@ -39,15 +39,15 @@
 }
 
 .sm {
-  min-height: var(--space-8);
+  min-height: calc(32px * var(--ui-size, 1));
 }
 
 .md {
-  min-height: var(--space-10);
+  min-height: calc(36px * var(--ui-size, 1));
 }
 
 .lg {
-  min-height: var(--space-12);
+  min-height: calc(44px * var(--ui-size, 1));
 }
 
 .disabled {
@@ -120,4 +120,13 @@
 
 .hasError .field:focus-within {
   box-shadow: 0 0 0 3px var(--ui-danger-ring);
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .sm,
+  .md,
+  .lg {
+    min-height: 44px;
+  }
 }

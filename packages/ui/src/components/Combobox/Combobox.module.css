@@ -52,19 +52,19 @@
 }
 
 .sm {
-  height: var(--space-8);
+  height: calc(32px * var(--ui-size, 1));
   padding: 0 var(--space-12) 0 var(--space-3);
   font-size: var(--text-small);
 }
 
 .md {
-  height: var(--space-10);
+  height: calc(36px * var(--ui-size, 1));
   padding: 0 var(--space-12) 0 var(--space-3);
   font-size: var(--text-small);
 }
 
 .lg {
-  height: var(--space-12);
+  height: calc(44px * var(--ui-size, 1));
   padding: 0 var(--space-12) 0 var(--space-4);
   font-size: var(--text-body);
 }
@@ -118,7 +118,7 @@
   padding: var(--space-1);
   overflow-y: auto;
   list-style: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
   background-color: var(--bg-elevated);
   box-shadow: var(--shadow-card-hover);
@@ -207,19 +207,19 @@
 }
 
 .control_sm {
-  min-height: var(--space-8);
+  min-height: calc(32px * var(--ui-size, 1));
   padding: 2px var(--space-12) 2px var(--space-2);
   font-size: var(--text-small);
 }
 
 .control_md {
-  min-height: var(--space-10);
+  min-height: calc(36px * var(--ui-size, 1));
   padding: var(--space-1) var(--space-12) var(--space-1) var(--space-2);
   font-size: var(--text-small);
 }
 
 .control_lg {
-  min-height: var(--space-12);
+  min-height: calc(44px * var(--ui-size, 1));
   padding: var(--space-1) var(--space-12) var(--space-1) var(--space-3);
   font-size: var(--text-body);
 }
@@ -278,4 +278,17 @@
 
 .hasError .control {
   border-color: var(--ui-danger);
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .sm,
+  .md,
+  .lg,
+  .control_sm,
+  .control_md,
+  .control_lg,
+  .option {
+    min-height: 44px;
+  }
 }

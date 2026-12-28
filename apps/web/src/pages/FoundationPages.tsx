@@ -92,7 +92,7 @@ export function PrinciplesPage() {
 
 const MOTION = [
   ["150ms", "--ease-standard", "Perubahan warna dan border"],
-  ["200ms", "--duration-card", "Kartu terangkat saat hover"],
+  ["200ms", "--duration-card", "Sorotan kartu saat hover"],
   ["—", "--ease-out-expo", "Panel yang masuk ke layar"],
 ] as const;
 

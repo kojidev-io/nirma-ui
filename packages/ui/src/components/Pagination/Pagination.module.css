@@ -1,5 +1,7 @@
 .nav {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: var(--space-1);
   font-family: inherit;
@@ -25,19 +27,19 @@
 .sm .btn,
 .sm .ellipsis {
   min-width: var(--space-8);
-  height: var(--space-8);
+  height: calc(32px * var(--ui-size, 1));
 }
 
 .md .btn,
 .md .ellipsis {
   min-width: var(--space-10);
-  height: var(--space-10);
+  height: calc(36px * var(--ui-size, 1));
 }
 
 .lg .btn,
 .lg .ellipsis {
   min-width: var(--space-12);
-  height: var(--space-12);
+  height: calc(44px * var(--ui-size, 1));
 }
 
 .btn:hover:not(:disabled):not(.active) {
@@ -67,4 +69,14 @@
   justify-content: center;
   color: var(--text-muted);
   user-select: none;
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .sm .btn,
+  .md .btn,
+  .lg .btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }

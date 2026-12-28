@@ -37,7 +37,7 @@ export const FOUNDATION_ENTRIES: Entry[] = [
   ["Empat prinsip untuk memutuskan saat aturan yang lebih rinci tidak ada.", "Four principles for deciding when no detailed rule applies.", "詳細なルールがないときに判断するための4原則。"],
   ["Gerak memberi tahu apa yang berubah. Singkat, dan tidak pernah jadi dekorasi.", "Motion shows what changed. Keep it short and never decorative.", "動きは変化を伝えるもの。短く、装飾にしません。"],
   ["Perubahan warna dan border", "Color and border changes", "色と枠線の変化"],
-  ["Kartu terangkat saat hover", "Card lift on hover", "ホバー時のカードの浮き上がり"],
+  ["Sorotan kartu saat hover", "Card highlight on hover", "ホバー時のカードの強調"],
   ["Panel yang masuk ke layar", "Panels entering the screen", "画面に入るパネル"],
   ["Hormati prefers-reduced-motion.", "Respect prefers-reduced-motion.", "prefers-reduced-motion を尊重する。"],
   ["Jangan menahan pengguna: aksi tidak menunggu animasi selesai.", "Never hold the user: actions do not wait for animation.", "ユーザーを待たせない。操作はアニメーションの完了を待ちません。"],

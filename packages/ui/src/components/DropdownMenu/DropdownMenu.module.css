@@ -15,7 +15,7 @@
   flex-direction: column;
   min-width: 180px;
   padding: var(--space-1);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
   background-color: var(--bg-elevated);
   box-shadow: var(--shadow-card-hover);
@@ -116,4 +116,11 @@
   top: calc(-1 * var(--space-1));
   left: calc(100% + 2px);
   right: auto;
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .item {
+    min-height: 44px;
+  }
 }

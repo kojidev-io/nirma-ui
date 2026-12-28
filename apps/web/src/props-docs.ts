@@ -1193,6 +1193,64 @@ PROPS_DOCS.carousel = [
   },
 ];
 
+PROPS_DOCS.aura = [
+  {
+    component: "Aura",
+    note: "Membungkus satu elemen dengan cincin 2px. Animasi mati jika pengguna memilih mengurangi gerakan.",
+    props: [
+      CHILDREN("Elemen yang ditandai."),
+      { name: "variant", type: "\"orbit\" | \"pulse\" | \"static\"", default: '"orbit"', description: "Gerak cincin." },
+      { name: "tone", type: "\"primary\" | \"success\" | \"warning\" | \"danger\"", default: '"primary"', description: "Warna cincin dari token tema." },
+      { name: "duration", type: "number", default: "4", description: "Lama satu putaran atau denyut (detik)." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.diff = [
+  {
+    component: "Diff",
+    note: "Sisi sesudah menentukan tinggi. Elemen di dalam kedua sisi tidak bisa diklik karena slider menutupinya.",
+    props: [
+      { name: "before", type: "ReactNode", required: true, description: "Isi sisi kiri." },
+      { name: "after", type: "ReactNode", required: true, description: "Isi sisi kanan." },
+      { name: "position", type: "number", description: "Posisi pembatas 0–100 (terkontrol)." },
+      { name: "defaultPosition", type: "number", default: "50", description: "Posisi awal." },
+      { name: "onPositionChange", type: "(position: number) => void", description: "Dipanggil saat pembatas digeser." },
+      { name: "label", type: "string", description: "Nama slider untuk pembaca layar." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.hover3d = [
+  {
+    component: "Hover3DCard",
+    note: "Hanya bereaksi pada mouse dan pena.",
+    props: [
+      CHILDREN("Isi kartu."),
+      { name: "maxTilt", type: "number", default: "6", description: "Kemiringan maksimum (derajat)." },
+      { name: "disabled", type: "boolean", default: "false", description: "Matikan efek miring." },
+      CLASS,
+    ],
+  },
+];
+
+PROPS_DOCS.hovergallery = [
+  {
+    component: "HoverGallery",
+    note: "Mouse keluar mengembalikan gambar awal; di layar sentuh pilihan dipertahankan.",
+    props: [
+      { name: "images", type: "{ src: string; alt: string }[]", required: true, description: "Daftar gambar." },
+      { name: "index", type: "number", description: "Gambar aktif (terkontrol)." },
+      { name: "defaultIndex", type: "number", default: "0", description: "Gambar awal." },
+      { name: "onIndexChange", type: "(index: number) => void", description: "Dipanggil saat gambar berganti." },
+      { name: "aspectRatio", type: "number", default: "4 / 3", description: "Rasio lebar:tinggi bingkai." },
+      CLASS,
+    ],
+  },
+];
+
 PROPS_DOCS.command = [
   {
     component: "CommandPalette",

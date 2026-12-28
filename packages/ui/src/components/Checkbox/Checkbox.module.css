@@ -20,14 +20,14 @@
 }
 
 .label {
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1.35;
 }
 
 .description {
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   color: var(--text-muted);
   line-height: 1.4;
 }
@@ -37,7 +37,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: min(var(--radius-selector, var(--radius-xs)), 6px);
+  border-radius: min(var(--radius-selector, var(--radius-xs)), 4px);
   background-color: var(--control-bg);
   border: var(--ui-border, 1px) solid var(--border-color);
   color: var(--ui-primary-fg);
@@ -84,4 +84,12 @@
 .lg svg {
   width: 16px;
   height: 16px;
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .wrapper {
+    min-height: 44px;
+    align-items: center;
+  }
 }

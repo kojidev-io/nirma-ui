@@ -36,11 +36,11 @@
 }
 
 .start .message {
-  border-bottom-left-radius: 3px;
+  border-bottom-left-radius: var(--radius-xs);
 }
 
 .end .message {
-  border-bottom-right-radius: 3px;
+  border-bottom-right-radius: var(--radius-xs);
 }
 
 /* Variants */

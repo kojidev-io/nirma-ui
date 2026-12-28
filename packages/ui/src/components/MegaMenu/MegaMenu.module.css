@@ -18,7 +18,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  height: var(--space-10);
+  height: calc(36px * var(--ui-size, 1));
   padding: 0 var(--space-3);
   border: none;
   border-radius: var(--radius-sm);
@@ -40,7 +40,7 @@
 .trigger:focus-visible,
 .link:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--ui-primary-ring);
+  box-shadow: 0 0 0 3px var(--ui-primary-ring);
 }
 
 .chevron {
@@ -64,7 +64,7 @@
   width: max-content;
   max-width: min(960px, calc(100vw - var(--space-8)));
   padding: var(--space-5);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: var(--ui-border, 1px) solid var(--card-border, var(--border-color));
   background-color: var(--bg-elevated);
   box-shadow: var(--shadow-card-hover);
@@ -157,5 +157,13 @@
 @media (prefers-reduced-motion: reduce) {
   .panel {
     animation: none;
+  }
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .trigger,
+  .link {
+    min-height: 44px;
   }
 }

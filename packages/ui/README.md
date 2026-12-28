@@ -1,6 +1,6 @@
 # @kojidev-io/nirma-ui
 
-React components that share one set of design tokens: 63 components, 6 built-in themes, and built-in text in Indonesian, English, and Japanese. Every prop is typed. Styling is plain CSS, with no CSS-in-JS runtime.
+React components that share one set of design tokens: 67 components, 6 built-in themes, and built-in text in Indonesian, English, and Japanese. Every prop is typed. Styling is plain CSS, with no CSS-in-JS runtime.
 
 ## Install
 
@@ -50,16 +50,25 @@ The package does not bundle fonts. The `light` and `dark` themes use **Host Grot
 />
 ```
 
-`blueprint` uses IBM Plex Mono, and `coldchain` uses **Inter** and JetBrains Mono. `batik` and `observatory` use fonts already on the device.
+`graphite` uses **Inter**, `sage` uses Host Grotesk, and `coldchain` uses Inter and JetBrains Mono. `observatory` uses fonts already on the device.
 
 ## Themes
 
-Built-in themes: `light` (default), `dark`, `blueprint`, `batik`, `observatory`, `coldchain`. A theme sets colors, radius, spacing, control height, border width, shadow, and font.
+| Theme | Look |
+| --- | --- |
+| `light` (default) | White, navy ink, logo blue and teal. 8px controls, 12px cards |
+| `dark` | The dark counterpart of `light` |
+| `graphite` | Neutral near-black primary on white. 10px controls, 16px cards |
+| `sage` | Calm green with a terracotta accent, pill controls, 20px cards |
+| `observatory` | Dark violet ink with an amber primary, roomy |
+| `coldchain` | Slate canvas, deep ocean blue, compact with 8px controls and 14px cards, for data-heavy screens |
+
+A theme sets colors, radius, spacing, control height, border width, shadow, and font.
 
 ```tsx
 import { ThemeProvider, createTheme, generateTheme, themes } from "@kojidev-io/nirma-ui";
 
-<ThemeProvider theme="batik">
+<ThemeProvider theme="sage">
   <App />
 </ThemeProvider>;
 
@@ -69,7 +78,7 @@ const random = generateTheme(); // pass { seed } to get the same theme again
 
 The theme is applied to `<html>`, so Modal, Drawer, and Toast, which render into `body`, follow it. Use `scoped` to theme only one part of the page; overlays then keep the root theme.
 
-Without JavaScript, import `@kojidev-io/nirma-ui/themes.css` after `styles.css` and set `<html data-theme="batik">`. `themeToCss(theme)` returns similar CSS for a theme you built.
+Without JavaScript, import `@kojidev-io/nirma-ui/themes.css` after `styles.css` and set `<html data-theme="sage">`. `themeToCss(theme)` returns similar CSS for a theme you built.
 
 To design a theme visually, open the Themes page of the documentation site, copy the `createTheme(...)` code, and pass it to `<ThemeProvider theme={myTheme}>`.
 

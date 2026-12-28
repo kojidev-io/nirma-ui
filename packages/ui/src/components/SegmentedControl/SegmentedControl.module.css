@@ -22,7 +22,7 @@
   justify-content: center;
   gap: var(--space-2);
   border: none;
-  border-radius: var(--radius-field, var(--radius-sm));
+  border-radius: max(0px, calc(var(--radius-field, var(--radius-sm)) - var(--space-1) / 2));
   background: none;
   font: inherit;
   font-weight: var(--weight-medium);
@@ -33,19 +33,19 @@
 }
 
 .sm .segment {
-  height: var(--space-6);
+  height: calc(calc(32px * var(--ui-size, 1)) - var(--space-1) * 2);
   padding: 0 var(--space-3);
   font-size: var(--text-caption);
 }
 
 .md .segment {
-  height: var(--space-8);
+  height: calc(calc(36px * var(--ui-size, 1)) - var(--space-1) * 2);
   padding: 0 var(--space-4);
   font-size: var(--text-small);
 }
 
 .lg .segment {
-  height: var(--space-10);
+  height: calc(calc(44px * var(--ui-size, 1)) - var(--space-1) * 2);
   padding: 0 var(--space-5);
   font-size: var(--text-body);
 }
@@ -76,4 +76,13 @@
 
 .disabled {
   opacity: 0.6;
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .sm .segment,
+  .md .segment,
+  .lg .segment {
+    min-height: 36px;
+  }
 }

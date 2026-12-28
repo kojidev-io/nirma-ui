@@ -19,7 +19,7 @@
 .pill {
   align-self: flex-start;
   padding: var(--space-1);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background-color: var(--bg-subtle);
 }
 
@@ -86,4 +86,11 @@
   outline: none;
   box-shadow: 0 0 0 3px var(--ui-primary-ring);
   border-radius: var(--radius-sm);
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .trigger {
+    min-height: 44px;
+  }
 }

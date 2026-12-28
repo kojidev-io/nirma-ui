@@ -114,11 +114,11 @@ export function ThemeGalleryPage({
 import { ThemeProvider } from "@kojidev-io/nirma-ui";
 
 export default function App() {
-  return <ThemeProvider theme="batik">...</ThemeProvider>;
+  return <ThemeProvider theme="sage">...</ThemeProvider>;
 }
 
 // Tanpa JavaScript: import "@kojidev-io/nirma-ui/themes.css";
-// lalu tulis <html data-theme="batik">`}
+// lalu tulis <html data-theme="sage">`}
         />
       </div>
       <div className={styles.gallery}>

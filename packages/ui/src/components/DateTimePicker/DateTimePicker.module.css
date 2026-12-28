@@ -8,8 +8,8 @@
 }
 
 .label {
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -128,22 +128,22 @@
 
 /* Sizes */
 .sm {
-  height: 32px;
-  font-size: 0.875rem;
+  height: calc(32px * var(--ui-size, 1));
+  font-size: var(--text-small);
   padding-left: 2.3rem;
   padding-right: 2rem;
 }
 
 .md {
-  height: 40px;
-  font-size: 0.9375rem;
+  height: calc(36px * var(--ui-size, 1));
+  font-size: var(--text-body);
   padding-left: 2.6rem;
   padding-right: 2.2rem;
 }
 
 .lg {
-  height: 48px;
-  font-size: 1rem;
+  height: calc(44px * var(--ui-size, 1));
+  font-size: 0.9375rem;
   padding-left: 2.85rem;
   padding-right: 2.4rem;
 }
@@ -247,6 +247,7 @@
   color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
+  font-family: inherit;
 }
 
 .cancelBtn:hover {
@@ -265,6 +266,7 @@
   cursor: pointer;
   box-shadow: none;
   transition: all 0.15s ease;
+  font-family: inherit;
 }
 
 .applyBtn:hover {
@@ -290,6 +292,7 @@
   color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
+  font-family: inherit;
 }
 
 .presetBtn:hover {
@@ -299,12 +302,12 @@
 }
 
 .errorText {
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   color: var(--ui-danger);
 }
 
 .helperText {
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   color: var(--text-muted);
 }
 
@@ -324,5 +327,14 @@
   .paneCalendar {
     border-right: none;
     border-bottom: var(--ui-border, 1px) solid var(--border-color);
+  }
+}
+
+/* Touch screens: at least 44px tall */
+@media (pointer: coarse) {
+  .sm,
+  .md,
+  .lg {
+    min-height: 44px;
   }
 }

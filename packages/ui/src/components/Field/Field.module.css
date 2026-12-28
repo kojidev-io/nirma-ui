@@ -75,7 +75,7 @@
 .bordered {
   padding: var(--space-4);
   border: var(--ui-border, 1px) solid var(--border-color);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 }
 
 .bordered .legend {
