@@ -1,3 +1,4 @@
+import { readdirSync, rmSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -60,26 +61,46 @@ const cssModules = (): Plugin => ({
   },
 });
 
-export default defineConfig({
-  entry: ["src/index.ts"],
-  format: ["cjs", "esm"],
-  dts: true,
-  clean: true,
+// ESM: satu modul per komponen, supaya bundler pemakai bisa membuang komponen yang tidak diimpor
+// (`sideEffects` di package.json hanya menandai CSS). CJS tetap satu berkas.
+const components = Object.fromEntries(
+  readdirSync("src/components").map((name) => [`components/${name}/index`, `src/components/${name}/index.ts`]),
+);
+
+// Dua konfigurasi menulis ke folder yang sama, jadi dibersihkan sekali di sini, bukan lewat `clean`.
+rmSync("dist", { recursive: true, force: true });
+
+const shared = {
   sourcemap: true,
   minify: true,
   external: ["react", "react-dom"],
   // Next.js App Router: komponen memakai state dan context, jadi seluruh bundel adalah modul client.
   banner: { js: '"use client";' },
   esbuildPlugins: [cssModules()],
-  // dist/themes.css: semua tema bawaan sebagai CSS statis, bisa dipakai tanpa JavaScript.
-  // `light` dan `dark` sudah ada di styles.css.
-  async onSuccess() {
-    const url = pathToFileURL(path.resolve("dist/index.mjs"));
-    const { themes, themeToCss } = await import(`${url.href}?t=${Date.now()}`);
-    const css = Object.values(themes as Record<string, { native?: boolean }>)
-      .filter((theme) => !theme.native)
-      .map((theme) => themeToCss(theme))
-      .join("\n");
-    await writeFile(path.resolve("dist/themes.css"), css);
+};
+
+export default defineConfig([
+  { ...shared, entry: ["src/index.ts"], format: ["cjs"], dts: true },
+  {
+    ...shared,
+    entry: { index: "src/index.ts", ...components },
+    format: ["esm"],
+    splitting: true,
+    dts: { entry: "src/index.ts" },
+    // dist/themes.css: semua tema bawaan sebagai CSS statis, bisa dipakai tanpa JavaScript.
+    // `light` dan `dark` sudah ada di styles.css.
+    async onSuccess() {
+      // CSS per komponen hanya salinan dari dist/index.css.
+      for (const file of readdirSync("dist/components", { recursive: true, encoding: "utf8" })) {
+        if (/\.css(\.map)?$/.test(file)) rmSync(path.join("dist/components", file));
+      }
+      const url = pathToFileURL(path.resolve("dist/index.mjs"));
+      const { themes, themeToCss } = await import(`${url.href}?t=${Date.now()}`);
+      const css = Object.values(themes as Record<string, { native?: boolean }>)
+        .filter((theme) => !theme.native)
+        .map((theme) => themeToCss(theme))
+        .join("\n");
+      await writeFile(path.resolve("dist/themes.css"), css);
+    },
   },
-});
+]);
