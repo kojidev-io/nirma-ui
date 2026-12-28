@@ -1,5 +1,30 @@
 # @kojidev-io/nirma-ui
 
+## 2.0.0
+
+### Major Changes
+
+- 0f9a736: **Breaking:** the `batik` and `blueprint` themes are removed and replaced by `graphite` and `sage`. Change `theme="batik"` or `theme="blueprint"` (and any `data-theme` using those names) to one of the new themes.
+
+### Minor Changes
+
+- 0f9a736: New components: `Aura`, `Diff`, `Hover3DCard` and `HoverGallery`.
+  
+  On touch screens, buttons, inputs, pickers and menu items are now at least 44px tall.
+- 0f9a736: Refreshed `coldchain` theme: deep ocean blue primary instead of near-black, 8px controls and 14px cards (was 4px and 8px), and lighter borders.
+- 0f9a736: Visual refresh and consistency pass.
+  
+  - Radius: controls and menu items are 8px, cards and floating panels 12px (was 2–6px, and inputs did not match buttons). `--radius-field` and `--radius-selector` are now defined in the default stylesheet, so override `--radius-field` to restyle controls.
+  - Control heights are 32 / 36 / 44px across buttons, inputs, pickers, combobox, toggle and pagination, and now follow the theme `size` setting.
+  - Form labels, helper text and errors share one type scale.
+  - Hoverable cards no longer lift, and toasts use a status dot instead of a thick left border.
+
+### Patch Changes
+
+- 0f9a736: Dark theme link blue and teal now match the logo (`#5b8cff`, `#22d3c5`).
+- c817575: DateRangePicker shows the number of selected days in the language of I18nProvider.
+- 831f310: ESM builds are split per component, so bundlers now drop the components you do not import (a `Button`-only import goes from about 46 KB to under 2 KB gzipped).
+
 ## 1.0.1
 
 ### Patch Changes
