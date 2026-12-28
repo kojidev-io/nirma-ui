@@ -4,7 +4,7 @@ WORKDIR /repo
 
 # Recent Node images no longer ship corepack, so install pnpm via npm.
 # Keep this version in sync with the "packageManager" field in package.json.
-RUN npm install -g pnpm@12.9.1
+RUN npm install -g pnpm@12.21.0
 
 # Copy manifests first so the dependency layer is cached until they change
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
